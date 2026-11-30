@@ -1,7 +1,8 @@
 package Model;
 
 import Dominio.Avatar;
-import Dominio.IRegistro;
+import Dominio.IRegistroAcciones;
+import Dominio.IRegistroConsulta;
 import eventos.Event;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -18,15 +19,17 @@ import javax.swing.SwingUtilities;
  */
 public class ModeloRegistro implements IConsultaRegistro, ObserverDominio {
 
-    private final IRegistro dominio;
+    private final IRegistroConsulta consulta;
+    private final IRegistroAcciones acciones;
     private final Session session;
     private final List<ObserverModelo> observadores;
 
     // Datos visuales
     private List<Avatar> avataresDisponibles = List.of();
 
-    public ModeloRegistro(IRegistro dominio, Session session) {
-        this.dominio = dominio;
+    public ModeloRegistro(IRegistroConsulta consulta, IRegistroAcciones acciones, Session session) {
+        this.consulta = consulta;
+        this.acciones = acciones;
         this.session = session;
         this.observadores = new CopyOnWriteArrayList<>();
         refrescarAvatares();
@@ -55,7 +58,7 @@ public class ModeloRegistro implements IConsultaRegistro, ObserverDominio {
         session.setJugadorLocal(nombre == null ? null : nombre.trim());
         session.setColores(colores);
         try {
-            dominio.registrarJugador(nombre, avatar);
+            acciones.registrarJugador(nombre, avatar);
         } catch (Exception e) {
             session.setJugadorLocal(nombreAnterior);
             session.setColores(coloresAnteriores);
@@ -89,7 +92,7 @@ public class ModeloRegistro implements IConsultaRegistro, ObserverDominio {
     }
 
     private void refrescarAvatares() {
-        avataresDisponibles = dominio.getAvataresDisponibles();
+        avataresDisponibles = consulta.getAvataresDisponibles();
     }
 
     /** Las Vistas se pintan en el hilo de Swing. */

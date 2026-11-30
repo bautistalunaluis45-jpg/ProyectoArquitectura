@@ -1,6 +1,6 @@
 package Model;
 
-import Dominio.IFinal;
+import Dominio.IFinalConsulta;
 import dto.JugadorFinalDTO;
 import eventos.Event;
 import java.util.List;
@@ -18,15 +18,15 @@ import javax.swing.SwingUtilities;
  */
 public class ModeloFinal implements IConsultaFinal, ObserverModelo {
 
-    private final IFinal dominio;
+    private final IFinalConsulta consulta;
     private final SessionConsulta session;
     private final List<ObserverModelo> observadores;
 
     // Datos visuales
     private List<JugadorFinalDTO> resultados = List.of();
 
-    public ModeloFinal(IFinal dominio, SessionConsulta session) {
-        this.dominio = dominio;
+    public ModeloFinal(IFinalConsulta consulta, SessionConsulta session) {
+        this.consulta = consulta;
         this.session = session;
         this.observadores = new CopyOnWriteArrayList<>();
     }
@@ -56,7 +56,7 @@ public class ModeloFinal implements IConsultaFinal, ObserverModelo {
             return;
         }
         try {
-            resultados = DTOMapper.toJugadoresFinalDTO(dominio.getClasificacion(), dominio.getGanadores(),
+            resultados = DTOMapper.toJugadoresFinalDTO(consulta.getClasificacion(), consulta.getGanadores(),
                     session.getJugadorLocal(), session.getColores());
         } catch (Exception e) {
             e.printStackTrace();

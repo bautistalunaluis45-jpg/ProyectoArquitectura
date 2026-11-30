@@ -2,17 +2,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
  */
-package Dominio;
+package org.codedesc.contratos;
 
-import java.util.List;
+import java.io.Serializable;
 
 /**
- *
- * @author luisb
+ * @param <T>
  */
-public interface IFinal {
-    
-    public List<Jugador> getClasificacion() throws Exception;
-    public List<Jugador> getGanadores() throws Exception;
-    
+public interface ISerializador<T extends Serializable> {
+    byte[] objetoABytes(T objeto);
 }

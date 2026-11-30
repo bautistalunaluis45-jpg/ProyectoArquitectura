@@ -20,7 +20,8 @@ import View.VistaRegistro;
  * Vistas de cada jugador). Después no interviene: las Vistas se muestran y se ocultan solas
  * según los eventos que reciben.
  *
- * Cada modelo recibe del dominio SOLO la interfaz de su rol (IRegistro, ILobby, IJuego, IFinal).
+ * Cada modelo recibe del dominio SOLO las interfaces de su rol, separadas en Consulta (lectura)
+ * y Acciones (escritura): IRegistro*, ILobby*, IJuego* e IFinalConsulta (Final no tiene acciones).
  *
  * @author luisb
  */
@@ -37,9 +38,9 @@ public class Ensamblador {
         Session session = new Session(null, null);
 
         // Modelos
-        ModeloRegistro modeloRegistro = new ModeloRegistro(partida, session);
-        ModeloLobby modeloLobby = new ModeloLobby(partida, session);
-        ModeloJuego modeloJuego = new ModeloJuego(partida, session);
+        ModeloRegistro modeloRegistro = new ModeloRegistro(partida, partida, session);
+        ModeloLobby modeloLobby = new ModeloLobby(partida, partida, session);
+        ModeloJuego modeloJuego = new ModeloJuego(partida, partida, session);
         ModeloFinal modeloFinal = new ModeloFinal(partida, session);
 
         // Controles

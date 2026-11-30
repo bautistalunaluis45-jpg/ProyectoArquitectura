@@ -17,7 +17,8 @@ import java.util.concurrent.CopyOnWriteArrayList;
  *
  * @author luisb
  */
-public class Partida implements IRegistro, IJuego, ILobby, IFinal {
+public class Partida implements IRegistroConsulta, IRegistroAcciones,
+        ILobbyConsulta, ILobbyAcciones, IJuegoConsulta, IJuegoAcciones, IFinalConsulta {
     
     //sout
     

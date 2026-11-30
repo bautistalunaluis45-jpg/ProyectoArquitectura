@@ -1,6 +1,7 @@
 package Model;
 
-import Dominio.IJuego;
+import Dominio.IJuegoAcciones;
+import Dominio.IJuegoConsulta;
 import Dominio.Jugador;
 import Dominio.ResultadoVotacion;
 import Dominio.Voto;
@@ -23,10 +24,11 @@ import javax.swing.SwingUtilities;
  *
  * @author luisb
  */
-public class ModeloJuego implements ObserverDominio, IConsultaJugadores, IConsultaTablero, IConsultaVotacion {
+public class ModeloJuego implements ObserverDominio, IConsultaJuego {
 
     private final Session session;
-    private final IJuego dominio;
+    private final IJuegoConsulta consulta;
+    private final IJuegoAcciones acciones;
     private final List<ObserverModelo> observadores;
 
     // Datos visuales: DTOs ya armados, nunca entidades del dominio.
@@ -42,9 +44,10 @@ public class ModeloJuego implements ObserverDominio, IConsultaJugadores, IConsul
     private boolean abandonando;
     private boolean finalSolicitado;
 
-    public ModeloJuego(IJuego dominio, Session session) {
+    public ModeloJuego(IJuegoConsulta consulta, IJuegoAcciones acciones, Session session) {
         this.session = session;
-        this.dominio = dominio;
+        this.consulta = consulta;
+        this.acciones = acciones;
         this.observadores = new CopyOnWriteArrayList<>();
     }
 
@@ -59,7 +62,7 @@ public class ModeloJuego implements ObserverDominio, IConsultaJugadores, IConsul
     // ------------------------------------------------------------------
 
     public void seleccionarPunto(int x, int y) throws Exception {
-        dominio.seleccionarPunto(x, y, session.getJugadorLocal());
+        acciones.seleccionarPunto(x, y, session.getJugadorLocal());
     }
 
     /**
@@ -71,7 +74,7 @@ public class ModeloJuego implements ObserverDominio, IConsultaJugadores, IConsul
         session.setJugadorLocal(null);
         abandonando = true;
         try {
-            dominio.abandonar(nombre);
+            acciones.abandonar(nombre);
         } catch (Exception e) {
             session.setJugadorLocal(nombre);
             throw e;
@@ -81,11 +84,11 @@ public class ModeloJuego implements ObserverDominio, IConsultaJugadores, IConsul
     }
 
     public void proponerFin() throws Exception {
-        dominio.proponerFin(session.getJugadorLocal());
+        acciones.proponerFin(session.getJugadorLocal());
     }
 
     public void votarFin(Voto voto) throws Exception {
-        dominio.votar(voto, session.getJugadorLocal());
+        acciones.votar(voto, session.getJugadorLocal());
     }
 
     /**
@@ -105,6 +108,7 @@ public class ModeloJuego implements ObserverDominio, IConsultaJugadores, IConsul
     // Vista -> Modelo (consultas): solo devuelven lo ya guardado
     // ------------------------------------------------------------------
 
+    @Override
     public boolean isActivo() {
         return activo;
     }
@@ -175,7 +179,7 @@ public class ModeloJuego implements ObserverDominio, IConsultaJugadores, IConsul
                 }
                 activo = true;
                 finalSolicitado = false;
-                dimension = dominio.getDimension();
+                dimension = consulta.getDimension();
                 refrescarPanel();
                 refrescarJugadas();
                 refrescarSeleccion();
@@ -247,8 +251,8 @@ public class ModeloJuego implements ObserverDominio, IConsultaJugadores, IConsul
 
     private void refrescarPanel() {
         try {
-            jugadoresPanel = DTOMapper.toPanelDTO(dominio.getJugadores(), session.getJugadorLocal(),
-                    dominio.getJugadorEnTurno(), session.getColores());
+            jugadoresPanel = DTOMapper.toPanelDTO(consulta.getJugadores(), session.getJugadorLocal(),
+                    consulta.getJugadorEnTurno(), session.getColores());
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -256,7 +260,7 @@ public class ModeloJuego implements ObserverDominio, IConsultaJugadores, IConsul
 
     private void refrescarJugadas() {
         try {
-            jugadas = DTOMapper.toJugadasDTO(dominio.getJugadas(), session.getColores());
+            jugadas = DTOMapper.toJugadasDTO(consulta.getJugadas(), session.getColores());
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -264,9 +268,9 @@ public class ModeloJuego implements ObserverDominio, IConsultaJugadores, IConsul
 
     private void refrescarSeleccion() {
         try {
-            Jugador turno = dominio.getJugadorEnTurno();
+            Jugador turno = consulta.getJugadorEnTurno();
             seleccion = (turno == null) ? null
-                    : DTOMapper.toSeleccionDTO(dominio.getPuntoSeleccionado(),
+                    : DTOMapper.toSeleccionDTO(consulta.getPuntoSeleccionado(),
                             session.getColores().resolver(turno.getColor()));
         } catch (Exception e) {
             e.printStackTrace();
@@ -275,7 +279,7 @@ public class ModeloJuego implements ObserverDominio, IConsultaJugadores, IConsul
 
     private void refrescarVotacion() {
         try {
-            votacion = DTOMapper.toVotacionDTO(dominio.getResultadoVotacion(), dominio.getVotacion(), buscarLocal());
+            votacion = DTOMapper.toVotacionDTO(consulta.getResultadoVotacion(), consulta.getVotacion(), buscarLocal());
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -290,7 +294,7 @@ public class ModeloJuego implements ObserverDominio, IConsultaJugadores, IConsul
         if (local == null) {
             return null;
         }
-        for (Jugador jugador : dominio.getJugadores()) {
+        for (Jugador jugador : consulta.getJugadores()) {
             if (jugador.getNombre().equalsIgnoreCase(local)) {
                 return jugador;
             }

@@ -1,6 +1,7 @@
 package Model;
 
-import Dominio.ILobby;
+import Dominio.ILobbyAcciones;
+import Dominio.ILobbyConsulta;
 import Dominio.Voto;
 import dto.JugadorLobbyDTO;
 import eventos.Event;
@@ -19,7 +20,8 @@ import javax.swing.SwingUtilities;
  */
 public class ModeloLobby implements IConsultaLobby, ObserverDominio {
 
-    private final ILobby dominio;
+    private final ILobbyConsulta consulta;
+    private final ILobbyAcciones acciones;
     private final Session session;
     private final List<ObserverModelo> observadores;
 
@@ -31,8 +33,9 @@ public class ModeloLobby implements IConsultaLobby, ObserverDominio {
     /** true mientras corre MI propio abandono (sus eventos llegan antes de que regrese la llamada). */
     private boolean abandonando;
 
-    public ModeloLobby(ILobby dominio, Session session) {
-        this.dominio = dominio;
+    public ModeloLobby(ILobbyConsulta consulta, ILobbyAcciones acciones, Session session) {
+        this.consulta = consulta;
+        this.acciones = acciones;
         this.session = session;
         this.observadores = new CopyOnWriteArrayList<>();
     }
@@ -48,11 +51,11 @@ public class ModeloLobby implements IConsultaLobby, ObserverDominio {
     // ------------------------------------------------------------------
 
     public void votar(Voto voto) throws Exception {
-        dominio.votar(voto, session.getJugadorLocal());
+        acciones.votar(voto, session.getJugadorLocal());
     }
 
     public void quitarVoto() throws Exception {
-        dominio.quitarVoto(session.getJugadorLocal());
+        acciones.quitarVoto(session.getJugadorLocal());
     }
 
     /**
@@ -64,7 +67,7 @@ public class ModeloLobby implements IConsultaLobby, ObserverDominio {
         session.setJugadorLocal(null);
         abandonando = true;
         try {
-            dominio.abandonar(nombre);
+            acciones.abandonar(nombre);
         } catch (Exception e) {
             session.setJugadorLocal(nombre);
             throw e;
@@ -131,8 +134,8 @@ public class ModeloLobby implements IConsultaLobby, ObserverDominio {
 
     private void refrescarJugadores() {
         try {
-            jugadores = DTOMapper.toJugadoresLobbyDTO(dominio.getJugadores(), session.getJugadorLocal(),
-                    session.getColores(), dominio.getVotacion());
+            jugadores = DTOMapper.toJugadoresLobbyDTO(consulta.getJugadores(), session.getJugadorLocal(),
+                    session.getColores(), consulta.getVotacion());
         } catch (Exception e) {
             e.printStackTrace();
         }

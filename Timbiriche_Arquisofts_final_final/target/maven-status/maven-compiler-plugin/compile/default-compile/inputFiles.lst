@@ -5,10 +5,13 @@
 /home/luisb/Documents/ProyectoArquitectura/Timbiriche_Arquisofts_final_final/src/main/java/Dominio/Avatar.java
 /home/luisb/Documents/ProyectoArquitectura/Timbiriche_Arquisofts_final_final/src/main/java/Dominio/ColorJugador.java
 /home/luisb/Documents/ProyectoArquitectura/Timbiriche_Arquisofts_final_final/src/main/java/Dominio/EstadoPartida.java
-/home/luisb/Documents/ProyectoArquitectura/Timbiriche_Arquisofts_final_final/src/main/java/Dominio/IFinal.java
-/home/luisb/Documents/ProyectoArquitectura/Timbiriche_Arquisofts_final_final/src/main/java/Dominio/IJuego.java
-/home/luisb/Documents/ProyectoArquitectura/Timbiriche_Arquisofts_final_final/src/main/java/Dominio/ILobby.java
-/home/luisb/Documents/ProyectoArquitectura/Timbiriche_Arquisofts_final_final/src/main/java/Dominio/IRegistro.java
+/home/luisb/Documents/ProyectoArquitectura/Timbiriche_Arquisofts_final_final/src/main/java/Dominio/IFinalConsulta.java
+/home/luisb/Documents/ProyectoArquitectura/Timbiriche_Arquisofts_final_final/src/main/java/Dominio/IJuegoAcciones.java
+/home/luisb/Documents/ProyectoArquitectura/Timbiriche_Arquisofts_final_final/src/main/java/Dominio/IJuegoConsulta.java
+/home/luisb/Documents/ProyectoArquitectura/Timbiriche_Arquisofts_final_final/src/main/java/Dominio/ILobbyAcciones.java
+/home/luisb/Documents/ProyectoArquitectura/Timbiriche_Arquisofts_final_final/src/main/java/Dominio/ILobbyConsulta.java
+/home/luisb/Documents/ProyectoArquitectura/Timbiriche_Arquisofts_final_final/src/main/java/Dominio/IRegistroAcciones.java
+/home/luisb/Documents/ProyectoArquitectura/Timbiriche_Arquisofts_final_final/src/main/java/Dominio/IRegistroConsulta.java
 /home/luisb/Documents/ProyectoArquitectura/Timbiriche_Arquisofts_final_final/src/main/java/Dominio/Jugada.java
 /home/luisb/Documents/ProyectoArquitectura/Timbiriche_Arquisofts_final_final/src/main/java/Dominio/Jugador.java
 /home/luisb/Documents/ProyectoArquitectura/Timbiriche_Arquisofts_final_final/src/main/java/Dominio/Linea.java

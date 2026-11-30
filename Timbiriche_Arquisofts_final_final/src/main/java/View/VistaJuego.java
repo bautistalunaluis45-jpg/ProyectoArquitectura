@@ -1,10 +1,7 @@
 package View;
 
 import Control.ControlEjercerTurno;
-import Model.IConsultaJugadores;
-import Model.IConsultaTablero;
-import Model.IConsultaVotacion;
-import Model.ModeloJuego;
+import Model.IConsultaJuego;
 import Model.ObserverModelo;
 import eventos.Event;
 
@@ -18,7 +15,7 @@ public class VistaJuego extends JFrame implements ObserverModelo {
     private static final String PANTALLA_ABANDONO = "ABANDONO";
     private static final String PANTALLA_VOTACION = "VOTACION";
 
-    private final ModeloJuego modelo;
+    private final IConsultaJuego modelo;
     private final ControlEjercerTurno control;
     private final PanelJugadores panelJugadores;
     private final TableroPanel tableroPanel;
@@ -26,7 +23,7 @@ public class VistaJuego extends JFrame implements ObserverModelo {
     private final CardLayout distribucionPantallas = new CardLayout();
     private final JPanel pnlPantallas = new JPanel(distribucionPantallas);
 
-    public VistaJuego(ModeloJuego modelo, ControlEjercerTurno control) {
+    public VistaJuego(IConsultaJuego modelo, ControlEjercerTurno control) {
         this.modelo = modelo;
         this.control = control;
 
@@ -37,9 +34,9 @@ public class VistaJuego extends JFrame implements ObserverModelo {
         getContentPane().setBackground(new Color(248, 250, 252));
 
         // Inicializar componentes principales con sus respectivas interfaces de consulta
-        this.panelJugadores = new PanelJugadores((IConsultaJugadores) modelo);
-        this.tableroPanel = new TableroPanel((IConsultaTablero) modelo, control);
-        this.panelVotacion = new PanelVotacion((IConsultaVotacion) modelo, control, this::mostrarJuego);
+        this.panelJugadores = new PanelJugadores(modelo);
+        this.tableroPanel = new TableroPanel(modelo, control);
+        this.panelVotacion = new PanelVotacion(modelo, control, this::mostrarJuego);
 
         initUI();
     }
