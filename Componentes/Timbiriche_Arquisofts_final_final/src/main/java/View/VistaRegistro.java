@@ -75,7 +75,13 @@ public class VistaRegistro extends JFrame implements ObserverModelo {
                     setVisible(mostrar);
                 }
             }
-            default -> { }
+            default -> {
+                String error = MensajesError.de(evento);   // mi solicitud de registro fue rechazada
+                if (error != null) {
+                    JOptionPane.showMessageDialog(this, error, "No se pudo registrar", JOptionPane.ERROR_MESSAGE);
+                    cargarAvataresDisponibles();
+                }
+            }
         }
     }
 
@@ -241,7 +247,9 @@ public class VistaRegistro extends JFrame implements ObserverModelo {
 
         try {
             control.manejarRegistro(nombre, avatarSeleccionado, esquemaSeleccionado);
-            // Si el dominio lo acepta, el evento JUGADOR_REGISTRADO oculta esta ventana y abre el lobby.
+            // La respuesta llega como evento: JUGADOR_REGISTRADO oculta esta ventana y abre el
+            // lobby; un error de registro se muestra en actualizar(). Este catch queda solo para
+            // fallas inesperadas.
         } catch (Exception e) {
             String detalle = (e.getMessage() != null && !e.getMessage().isBlank())
                     ? e.getMessage()

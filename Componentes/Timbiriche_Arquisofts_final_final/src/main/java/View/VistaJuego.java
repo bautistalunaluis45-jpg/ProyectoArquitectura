@@ -173,7 +173,12 @@ public class VistaJuego extends JFrame implements ObserverModelo {
                 }
             }
             case RESULTADOS_SOLICITADOS -> setVisible(false);
-            default -> { }
+            default -> {
+                String error = MensajesError.de(evento);   // mi solicitud fue rechazada
+                if (error != null) {
+                    JOptionPane.showMessageDialog(this, error, "No se pudo completar la acción", JOptionPane.ERROR_MESSAGE);
+                }
+            }
         }
     }
 

@@ -55,7 +55,8 @@ public class Ensamblador {
         VistaJuego vistaJuego = new VistaJuego(modeloJuego, controlJuego);
         VistaFinal vistaFinal = new VistaFinal(controlFinal, modeloFinal);
 
-        // Dominio -> Modelos
+        // Dominio -> Modelos. El ORDEN importa: ModeloRegistro primero, porque confirma (o limpia)
+        // la Session con el mismo evento que después procesan el lobby y el juego.
         partida.suscribir(modeloRegistro);
         partida.suscribir(modeloLobby);
         partida.suscribir(modeloJuego);

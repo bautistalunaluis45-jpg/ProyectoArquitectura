@@ -10,4 +10,13 @@
         <maven.compiler.release>26</maven.compiler.release>
         <exec.mainClass>com.mycompany.timbiriche_arquisofts.Timbiriche_Arquisofts</exec.mainClass>
     </properties>
+    <dependencies>
+        <!-- Componente de Mensajería (Componentes/mensajeria). Requiere instalarlo antes con
+             'mvn install' en Componentes/Red/* y en Componentes/mensajeria. -->
+        <dependency>
+            <groupId>mensajeria</groupId>
+            <artifactId>componente-mensajeria</artifactId>
+            <version>1.0</version>
+        </dependency>
+    </dependencies>
 </project>

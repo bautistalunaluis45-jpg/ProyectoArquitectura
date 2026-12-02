@@ -1,9 +1,9 @@
 package Model;
 
 /**
- * Contexto de UN jugador que el dominio no conoce: quién es y qué esquema de colores eligió.
- * Lo escribe ModeloRegistro (alta) y los modelos que sacan al jugador de la partida (baja);
- * el resto de los modelos solo lo consulta por SessionConsulta.
+ * Contexto de UN jugador que el dominio no conoce: quién es, qué esquema de colores eligió y si
+ * el dominio ya confirmó su registro. Lo escribe ModeloRegistro (alta y baja); el resto de los
+ * modelos solo lo consulta.
  *
  * @author luisb
  */
@@ -11,6 +11,8 @@ public class Session implements SessionConsulta {
 
     private String jugadorLocal;
     private EsquemaColores colores;
+    /** false mientras la solicitud de registro espera respuesta; true cuando el dominio la aceptó. */
+    private boolean confirmed;
 
     public Session(String jugadorLocal, EsquemaColores colores) {
         this.jugadorLocal = jugadorLocal;
@@ -23,6 +25,26 @@ public class Session implements SessionConsulta {
 
     public void setColores(EsquemaColores colores) {
         this.colores = colores;
+    }
+
+    public boolean isConfirmed() {
+        return confirmed;
+    }
+
+    public void setConfirmed(boolean confirmed) {
+        this.confirmed = confirmed;
+    }
+
+    /** Hay una solicitud de registro sin respuesta. */
+    public boolean registroPendiente() {
+        return jugadorLocal != null && !confirmed;
+    }
+
+    /** Vacía la sesión: no registrado. */
+    public void limpiar() {
+        jugadorLocal = null;
+        colores = null;
+        confirmed = false;
     }
 
     @Override

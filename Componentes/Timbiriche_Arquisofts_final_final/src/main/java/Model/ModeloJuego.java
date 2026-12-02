@@ -40,8 +40,9 @@ public class ModeloJuego implements ObserverDominio, IConsultaJuego {
 
     /** true desde que arranca la partida hasta que este jugador sale de ella o pasa a resultados. */
     private boolean activo;
-    /** true mientras corre MI propio abandono (sus eventos llegan antes de que regrese la llamada). */
-    private boolean abandonando;
+    /** Mi solicitud sin respuesta (NINGUNA si no hay): decide si un rechazo es mío. */
+    private Solicitud pendiente = Solicitud.NINGUNA;
+    private Event ultimoError;
     private boolean finalSolicitado;
 
     public ModeloJuego(IJuegoConsulta consulta, IJuegoAcciones acciones, Session session) {
@@ -58,37 +59,41 @@ public class ModeloJuego implements ObserverDominio, IConsultaJuego {
     }
 
     // ------------------------------------------------------------------
-    // Control -> Modelo (comandos). Las excepciones del dominio suben hasta la Vista.
+    // Control -> Modelo (comandos). Cada comando es una SOLICITUD: si se acepta llega el evento
+    // de siempre; si se rechaza llega un evento de rechazo que se le pasa a la Vista.
     // ------------------------------------------------------------------
 
     public void seleccionarPunto(int x, int y) throws Exception {
+        solicitar(Solicitud.SELECCION);
         acciones.seleccionarPunto(x, y, session.getJugadorLocal());
     }
 
     /**
-     * La salida se reclama antes de avisar: así mis otros modelos (el de registro) ya me ven
-     * fuera cuando llega el evento de mi abandono. Si el dominio rechaza, se devuelve.
+     * Solicitud de abandono: no cambia nada todavía. Si el dominio acepta, llega JUGADOR_ABANDONO
+     * y yo ya no aparezco en la lista; si lo rechaza, llega el rechazo y se le avisa a la Vista.
      */
     public void abandonarJuego() throws Exception {
-        String nombre = session.getJugadorLocal();
-        session.setJugadorLocal(null);
-        abandonando = true;
-        try {
-            acciones.abandonar(nombre);
-        } catch (Exception e) {
-            session.setJugadorLocal(nombre);
-            throw e;
-        } finally {
-            abandonando = false;
-        }
+        solicitar(Solicitud.ABANDONO);
+        acciones.abandonar(session.getJugadorLocal());
+    }
+
+    public Event getUltimoError() {
+        return ultimoError;
     }
 
     public void proponerFin() throws Exception {
+        solicitar(Solicitud.PROPUESTA);
         acciones.proponerFin(session.getJugadorLocal());
     }
 
     public void votarFin(Voto voto) throws Exception {
+        solicitar(Solicitud.VOTO);
         acciones.votar(voto, session.getJugadorLocal());
+    }
+
+    private void solicitar(Solicitud solicitud) {
+        pendiente = solicitud;
+        ultimoError = null;
     }
 
     /**
@@ -172,6 +177,16 @@ public class ModeloJuego implements ObserverDominio, IConsultaJuego {
 
     @Override
     public void actualizar(Event evento) {
+        if (evento.esRechazo()) {
+            if (pendiente == Solicitud.NINGUNA) {
+                return;                          // no es mi rechazo
+            }
+            pendiente = Solicitud.NINGUNA;
+            ultimoError = evento;
+            notificarVistas(evento);
+            return;
+        }
+        resolverPendiente(evento);
         switch (evento) {
             case JUEGO_INICIADO -> {
                 if (!sigoEnLaPartida()) {
@@ -207,8 +222,9 @@ public class ModeloJuego implements ObserverDominio, IConsultaJuego {
                 refrescarSeleccion();
             }
             case JUGADOR_ABANDONO -> {
-                if (abandonando) {
+                if (activo && !sigoEnLaPartida()) {
                     activo = false;              // el que salió fui yo: aviso y dejo de reaccionar
+                    pendiente = Solicitud.NINGUNA;
                 } else if (!activo) {
                     return;                      // abandono del lobby: no es de esta pantalla
                 } else {
@@ -300,6 +316,44 @@ public class ModeloJuego implements ObserverDominio, IConsultaJuego {
             }
         }
         return null;
+    }
+
+    /**
+     * ¿Este evento es la respuesta ACEPTADA a mi solicitud? Se decide por el estado del dominio,
+     * no por el momento en que llega (así funciona igual cuando la respuesta llegue por la red).
+     * El abandono se resuelve en JUGADOR_ABANDONO.
+     */
+    private void resolverPendiente(Event evento) {
+        boolean aceptada = switch (pendiente) {
+            case SELECCION -> (evento == Event.PUNTO_SELECCIONADO || evento == Event.PUNTO_DESELECCIONADO
+                    || evento == Event.LINEA_TRAZADA) && estoyEnTurno();
+            case VOTO, PROPUESTA -> evento == Event.VOTO_REGISTRADO && miVoto() != null;
+            default -> false;
+        };
+        if (aceptada) {
+            pendiente = Solicitud.NINGUNA;
+        }
+    }
+
+    private boolean estoyEnTurno() {
+        try {
+            Jugador turno = consulta.getJugadorEnTurno();
+            String local = session.getJugadorLocal();
+            return turno != null && local != null && turno.getNombre().equalsIgnoreCase(local);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    private Voto miVoto() {
+        try {
+            Jugador local = buscarLocal();
+            return local == null ? null : consulta.getVotacion().obtenerVoto(local);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
     }
 
     private boolean sigoEnLaPartida() {

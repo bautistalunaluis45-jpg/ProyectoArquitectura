@@ -11,6 +11,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.ListIterator;
 import java.util.Objects;
+import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
@@ -31,9 +32,21 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
     private PuntoSeleccionado onSelect;
     private List<Jugada> jugadas;
     private ResultadoVotacion resultadoFin;
+    /**
+     * Semilla del sorteo del orden de turnos. Dos Partidas con la misma semilla y los mismos
+     * comandos, en el mismo orden, quedan idénticas (la del servidor y cada réplica).
+     */
+    private long semilla;
     
     
+    /** Partida con una semilla al azar (uso local, sin réplicas). */
     public Partida(){
+        this(new Random().nextLong());
+    }
+
+    /** Partida con una semilla dada: el servidor la elige y las réplicas usan la misma. */
+    public Partida(long semilla){
+        this.semilla = semilla;
         this.observadores = new CopyOnWriteArrayList<>();
         this.jugadores = new ArrayList<>();
         this.jugadas = new ArrayList<>();
@@ -52,6 +65,33 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
         return null;
     }
     
+    public long getSemilla() {
+        return semilla;
+    }
+
+    /**
+     * Cambia la semilla ANTES de que empiece la partida. Lo usa la réplica de cada jugador para
+     * adoptar la semilla que eligió el servidor (llega en el primer evento del historial).
+     */
+    public void fijarSemilla(long semilla) {
+        if (estado != EstadoPartida.PREPARANDO) {
+            throw new IllegalStateException("La semilla solo se puede fijar antes de empezar la partida");
+        }
+        this.semilla = semilla;
+    }
+
+    /**
+     * Revuelve los bits de la semilla (finalizador de SplitMix64). java.util.Random sortea mal con
+     * semillas parecidas entre sí (0, 1, 2... o la hora): con esto el sorteo es parejo con
+     * cualquier semilla y sigue siendo determinista.
+     */
+    private static long mezclar(long semilla) {
+        long z = semilla + 0x9E3779B97F4A7C15L;
+        z = (z ^ (z >>> 30)) * 0xBF58476D1CE4E5B9L;
+        z = (z ^ (z >>> 27)) * 0x94D049BB133111EBL;
+        return z ^ (z >>> 31);
+    }
+
     public int getDimension(){
         return tablero.getDimension();
     }
@@ -150,7 +190,11 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
         }    
     
     
-    public void empezarJuego() {
+    /**
+     * Arranca la partida. El orden de turnos se sortea con la semilla, así que el mismo sorteo
+     * se repite en cualquier Partida con la misma semilla y los mismos jugadores.
+     */
+    public void empezarJuego(long semilla) {
         
         if (estado != EstadoPartida.PREPARANDO) {
             throw new IllegalStateException("La partida ya comenzó");
@@ -166,7 +210,7 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
         
         tablero = new Tablero(calcularDimension());
         estado = EstadoPartida.EN_CURSO;
-        Collections.shuffle(jugadores);
+        Collections.shuffle(jugadores, new Random(mezclar(semilla)));
         turnoActual = jugadores.get(0);
         
         notificar(Event.JUEGO_INICIADO);
@@ -242,27 +286,33 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
 
         
         if(estado != EstadoPartida.PREPARANDO) {
-            throw new Exception("La partida ya está en curso");
+            notificar(Event.PARTIDA_EN_CURSO);
+            return;
         }
         
         if(jugadores.size() >= 4) {
-            throw new Exception("La partida ya está completa");
+            notificar(Event.PARTIDA_COMPLETA);
+            return;
         }
         
         if(nombre.isBlank()) {
-            throw new Exception("El nombre está vacío");
+            notificar(Event.NOMBRE_VACIO);
+            return;
         }
         
         if (nombre.length() > 15) {
-            throw new Exception("El nombre no puede superar los 15 caracteres");
+            notificar(Event.NOMBRE_MUY_LARGO);
+            return;
         }
         
         if(buscarJugador(nombre) != null) {
-            throw new Exception("Este nombre ya está registrado");
+            notificar(Event.NOMBRE_REPETIDO);
+            return;
         }
         
         if(!avatarDisponible(avatar)) {
-            throw new Exception("Este avatar ya está ocupado");
+            notificar(Event.AVATAR_OCUPADO);
+            return;
         }
         
         nombre = nombre.trim();
@@ -280,7 +330,7 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
         notificar(Event.JUGADOR_REGISTRADO);
         
         if(verificarComienzo()){
-            empezarJuego();
+            empezarJuego(semilla);
         }
         
         
@@ -292,15 +342,18 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
         Objects.requireNonNull(nombre, "El nombre es obligatorio");
 
         if(nombre.isBlank()) {
-            throw new Exception("El nombre está vacío");
+            notificar(Event.NOMBRE_VACIO);
+            return;
         }
         if(estado == EstadoPartida.TERMINADA) {
-            throw new Exception("La partida ya terminó");
+            notificar(Event.PARTIDA_TERMINADA);
+            return;
         }
 
         Jugador jugador = buscarJugador(nombre.trim());
         if(jugador == null) {
-            throw new Exception("Este jugador no existe en partida");
+            notificar(Event.JUGADOR_NO_EXISTE);
+            return;
         }
 
         // Sala de espera: solo se le quita de la lista
@@ -309,7 +362,7 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
             jugadores.remove(jugador);
             notificar(Event.JUGADOR_ABANDONO);
             if (verificarComienzo()) {
-                empezarJuego();
+                empezarJuego(semilla);
             }
             return;
         }
@@ -357,33 +410,37 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
         Objects.requireNonNull(nombre, "El nombre es obligatorio");
         
         if (estado == EstadoPartida.TERMINADA) {
-            throw new IllegalStateException(
-                "No se puede votar porque la partida ya terminó"
-            );
+            notificar(Event.PARTIDA_TERMINADA);
+            return;
         }
         
         nombre = nombre.trim();
         
         if(nombre.isBlank()) {
-            throw new Exception("El nommbre no puede estar vacío");
+            notificar(Event.NOMBRE_VACIO);
+            return;
         }
         
         Jugador jugador = buscarJugador(nombre);
         
         if(jugador == null) {
-            throw new Exception("No se encontró ningun jugador con ese nombre");
+            notificar(Event.JUGADOR_NO_EXISTE);
+            return;
         }
         
         if(estado == EstadoPartida.EN_CURSO && resultadoFin != ResultadoVotacion.EN_PROCESO) {
-            throw new Exception("No hay una votación en curso");
+            notificar(Event.SIN_VOTACION);
+            return;
         }
         
         if(votacion.obtenerVoto(jugador) != null) {
-            throw new Exception("Usted ya ha votado");
+            notificar(Event.YA_VOTASTE);
+            return;
         } 
         
         if(estado == EstadoPartida.PREPARANDO && voto == Voto.EN_CONTRA) {
-                throw new Exception("En el lobby no se permiten votos en contra");       
+                notificar(Event.VOTO_EN_CONTRA_EN_LOBBY);
+                return;       
         } 
         
         votacion.Votar(jugador, voto);
@@ -395,7 +452,7 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
         }
         
         if (estado == EstadoPartida.PREPARANDO && verificarComienzo()) {
-            empezarJuego();
+            empezarJuego(semilla);
         }
 
     }
@@ -410,20 +467,24 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
         Objects.requireNonNull(nombre, "El nombre es obligatorio");
 
         if(estado == EstadoPartida.PREPARANDO) {
-            throw new Exception("La partida aún no ha comenzado");
+            notificar(Event.PARTIDA_NO_INICIADA);
+            return;
         }
         if(estado == EstadoPartida.TERMINADA) {
-            throw new Exception("La partida ya terminó");
+            notificar(Event.PARTIDA_TERMINADA);
+            return;
         }
 
         Jugador jugador = buscarJugador(nombre);
 
         if(jugador == null) {
-            throw new Exception("No existe un jugador con este nombre en partida");
+            notificar(Event.JUGADOR_NO_EXISTE);
+            return;
         }
 
         if(resultadoFin == ResultadoVotacion.EN_PROCESO) {
-            throw new Exception("Ya hay una votación en curso");
+            notificar(Event.VOTACION_EN_CURSO);
+            return;
         }
 
         votacion.limpiar();
@@ -442,20 +503,24 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
         Objects.requireNonNull(nombre, "El nombre es obligatorio");
 
         if(estado == EstadoPartida.PREPARANDO) {
-            throw new Exception("La partida aún no ha comenzado");
+            notificar(Event.PARTIDA_NO_INICIADA);
+            return;
         }
         if(estado == EstadoPartida.TERMINADA) {
-            throw new Exception("La partida ya terminó");
+            notificar(Event.PARTIDA_TERMINADA);
+            return;
         }
         
         Jugador jugador = buscarJugador(nombre);
         
         if(jugador == null) {
-            throw new Exception("No existe un jugador con este nombre en partida");
+            notificar(Event.JUGADOR_NO_EXISTE);
+            return;
         }
         
         if(!estaEnTurno(jugador)) {
-            throw new Exception("No estás en turno actualmente");
+            notificar(Event.NO_ES_TU_TURNO);
+            return;
         }
         
         if(estaDeseleccionado(x, y)) {
@@ -466,7 +531,13 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
         } else if(estaIntentandoJugada(x, y)) {
             
             Punto punto = onSelect.getPutnoJugado();
-            Jugada jugada = tablero.jugarLinea(x, y, punto.getFila(), punto.getColumna(), jugador);
+            Jugada jugada;
+            try {
+                jugada = tablero.jugarLinea(x, y, punto.getFila(), punto.getColumna(), jugador);
+            } catch (Exception e) {
+                notificar(Event.JUGADA_INVALIDA);   // el Tablero rechazó la línea
+                return;
+            }
             jugadas.add(jugada);
             onSelect = null;
             
@@ -486,12 +557,18 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
             
         } else if(onSelect == null) {
             
-            onSelect = tablero.seleccionarPunto(x, y);
+            try {
+                onSelect = tablero.seleccionarPunto(x, y);
+            } catch (Exception e) {
+                notificar(Event.JUGADA_INVALIDA);   // el Tablero rechazó el punto
+                return;
+            }
             
             notificar(Event.PUNTO_SELECCIONADO);
             
         } else {
-            throw new Exception("Tu vista está desactualizada");
+            notificar(Event.VISTA_DESACTUALIZADA);
+            return;
         }
         
         
@@ -508,15 +585,18 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
         Objects.requireNonNull(nombre, "El nombre es obligatorio");
 
         if (estado != EstadoPartida.PREPARANDO) {
-            throw new Exception("Solo se puede quitar el voto en la sala de espera");
+            notificar(Event.SOLO_EN_SALA_DE_ESPERA);
+            return;
         }
 
         Jugador jugador = buscarJugador(nombre);
         if (jugador == null) {
-            throw new Exception("No se encontró ningun jugador con ese nombre");
+            notificar(Event.JUGADOR_NO_EXISTE);
+            return;
         }
         if (votacion.obtenerVoto(jugador) == null) {
-            throw new Exception("Usted no ha votado");
+            notificar(Event.NO_HAS_VOTADO);
+            return;
         }
 
         votacion.quitarVoto(jugador);

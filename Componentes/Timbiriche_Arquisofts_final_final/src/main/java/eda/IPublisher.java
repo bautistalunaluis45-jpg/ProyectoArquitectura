@@ -1,15 +1,12 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
- */
 package eda;
 
 /**
+ * Lo único que un productor conoce del EDA: publicar un mensaje en un tópico.
+ * No sabe quién lo consume ni si el consumidor está en este nodo o en otro.
  *
  * @author luisb
  */
 public interface IPublisher {
-    
-    void publicar(Topicos topico, String evento);
-    
+
+    void publicar(Topicos topico, String mensaje);
 }

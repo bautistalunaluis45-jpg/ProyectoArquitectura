@@ -1,15 +1,12 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
- */
 package eda;
 
 /**
+ * Un consumidor recibe los mensajes de los tópicos a los que se suscribió en el Broker.
+ * Se le entrega también el tópico, porque un mismo consumidor puede estar en varios.
  *
  * @author luisb
  */
 public interface IConsumer {
-    
-    void recibir(String evento);
-    
+
+    void recibir(Topicos topico, String mensaje);
 }
