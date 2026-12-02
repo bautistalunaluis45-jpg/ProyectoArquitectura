@@ -60,7 +60,7 @@ No sabe nada de Swing, de la red ni del EDA. Avisa lo que pasa con `ObserverDomi
 | Clase | Objetivo |
 |---|---|
 | `Partida` | Coordina todo el juego: registro, votación del lobby, turnos, jugadas, votación para terminar, abandono, resultados. Valida cada acción y, si no procede, **notifica un Event de rechazo**. Tiene una **semilla** para que el sorteo de turnos sea igual en el servidor y en las réplicas (`Partida(long)`, `getSemilla`, `fijarSemilla`, `empezarJuego(long)`). |
-| `FachadaPartida` | Implementa las mismas interfaces de rol que `Partida` y solo delega en ella. En `EnsambladorJugador` es lo que los Modelos usan para consultar la réplica. Queda lista para el pendiente de traducir a DTO (`Pendiente_Fachada_DTO.md`). *Su comentario aún dice "no conectada": hoy ya la usa `EnsambladorJugador`.* |
+| `FachadaPartida` | Implementa las mismas interfaces de rol que `Partida` y solo delega en ella. En `EnsambladorJugador` es lo que los Modelos usan para consultar la réplica. Queda lista para el pendiente de traducir a DTO (`Pendientes.md`, punto 7). |
 
 **Interfaces de rol** (cada Modelo recibe solo las de su pantalla, separadas en lectura y escritura)
 
@@ -249,7 +249,6 @@ Transporte de bytes por TCP. No sabe de buzones ni de juego.
 
 | Dónde | Observación |
 |---|---|
-| `Dominio.FachadaPartida` | Su comentario dice "no conectada", pero `EnsambladorJugador` ya la usa para las consultas. |
 | `Dominio.Partida` | Sigue implementando las 7 interfaces de rol, igual que la fachada (pendiente: quitárselas). |
 | `Dominio.EstadoPartida.VOTANDO` | Declarado, pero no se usa. |
 | `mensajeria.juego` | Paquete de demostración sin uso. |

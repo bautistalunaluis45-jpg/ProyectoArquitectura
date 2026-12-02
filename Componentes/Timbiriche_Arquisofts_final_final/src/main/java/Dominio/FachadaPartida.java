@@ -7,10 +7,11 @@ import java.util.Objects;
  * Puerta de entrada al componente Dominio: implementa las mismas interfaces de rol que Partida y
  * delega cada llamada en ella, sin agregar lógica.
  *
- * Todavía NO está conectada (el Ensamblador, los Modelos y el EDA siguen usando Partida). Queda
- * lista para dos cosas pendientes:
+ * Hoy la usa EnsambladorJugador: los Modelos consultan la réplica a través de ella. El modo local
+ * (Ensamblador) y el EDA (Aplicador, Ejecutor) todavía usan Partida directamente.
+ * Pendientes (ver Pendientes.md, puntos 6 y 7):
  *  - que nadie fuera del Dominio conozca la clase Partida, solo esta fachada;
- *  - mover aquí la traducción de dominio a DTO (ver Pendiente_Fachada_DTO.md).
+ *  - mover aquí la traducción de dominio a DTO.
  *
  * @author luisb
  */

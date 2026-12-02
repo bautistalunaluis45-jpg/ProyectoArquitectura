@@ -4,9 +4,7 @@
 > Al final: preguntas generales, limitaciones que conviene reconocer y un orden para exponer.
 >
 > Documentos relacionados: `Arquitectura_Paquetes.md` (qué hace cada clase), `Defensa_Broker_Local.md`
-> (detalle del Broker local), `Pendiente_Fachada_DTO.md`.
-> **Ojo:** `Decision_Errores_EDA.md` y `Enfoque_B_Explicado.md` describen el enfoque B (Request-Reply con
-> espera), que **ya no es el diseño actual** (ver decisión 6). No los presentes como vigentes.
+> (detalle del Broker local), `Pendientes.md` (lo que falta) y `Como_Jugar_En_Red.md`.
 
 ---
 
@@ -293,7 +291,7 @@ Piezas (productor / consumidor):
 
 **Por qué.**
 - Establece **una puerta** al componente Dominio, como los demás componentes (`IMensajeria`, `IDirectorioCentral`).
-- Prepara el pendiente de traducir a DTO en la capa de aplicación (`Pendiente_Fachada_DTO.md`) sin reconectar nada después.
+- Prepara el pendiente de traducir a DTO en la capa de aplicación (`Pendientes.md`, punto 7) sin reconectar nada después.
 
 **Preguntas probables.**
 - **"Una fachada que solo delega no aporta nada."**

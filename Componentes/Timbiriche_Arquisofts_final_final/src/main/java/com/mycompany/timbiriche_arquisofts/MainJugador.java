@@ -24,4 +24,6 @@ public class MainJugador {
 
         SwingUtilities.invokeLater(() -> new EnsambladorJugador(red).ensamblar());
     }
+    
+    
 }
