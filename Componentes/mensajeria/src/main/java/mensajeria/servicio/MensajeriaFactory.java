@@ -43,7 +43,7 @@ public final class MensajeriaFactory {
                 new DispatcherConTimeout(red.dispatcher(), config.getTimeoutEnvioMs()));
 
         // (4) fachada
-        mensajeria.conectar(dispatcher, buzon, buzonCliente, sender, handler, red.servidor());
+        mensajeria.conectar(dispatcher, buzon, buzonCliente, sender, handler, red.servidor(), directorio);
         return mensajeria;
     }
 }

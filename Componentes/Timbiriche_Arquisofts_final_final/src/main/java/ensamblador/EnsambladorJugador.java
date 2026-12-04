@@ -16,10 +16,8 @@ import View.VistaFinal;
 import View.VistaJuego;
 import View.VistaLobby;
 import View.VistaRegistro;
-import eda.Broker;
-import eda.PuenteMensajeria;
-import eda.Topicos;
 import eda.jugador.Aplicador;
+import eda.jugador.ConectorJugador;
 import eda.jugador.Emisor;
 import eda.jugador.ReceptorRechazos;
 import java.util.List;
@@ -32,15 +30,15 @@ import mensajeria.servicio.MensajeriaFactory;
 /**
  * Raíz de composición del NODO JUGADOR: un MVC completo sobre una réplica de la Partida.
  *
- *   Vista ─▶ Control ─▶ Modelo ─(acciones)─▶ Emisor ─COMANDOS─▶ Puente ─▶ red
+ *   Vista ─▶ Control ─▶ Modelo ─(acciones)─▶ Emisor ─COMANDOS─▶ ConectorJugador ─▶ NodoBroker
  *                         ▲  └─(consultas)─▶ Fachada ─▶ réplica
  *                         │                               ▲
  *                         ├──(observer)───────────────────┤
- *                         │                   Aplicador ◀─EVENTOS─ Puente ◀─ red
+ *                         │                   Aplicador ◀─EVENTOS─ ConectorJugador ◀─ NodoBroker
  *                         └──(rechazos)── ReceptorRechazos ◀─ERRORES─┘
  *
  * Los Modelos consultan la réplica (a través de la fachada) y mandan sus acciones al Emisor. La
- * réplica solo cambia por el Aplicador, con los eventos que el servidor ya aceptó.
+ * réplica solo cambia por el Aplicador, con los eventos que el NodoPartida ya aceptó.
  *
  * @author luisb
  */
@@ -61,20 +59,19 @@ public class EnsambladorJugador {
     public VistaRegistro ensamblar() {
         String buzon = "jugador-" + UUID.randomUUID();
 
-        // Dominio: la RÉPLICA. Su semilla se reemplaza por la del servidor (evento 1, PARTIDA_CREADA).
+        // Dominio: la RÉPLICA. Su semilla se reemplaza por la del NodoPartida (evento 1, PARTIDA_CREADA).
         Partida replica = new Partida();
         FachadaPartida dominio = new FachadaPartida(replica);
 
-        // EDA
-        Broker broker = new Broker();
-        Emisor emisor = new Emisor(broker, EnsambladorServidor.BUZON_SERVIDOR);
-        aplicador = new Aplicador(replica, broker, EnsambladorServidor.BUZON_SERVIDOR,
-                SwingUtilities::invokeLater, SINCRONIZACION_MS);
-        ReceptorRechazos rechazos = new ReceptorRechazos(SwingUtilities::invokeLater);   // MISMO hiloUI
-
-        // Mensajería y Puente
+        // Mensajería y conexión fija con el NodoBroker (publica COMANDOS; recibe EVENTOS y ERRORES)
         mensajeria = MensajeriaFactory.crearMensajeria(red.paraMensajeria(buzon));
-        PuenteMensajeria puente = new PuenteMensajeria(mensajeria, broker);
+        ConectorJugador conector = new ConectorJugador(mensajeria, ConfiguracionRed.BUZON_BROKER);
+
+        // EDA
+        Emisor emisor = new Emisor(conector);
+        aplicador = new Aplicador(replica, conector, SwingUtilities::invokeLater, SINCRONIZACION_MS);
+        ReceptorRechazos rechazos = new ReceptorRechazos(SwingUtilities::invokeLater);   // MISMO hiloUI
+        conector.conectar(aplicador, rechazos);
 
         // Modelos: consultan la réplica (fachada) y actúan a través del Emisor
         Session session = new Session(null, null);
@@ -110,15 +107,15 @@ public class EnsambladorJugador {
         modeloJuego.suscribir(modeloFinal);
         modeloFinal.suscribir(vistaFinal);
 
-        // EDA <-> red
-        broker.suscribir(Topicos.COMANDOS, puente);     // salen hacia el servidor
-        broker.suscribir(Topicos.EVENTOS, aplicador);   // entran del servidor
-        broker.suscribir(Topicos.ERRORES, rechazos);
-        mensajeria.agregarReceptor(puente);
+        // Red -> Conector (mensajes del Broker y altas/bajas de buzones del Directorio)
+        mensajeria.agregarReceptor(conector);
+        mensajeria.agregarObservadorBuzones(conector);
 
-        // Arranque: se conecta, pide el historial (y lo vuelve a pedir cada SINCRONIZACION_MS)
+        // Arranque: se registra en el Directorio, se suscribe en el Broker (y otra vez cuando el
+        // Directorio anuncie al BROKER) y pide el historial (lo repite cada SINCRONIZACION_MS)
         mensajeria.iniciar();
         mensajeria.activarBuzon();
+        conector.iniciar();
         aplicador.iniciar();
         Runtime.getRuntime().addShutdownHook(new Thread(this::detener, "detener-jugador"));
 

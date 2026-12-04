@@ -1,8 +1,9 @@
 package eda;
 
 /**
- * Canales del EDA. El nombre del tópico viaja dentro del JSON (campo "topico") cuando el mensaje
- * cruza la red, para que el nodo que lo recibe lo publique en el mismo canal.
+ * Tópicos que Jugador y Partida conocen de antemano (escritos en su código). Deben coincidir con
+ * EnsambladorBroker.TOPICOS, que es donde se dan de alta. Para el Broker son solo texto: los
+ * Conectores mandan topico.name() en el campo "topico".
  *
  * @author luisb
  */

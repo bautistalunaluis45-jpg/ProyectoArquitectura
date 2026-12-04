@@ -14,7 +14,8 @@ import java.util.Objects;
 
 /**
  * Productor del nodo jugador. Para los Modelos ocupa el lugar de la Partida: implementa las mismas
- * interfaces de acciones, pero en lugar de ejecutar, publica un COMANDO para el servidor.
+ * interfaces de acciones, pero en lugar de ejecutar, publica un COMANDO. No sabe quién lo atiende:
+ * el NodoBroker lo reenvía a los suscritos de COMANDOS (el NodoPartida).
  *
  * No espera respuesta: regresa de inmediato. El resultado llega después como evento del dominio:
  *  - aceptado: el evento numerado entra por el Aplicador y se repite en la réplica;
@@ -26,12 +27,9 @@ import java.util.Objects;
 public class Emisor implements IRegistroAcciones, ILobbyAcciones, IJuegoAcciones {
 
     private final IPublisher publisher;
-    /** Nombre del buzón del servidor en Mensajería. Lo da el Ensamblador. */
-    private final String servidor;
 
-    public Emisor(IPublisher publisher, String servidor) {
+    public Emisor(IPublisher publisher) {
         this.publisher = Objects.requireNonNull(publisher);
-        this.servidor = Objects.requireNonNull(servidor);
     }
 
     // ------------------------------------------------------------------ registro
@@ -82,6 +80,6 @@ public class Emisor implements IRegistroAcciones, ILobbyAcciones, IJuegoAcciones
     }
 
     private void enviar(String comando) {
-        publisher.publicar(Topicos.COMANDOS, Json.agregar(comando, Campos.DESTINATARIO, servidor));
+        publisher.publicar(Topicos.COMANDOS, comando);
     }
 }

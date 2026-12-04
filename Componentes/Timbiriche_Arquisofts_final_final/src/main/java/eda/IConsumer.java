@@ -1,8 +1,9 @@
 package eda;
 
 /**
- * Un consumidor recibe los mensajes de los tópicos a los que se suscribió en el Broker.
- * Se le entrega también el tópico, porque un mismo consumidor puede estar en varios.
+ * Un consumidor recibe los mensajes de un tópico. Se los entrega el Conector de su nodo, que es el
+ * que se suscribió por red en el NodoBroker (ConectorJugador: EVENTOS -> Aplicador, ERRORES ->
+ * ReceptorRechazos; ConectorPartida: COMANDOS -> Ejecutor).
  *
  * @author luisb
  */

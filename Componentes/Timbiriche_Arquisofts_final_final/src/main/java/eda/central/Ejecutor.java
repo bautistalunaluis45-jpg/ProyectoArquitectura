@@ -29,7 +29,7 @@ import java.util.logging.Logger;
  *  - rechazado (la Partida avisó un Event de rechazo): lo publica en ERRORES solo al remitente.
  *
  * Identidad: el jugador de cada comando sale de la tabla buzón -> jugador (el "remitente" lo pone
- * el Puente con lo que reporta Mensajería), NO del JSON. Así nadie puede actuar por otro.
+ * el NodoBroker con el buzón que reporta Mensajería), NO del JSON. Así nadie puede actuar por otro.
  *
  * Historial: el evento 1 es PARTIDA_CREADA con la semilla del sorteo de turnos. Cualquier buzón
  * puede pedir el historial (SOLICITAR_HISTORIAL); desde ese momento queda "conectado" y recibe los
@@ -86,7 +86,7 @@ public class Ejecutor implements IConsumer {
             return;
         }
         if (remitente == null) {
-            LOG.warning("Comando sin remitente (no pasó por el Puente): " + comando);
+            LOG.warning("Comando sin remitente (no pasó por el Broker): " + comando);
             return;
         }
         try {
@@ -217,10 +217,9 @@ public class Ejecutor implements IConsumer {
         return numerado;
     }
 
+    /** Un solo PUBLICAR sin destinatario: el Broker lo reenvía a todos los suscritos de EVENTOS. */
     private void difundir(String evento) {
-        for (String buzon : conectados) {
-            enviar(Topicos.EVENTOS, evento, buzon);
-        }
+        publisher.publicar(Topicos.EVENTOS, evento);
     }
 
     /** Manda al buzón los eventos desde 'desde' y lo deja conectado. */

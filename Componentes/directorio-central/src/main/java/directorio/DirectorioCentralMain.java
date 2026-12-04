@@ -1,28 +1,24 @@
 package directorio;
 
 import directorio.contratos.IDirectorioCentral;
-import directorio.modelo.DireccionFisica;
 import directorio.servicio.ConfiguracionDirectorioCentral;
 import directorio.servicio.DirectorioCentralFactory;
 
 /**
  * Lanza el Directorio Central. Uso:
- *   java -cp target/classes directorio.DirectorioCentralMain [ip] [puerto] [nombre] [timeoutAlive] [intervaloRevision]
- * Por omisión: 127.0.0.1 5000 DirectorioCentral 15 5
+ *   java -cp target/classes directorio.DirectorioCentralMain [archivo.config]
+ * Por omisión: config/directorio.config (IP y puerto donde escucha; ver ConfiguracionDirectorioCentral.leer).
  */
 public class DirectorioCentralMain {
     public static void main(String[] a) throws Exception {
-        String ip = a.length > 0 ? a[0] : "127.0.0.1";
-        int puerto = a.length > 1 ? Integer.parseInt(a[1]) : 5000;
-        String nombre = a.length > 2 ? a[2] : "DirectorioCentral";
-        int timeout = a.length > 3 ? Integer.parseInt(a[3]) : 15;
-        int revision = a.length > 4 ? Integer.parseInt(a[4]) : 5;
+        ConfiguracionDirectorioCentral config =
+                ConfiguracionDirectorioCentral.leer(a.length > 0 ? a[0] : "config/directorio.config");
 
-        IDirectorioCentral dir = DirectorioCentralFactory.crearDirectorioCentral(
-                new ConfiguracionDirectorioCentral(nombre, new DireccionFisica(ip, puerto), timeout, revision));
+        IDirectorioCentral dir = DirectorioCentralFactory.crearDirectorioCentral(config);
         Runtime.getRuntime().addShutdownHook(new Thread(dir::detener));
         dir.iniciar();
-        System.out.println("Directorio Central escuchando en " + ip + ":" + puerto + " (Ctrl+C para detener)");
+        System.out.println("Directorio Central escuchando en " + config.getDireccionLocal().getIp() + ":"
+                + config.getDireccionLocal().getPuerto() + " (Ctrl+C para detener)");
         Thread.currentThread().join();
     }
 }

@@ -22,8 +22,12 @@ public final class Campos {
     public static final String DESDE = "desde";
     public static final String RECHAZO = "rechazo";
 
-    // Transporte (los usan el Puente y el servidor, no el contenido del juego)
-    public static final String DESTINATARIO = "destinatario";
-    public static final String REMITENTE = "remitente";
+    // Protocolo con el NodoBroker (los usan los Conectores y el Broker, no el contenido del juego)
+    /** SUSCRIBIR, DESUSCRIBIR o PUBLICAR. */
+    public static final String OPERACION = "operacion";
     public static final String TOPICO = "topico";
+    /** Opcional: el mensaje es solo para ese buzón (rechazos, respuesta de historial). */
+    public static final String DESTINATARIO = "destinatario";
+    /** Lo agrega el Broker al reenviar: el buzón que publicó. */
+    public static final String REMITENTE = "remitente";
 }

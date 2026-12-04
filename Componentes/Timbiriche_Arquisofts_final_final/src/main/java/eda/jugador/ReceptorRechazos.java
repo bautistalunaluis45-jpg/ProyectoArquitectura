@@ -14,7 +14,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * Consumidor de ERRORES del nodo jugador. El servidor rechazó un comando de ESTE jugador: se
+ * Consumidor de ERRORES del nodo jugador. El NodoPartida rechazó un comando de ESTE jugador: se
  * convierte en el Event de rechazo del dominio (p. ej. NO_ES_TU_TURNO) y se les avisa a los
  * Modelos por su ObserverDominio, igual que si lo hubiera emitido la Partida local.
  *

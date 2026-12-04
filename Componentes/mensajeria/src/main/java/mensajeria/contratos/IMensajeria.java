@@ -11,4 +11,6 @@ public interface IMensajeria {
     void desactivarBuzon();
     void agregarReceptor(IReceptorMensajes receptor);
     void removerReceptor(IReceptorMensajes receptor);
+    void agregarObservadorBuzones(IObservadorBuzones observador);
+    void removerObservadorBuzones(IObservadorBuzones observador);
 }

@@ -21,7 +21,7 @@ import java.util.logging.Logger;
 
 /**
  * Consumidor del nodo jugador. Es el ÚNICO que cambia la réplica: repite en ella, en orden, cada
- * evento que el servidor ya aceptó. La réplica avisa a los Modelos con su observer de siempre.
+ * evento que el NodoPartida ya aceptó. La réplica avisa a los Modelos con su observer de siempre.
  *
  * Consume EVENTOS y los aplica estrictamente por "secuencia" (1, 2, 3...):
  *  - repetidos (secuencia menor a la esperada): se ignoran;
@@ -40,12 +40,11 @@ import java.util.logging.Logger;
 public class Aplicador implements IConsumer {
 
     private static final Logger LOG = Logger.getLogger(Aplicador.class.getName());
-    /** Tiempo mínimo entre dos pedidos de historial por hueco, para no saturar al servidor. */
+    /** Tiempo mínimo entre dos pedidos de historial por hueco, para no saturar al NodoPartida. */
     private static final long ESPERA_ENTRE_PEDIDOS_MS = 250;
 
     private final Partida replica;
     private final IPublisher publisher;
-    private final String servidor;
     private final Executor hiloUI;
     private final long intervaloSincronizacionMs;
 
@@ -58,17 +57,16 @@ public class Aplicador implements IConsumer {
     private boolean aplicando;
     private ScheduledExecutorService reloj;
 
-    public Aplicador(Partida replica, IPublisher publisher, String servidor, Executor hiloUI,
+    public Aplicador(Partida replica, IPublisher publisher, Executor hiloUI,
                      long intervaloSincronizacionMs) {
         this.replica = Objects.requireNonNull(replica);
         this.publisher = Objects.requireNonNull(publisher);
-        this.servidor = Objects.requireNonNull(servidor);
         this.hiloUI = Objects.requireNonNull(hiloUI);
         this.intervaloSincronizacionMs = intervaloSincronizacionMs;
         // Diagnóstico: si la réplica rechaza algo que el servidor aceptó, se desincronizó.
         replica.suscribir(evento -> {
             if (aplicando && evento.esRechazo()) {
-                LOG.severe("Réplica desincronizada: rechazó un evento aceptado por el servidor (" + evento + ")");
+                LOG.severe("Réplica desincronizada: rechazó un evento aceptado por el NodoPartida (" + evento + ")");
             }
         });
     }
@@ -129,7 +127,6 @@ public class Aplicador implements IConsumer {
         ultimoPedido = System.currentTimeMillis();
         String json = Json.agregar(Json.vacio(), Campos.DESDE, esperado);
         json = Json.agregar(json, Campos.TIPO_EVENTO, TipoEvento.SOLICITAR_HISTORIAL.name());
-        json = Json.agregar(json, Campos.DESTINATARIO, servidor);
         try {
             publisher.publicar(Topicos.COMANDOS, json);
         } catch (RuntimeException e) {
