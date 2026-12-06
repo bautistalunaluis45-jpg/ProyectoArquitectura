@@ -84,8 +84,8 @@ public class VistaJuego extends JFrame implements ObserverModelo {
         btnProponerTerminar.setBackground(Color.WHITE);
         btnProponerTerminar.setFocusPainted(false);
         btnProponerTerminar.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(203, 213, 225), 1, true),
-            BorderFactory.createEmptyBorder(6, 12, 6, 12)
+                BorderFactory.createLineBorder(new Color(203, 213, 225), 1, true),
+                BorderFactory.createEmptyBorder(6, 12, 6, 12)
         ));
         btnProponerTerminar.setCursor(new Cursor(Cursor.HAND_CURSOR));
         btnProponerTerminar.addActionListener(e -> {
@@ -112,18 +112,16 @@ public class VistaJuego extends JFrame implements ObserverModelo {
         pnlHeader.add(pnlAccionesTop, BorderLayout.EAST);
 
         // --- CONTENEDOR CENTRAL ---
-        JPanel pnlCentro = new JPanel();
-        pnlCentro.setLayout(new BoxLayout(pnlCentro, BoxLayout.Y_AXIS));
+        // BorderLayout: los jugadores arriba con su alto natural y el tablero ocupa TODO el espacio
+        // restante. Antes se usaba un GridBagLayout como envoltorio: cuando la ventana no tenía
+        // los 600px de alto que pide el tablero, GridBagLayout lo encogía a su tamaño MÍNIMO
+        // (unos 10x10 px) y el tablero se veía minúsculo. TableroPanel ya se dibuja escalado y
+        // centrado según su tamaño real, así que basta con darle el espacio disponible.
+        JPanel pnlCentro = new JPanel(new BorderLayout(0, 15));
         pnlCentro.setBackground(new Color(248, 250, 252));
 
-        pnlCentro.add(panelJugadores);
-        pnlCentro.add(Box.createVerticalStrut(15));
-        
-        // Contenedor para mantener el tablero centrado y con tamaño óptimo
-        JPanel pnlTableroWrapper = new JPanel(new GridBagLayout());
-        pnlTableroWrapper.setBackground(new Color(248, 250, 252));
-        pnlTableroWrapper.add(tableroPanel);
-        pnlCentro.add(pnlTableroWrapper);
+        pnlCentro.add(panelJugadores, BorderLayout.NORTH);
+        pnlCentro.add(tableroPanel, BorderLayout.CENTER);
 
         mainPanel.add(pnlHeader, BorderLayout.NORTH);
         mainPanel.add(pnlCentro, BorderLayout.CENTER);
@@ -156,7 +154,7 @@ public class VistaJuego extends JFrame implements ObserverModelo {
                 }
             }
             case PUNTO_SELECCIONADO, PUNTO_DESELECCIONADO, LINEA_TRAZADA, CAMBIO_TURNO, JUEGO_TERMINADO ->
-                sincronizarPaneles();
+                    sincronizarPaneles();
             case JUGADOR_ABANDONO -> {
                 if (!modelo.isActivo()) {
                     setVisible(false);           // el que salió fui yo

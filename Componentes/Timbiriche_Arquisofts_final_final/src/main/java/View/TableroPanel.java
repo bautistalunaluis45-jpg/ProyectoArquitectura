@@ -29,7 +29,8 @@ public class TableroPanel extends JPanel {
 
         setBackground(Color.WHITE);
         setPreferredSize(new Dimension(600, 600));
-        setMaximumSize(new Dimension(650, 650));
+        // Tamaño mínimo razonable: evita que un layout lo colapse a unos cuantos píxeles.
+        setMinimumSize(new Dimension(320, 320));
 
         addMouseListener(new MouseAdapter() {
             @Override
@@ -64,7 +65,7 @@ public class TableroPanel extends JPanel {
 
         int panelWidth = getWidth();
         int panelHeight = getHeight();
-        int boardSize = Math.min(panelWidth, panelHeight) - 80;
+        int boardSize = Math.max(100, Math.min(panelWidth, panelHeight) - 80);
         int startX = (panelWidth - boardSize) / 2;
         int startY = (panelHeight - boardSize) / 2;
         double spacing = (double) boardSize / (dimension - 1);
@@ -120,7 +121,7 @@ public class TableroPanel extends JPanel {
 
         int panelWidth = getWidth();
         int panelHeight = getHeight();
-        int boardSize = Math.min(panelWidth, panelHeight) - 80;
+        int boardSize = Math.max(100, Math.min(panelWidth, panelHeight) - 80);
         int startX = (panelWidth - boardSize) / 2;
         int startY = (panelHeight - boardSize) / 2;
 
@@ -142,7 +143,7 @@ public class TableroPanel extends JPanel {
                     for (RecuadroDTO rec : recuadros) {
                         int rx = (int) (startX + rec.getColumna() * spacing);
                         int ry = (int) (startY + rec.getFila() * spacing);
-                        
+
                         // Pintar recuadro completado
                         g2.setColor(new Color(jugada.getColor().getRed(), jugada.getColor().getGreen(), jugada.getColor().getBlue(), 50));
                         g2.fillRect(rx, ry, (int) spacing, (int) spacing);
@@ -187,8 +188,8 @@ public class TableroPanel extends JPanel {
 
                 if (seleccionActual != null) {
                     if (seleccionActual.getPuntoSelec() != null &&
-                        seleccionActual.getPuntoSelec().getFila() == r &&
-                        seleccionActual.getPuntoSelec().getColumna() == c) {
+                            seleccionActual.getPuntoSelec().getFila() == r &&
+                            seleccionActual.getPuntoSelec().getColumna() == c) {
                         esSeleccionado = true;
                         if (seleccionActual.getColor() != null) colorJugadorActual = seleccionActual.getColor();
                     } else {
@@ -206,20 +207,17 @@ public class TableroPanel extends JPanel {
                 }
 
                 if (esSeleccionado) {
-                    // EFECTO PADRE: Punto seleccionado (Círculo sólido grande con anillo brillante/halo)
                     g2.setColor(new Color(colorJugadorActual.getRed(), colorJugadorActual.getGreen(), colorJugadorActual.getBlue(), 80));
                     g2.fillOval(px - 14, py - 14, 28, 28); // Halo exterior
                     g2.setColor(colorJugadorActual);
                     g2.fillOval(px - 9, py - 9, 18, 18);    // Núcleo sólido
                 } else if (esDisponible) {
-                    // EFECTO PADRE: Jugada posible, visible para todos los jugadores (atenuada para quien no está en turno)
                     int opacidad = esTurnoLocal ? 255 : 120;
                     g2.setColor(new Color(colorJugadorActual.getRed(), colorJugadorActual.getGreen(), colorJugadorActual.getBlue(), 50));
                     g2.drawOval(px - 12, py - 12, 24, 24); // Anillo externo
                     g2.setColor(new Color(colorJugadorActual.getRed(), colorJugadorActual.getGreen(), colorJugadorActual.getBlue(), opacidad));
                     g2.fillOval(px - 7, py - 7, 14, 14);    // Centro
                 } else {
-                    // Punto normal inactivo
                     g2.setColor(new Color(148, 163, 184));
                     g2.fillOval(px - 5, py - 5, 10, 10);
                 }
