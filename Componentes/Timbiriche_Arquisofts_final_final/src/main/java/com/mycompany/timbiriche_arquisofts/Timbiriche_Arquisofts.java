@@ -6,7 +6,7 @@ import javax.swing.SwingUtilities;
 
 /**
  * Punto de entrada: una sola Partida compartida y un conjunto MVC por jugador.
- * Uso: Timbiriche_Arquisofts [numeroDeJugadores]   (por omisión 3)
+ * Uso: Timbiriche_Arquisofts [numeroDeJugadores]   (por omisión 3)s
  *
  * @author luisb
  */
