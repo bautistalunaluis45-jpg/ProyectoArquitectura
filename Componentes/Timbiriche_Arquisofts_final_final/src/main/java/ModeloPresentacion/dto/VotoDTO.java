@@ -1,9 +1,9 @@
 package ModeloPresentacion.dto;
 
 /**
- * Voto que el jugador emite desde la Vista (terminar o continuar la partida).
- * Copia de presentación de ModeloJuego.Voto: la Vista y el Control usan este enum para no depender
- * del dominio. DTOMapper traduce entre ambos.
+ * Voto que el jugador manda desde la Vista (terminar o seguir con la partida).
+ * Es igual a ModeloJuego.Voto; existe para que la Vista y el Control no dependan del dominio.
+ * DTOMapper hace la conversión.
  *
  * @author luisb
  */

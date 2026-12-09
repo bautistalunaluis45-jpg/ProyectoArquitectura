@@ -1,14 +1,14 @@
-package eda.jugador;
+package ModeloJuego.eda.jugador;
 
 import ModeloJuego.Avatar;
 import ModeloJuego.Partida;
 import ModeloJuego.Voto;
-import eda.Campos;
-import eda.IConsumer;
-import eda.IPublisher;
-import eda.Json;
-import eda.TipoEvento;
-import eda.Topicos;
+import ModeloJuego.eda.Campos;
+import ModeloJuego.eda.IConsumer;
+import ModeloJuego.eda.IPublisher;
+import ModeloJuego.eda.Json;
+import ModeloJuego.eda.TipoEvento;
+import ModeloJuego.eda.Topicos;
 import java.util.Objects;
 import java.util.SortedMap;
 import java.util.TreeMap;
@@ -20,27 +20,25 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * Consumidor del nodo jugador. Es el ÚNICO que cambia la réplica: repite en ella, en orden, cada
- * evento que el NodoPartida ya aceptó. La réplica avisa a los Modelos con su observer de siempre.
+ * Consumidor de EVENTOS del nodo jugador. Es la única clase que modifica la réplica: aplica en
+ * orden cada evento que la Partida central ya aceptó, y la réplica avisa a los modelos como siempre.
  *
- * Consume EVENTOS y los aplica estrictamente por "secuencia" (1, 2, 3...):
- *  - repetidos (secuencia menor a la esperada): se ignoran;
- *  - adelantados (hay un hueco): se guardan y se pide el historial desde el que falta.
- * Los rechazos (ERRORES) NO pasan por aquí: los entrega ReceptorRechazos.
+ * Los eventos se aplican según su "secuencia" (1, 2, 3...). Si llega uno repetido se ignora; si
+ * llega uno adelantado se guarda y se pide el historial desde el que falta. Los rechazos no pasan
+ * por aquí, los maneja ReceptorRechazos.
  *
- * Además, cada cierto tiempo pide el historial desde la secuencia esperada. Así se recupera
- * también el ÚLTIMO evento si se pierde (no llega otro después que delate el hueco).
+ * También pide el historial cada cierto tiempo, para recuperar el último evento si se pierde.
  *
- * Hilos: recibir() llega en el hilo de Mensajería y el reloj en el suyo; el estado de la
- * secuencia se protege con 'synchronized'. La réplica, los Modelos y las Vistas solo se tocan
- * desde 'hiloUI' (en Swing: SwingUtilities::invokeLater), en el mismo orden en que se encolan.
+ * recibir() corre en el hilo de Mensajería y el temporizador en el suyo, por eso la secuencia se
+ * protege con synchronized. La réplica, los modelos y las vistas solo se tocan desde hiloUI
+ * (en Swing, SwingUtilities::invokeLater).
  *
  * @author luisb
  */
 public class Aplicador implements IConsumer {
 
     private static final Logger LOG = Logger.getLogger(Aplicador.class.getName());
-    /** Tiempo mínimo entre dos pedidos de historial por hueco, para no saturar al NodoPartida. */
+    /** Tiempo mínimo entre dos pedidos de historial, para no saturar a la Partida central. */
     private static final long ESPERA_ENTRE_PEDIDOS_MS = 250;
 
     private final Partida replica;
@@ -48,7 +46,7 @@ public class Aplicador implements IConsumer {
     private final Executor hiloUI;
     private final long intervaloSincronizacionMs;
 
-    // Estado de la secuencia (protegido por 'this')
+    // Estado de la secuencia (protegido con this)
     private long esperado = 1;
     private final SortedMap<Long, String> adelantados = new TreeMap<>();
     private long ultimoPedido;
@@ -63,7 +61,7 @@ public class Aplicador implements IConsumer {
         this.publisher = Objects.requireNonNull(publisher);
         this.hiloUI = Objects.requireNonNull(hiloUI);
         this.intervaloSincronizacionMs = intervaloSincronizacionMs;
-        // Diagnóstico: si la réplica rechaza algo que el servidor aceptó, se desincronizó.
+        // Si la réplica rechaza algo que el servidor aceptó, quedó desincronizada.
         replica.suscribir(evento -> {
             if (aplicando && evento.esRechazo()) {
                 LOG.severe("Réplica desincronizada: rechazó un evento aceptado por el NodoPartida (" + evento + ")");
@@ -96,7 +94,6 @@ public class Aplicador implements IConsumer {
         return esperado;
     }
 
-    // ------------------------------------------------------------------ IConsumer
 
     @Override
     public void recibir(Topicos topico, String mensaje) {
@@ -105,7 +102,6 @@ public class Aplicador implements IConsumer {
         }
     }
 
-    // ------------------------------------------------------------------ EVENTOS
 
     private synchronized void ordenar(String evento) {
         long secuencia = Json.extraerNumero(evento, Campos.SECUENCIA);

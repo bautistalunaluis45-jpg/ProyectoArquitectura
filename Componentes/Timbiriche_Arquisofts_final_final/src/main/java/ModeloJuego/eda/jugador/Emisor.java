@@ -1,26 +1,25 @@
-package eda.jugador;
+package ModeloJuego.eda.jugador;
 
 import ModeloJuego.Avatar;
 import ModeloJuego.IJuegoAcciones;
 import ModeloJuego.ILobbyAcciones;
 import ModeloJuego.IRegistroAcciones;
 import ModeloJuego.Voto;
-import eda.Campos;
-import eda.IPublisher;
-import eda.Json;
-import eda.TipoEvento;
-import eda.Topicos;
+import ModeloJuego.eda.Campos;
+import ModeloJuego.eda.IPublisher;
+import ModeloJuego.eda.Json;
+import ModeloJuego.eda.TipoEvento;
+import ModeloJuego.eda.Topicos;
 import java.util.Objects;
 
 /**
- * Productor del nodo jugador. Para los Modelos ocupa el lugar de la Partida: implementa las mismas
- * interfaces de acciones, pero en lugar de ejecutar, publica un COMANDO. No sabe quién lo atiende:
- * el NodoBroker lo reenvía a los suscritos de COMANDOS (el NodoPartida).
+ * Productor del nodo jugador. Implementa las mismas interfaces de acciones que la Partida, así
+ * que los modelos lo usan igual, pero en vez de ejecutar la acción la publica como comando. El
+ * Broker se la entrega a la Partida central.
  *
- * No espera respuesta: regresa de inmediato. El resultado llega después como evento del dominio:
- *  - aceptado: el evento numerado entra por el Aplicador y se repite en la réplica;
- *  - rechazado: el Aplicador entrega el Event de rechazo a los Modelos.
- * Los Modelos ya saben reconocer las dos cosas (Solicitud pendiente + estado del dominio).
+ * No espera respuesta. Si el comando se acepta, el evento llega por el Aplicador y se aplica en
+ * la réplica; si se rechaza, el rechazo les llega a los modelos. Los modelos ya saben manejar
+ * los dos casos.
  *
  * @author luisb
  */
@@ -32,7 +31,7 @@ public class Emisor implements IRegistroAcciones, ILobbyAcciones, IJuegoAcciones
         this.publisher = Objects.requireNonNull(publisher);
     }
 
-    // ------------------------------------------------------------------ registro
+    // Registro
 
     @Override
     public void registrarJugador(String nombre, Avatar avatar) {
@@ -40,7 +39,7 @@ public class Emisor implements IRegistroAcciones, ILobbyAcciones, IJuegoAcciones
         enviar(Json.agregar(comando(TipoEvento.REGISTRAR_JUGADOR, nombre), Campos.AVATAR, avatar.name()));
     }
 
-    // ------------------------------------------------------------------ lobby y juego
+    // Lobby y juego
 
     @Override
     public void votar(Voto voto, String nombre) {
@@ -71,7 +70,6 @@ public class Emisor implements IRegistroAcciones, ILobbyAcciones, IJuegoAcciones
         enviar(json);
     }
 
-    // ------------------------------------------------------------------ internos
 
     private String comando(TipoEvento tipo, String nombre) {
         Objects.requireNonNull(nombre, "El nombre es obligatorio");

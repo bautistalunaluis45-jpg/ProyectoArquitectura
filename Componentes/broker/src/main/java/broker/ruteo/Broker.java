@@ -12,18 +12,17 @@ import mensajeria.contratos.IObservadorBuzones;
 import mensajeria.contratos.IReceptorMensajes;
 
 /**
- * Ruteador GENÉRICO por tópico: su código no tiene ningún tópico escrito (los da de alta su
- * Ensamblador con crearTopico) y no interpreta el contenido del juego ("tipoEvento" le da igual).
+ * Reenvía mensajes según su tópico. No tiene tópicos escritos en el código (los crea el
+ * EnsambladorBroker con crearTopico) y no le importa el contenido del juego.
  *
- * Lo que llega por Mensajería:
- *  - SUSCRIBIR / DESUSCRIBIR: actualiza la tabla con el buzón que lo mandó.
- *  - PUBLICAR: agrega "remitente" = buzón que lo mandó (del sobre de Mensajería; al reenviar, el
- *    sobre dirá BROKER y se perdería) y lo reenvía:
- *      · si trae "destinatario": solo a ese buzón (rechazos, respuesta de historial);
- *      · si no: a todos los suscritos del tópico.
- *  Tópico inexistente u operación desconocida: se descarta y se registra en el log.
+ * Qué hace con lo que llega por Mensajería:
+ * - SUSCRIBIR / DESUSCRIBIR: actualiza la tabla con el buzón que lo mandó.
+ * - PUBLICAR: agrega el "remitente" (el buzón que lo mandó, porque al reenviar el sobre dice
+ *   BROKER) y lo reenvía. Si trae "destinatario" solo va a ese buzón; si no, a todos los
+ *   suscritos del tópico.
+ * Si el tópico no existe o la operación es desconocida, el mensaje se descarta y se anota en el log.
  *
- * Si el Directorio da de baja un buzón, se quita de todas las suscripciones.
+ * Cuando el Directorio da de baja un buzón, se quita de todas las suscripciones.
  */
 public class Broker implements IReceptorMensajes, IObservadorBuzones {
 
@@ -42,7 +41,7 @@ public class Broker implements IReceptorMensajes, IObservadorBuzones {
         suscripciones.crearTopico(Objects.requireNonNull(topico));
     }
 
-    // ------------------------------------------------------------------ IReceptorMensajes
+    // Métodos de IReceptorMensajes
 
     @Override
     public synchronized void recibirMensaje(IMensajeCliente mensaje) {
@@ -65,7 +64,7 @@ public class Broker implements IReceptorMensajes, IObservadorBuzones {
         }
     }
 
-    // ------------------------------------------------------------------ IObservadorBuzones
+    // Métodos de IObservadorBuzones
 
     @Override
     public void buzonRegistrado(String nombreBuzon) {
@@ -78,7 +77,6 @@ public class Broker implements IReceptorMensajes, IObservadorBuzones {
         LOG.info("Buzón dado de baja; se quitan sus suscripciones: " + nombreBuzon);
     }
 
-    // ------------------------------------------------------------------ internos
 
     private void rutear(String topico, String contenido) {
         String destinatario = JsonMinimo.extraer(contenido, CamposBroker.DESTINATARIO);
@@ -99,7 +97,7 @@ public class Broker implements IReceptorMensajes, IObservadorBuzones {
         try {
             mensajeria.enviarMensaje(mensajeria.crearMensaje(buzon, contenido));
         } catch (RuntimeException e) {
-            // p. ej. "Destinatario desconocido" si el buzón ya se dio de baja
+            // por ejemplo, "Destinatario desconocido" si el buzón ya se dio de baja
             LOG.log(Level.WARNING, "No se pudo reenviar a " + buzon, e);
         }
     }

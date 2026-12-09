@@ -5,8 +5,8 @@ import ensamblador.Ensamblador;
 import javax.swing.SwingUtilities;
 
 /**
- * Punto de entrada: una sola Partida compartida y un conjunto MVC por jugador.
- * Uso: Timbiriche_Arquisofts [numeroDeJugadores]   (por omisión 3)s
+ * Versión local: una sola Partida compartida y un MVC para cada jugador.
+ * Uso: Timbiriche_Arquisofts [numeroDeJugadores] (por defecto 3)
  *
  * @author luisb
  */

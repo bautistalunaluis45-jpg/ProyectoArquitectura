@@ -12,12 +12,12 @@ import mensajeria.modelo.DireccionFisica;
 import mensajeria.servicio.ConfiguracionMensajeria;
 
 /**
- * Dónde escucha este nodo y dónde está el Directorio Central. Se lee de un archivo .config
- * (ver {@link #leer(String)}); el nodo no sabe nada más de la red: a los demás (BROKER, PARTIDA,
- * jugadores) los encuentra por nombre a través del Directorio.
+ * Datos de red del nodo: dónde escucha y dónde está el Directorio Central. Se leen de un archivo
+ * .config (ver {@link #leer(String)}). A los demás nodos (Broker, Partida y jugadores) se les
+ * busca por nombre en el Directorio.
  *
- * @param ipLocal          IP de ESTA máquina como la ven los demás (127.0.0.1 si todo corre en una sola)
- * @param puertoLocal      puerto TCP donde este nodo recibe mensajes
+ * @param ipLocal          IP de esta máquina como la ven los demás (127.0.0.1 si todo corre en una sola)
+ * @param puertoLocal      puerto TCP donde el nodo recibe mensajes
  * @param ipDirectorio     IP del Directorio Central
  * @param puertoDirectorio puerto del Directorio Central
  *
@@ -29,8 +29,8 @@ public record ConfiguracionRed(String ipLocal, int puertoLocal, String ipDirecto
     public static final int INTERVALO_ALIVE_SEGUNDOS = 5;
 
     /**
-     * Nombre del buzón del NodoBroker. Los nodos lo conocen por NOMBRE (escrito aquí); su IP y
-     * puerto los obtiene Mensajería del Directorio Central, no del .config.
+     * Nombre del buzón del Broker. Los nodos lo buscan por este nombre; la IP y el puerto los
+     * obtiene Mensajería del Directorio.
      */
     public static final String BUZON_BROKER = "BROKER";
 

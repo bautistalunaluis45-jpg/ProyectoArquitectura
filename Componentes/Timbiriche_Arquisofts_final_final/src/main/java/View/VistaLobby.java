@@ -13,7 +13,7 @@ import Control.ControlLobby;
 import ModeloPresentacion.dto.VotoDTO;
 import ModeloPresentacion.IConsultaLobby;
 import ModeloPresentacion.ObserverModelo;
-import eventos.Event;
+import ModeloPresentacion.dto.EventoDTO;
 import ModeloPresentacion.dto.JugadorLobbyDTO;
 
 import javax.swing.*;
@@ -46,15 +46,13 @@ public class VistaLobby extends JFrame implements ObserverModelo {
         }
     }
 
-    // ------------------------------------------------ ObserverModelo
 
     /**
-     * Reacciona a los eventos que reenvía ModeloLobby. La ventana se muestra mientras este jugador
-     * está en la sala de espera: el registro propio la abre; el abandono propio o el inicio de la
-     * partida la cierran.
+     * Se llama cuando ModeloLobby avisa de un evento. La ventana se muestra mientras el jugador está
+     * en la sala de espera y se cierra si abandona o si empieza la partida.
      */
     @Override
-    public void actualizar(Event evento) {
+    public void actualizar(EventoDTO evento) {
         switch (evento) {
             case JUGADOR_REGISTRADO, JUGADOR_ABANDONO, VOTO_REGISTRADO -> {
                 if (!dominio.isActivo()) {
@@ -84,7 +82,6 @@ public class VistaLobby extends JFrame implements ObserverModelo {
         }
     }
 
-    // ------------------------------------------------------------------ UI
 
     private void initUI() {
         JPanel mainPanel = new JPanel();
@@ -92,7 +89,7 @@ public class VistaLobby extends JFrame implements ObserverModelo {
         mainPanel.setBackground(Color.WHITE);
         mainPanel.setBorder(new EmptyBorder(30, 40, 30, 40));
 
-        // --- ENCABEZADO SUPERIOR (LOGO Y BOTÓN ABANDONAR) ---
+        // Encabezado con el logo y el botón de abandonar
         JPanel pnlHeader = new JPanel(new BorderLayout());
         pnlHeader.setBackground(Color.WHITE);
         pnlHeader.setMaximumSize(new Dimension(750, 45));
@@ -148,7 +145,7 @@ public class VistaLobby extends JFrame implements ObserverModelo {
         pnlHeader.add(pnlLogo, BorderLayout.WEST);
         pnlHeader.add(btnAbandonarTop, BorderLayout.EAST);
 
-        // --- TÍTULOS DE LA SALA ---
+        // Títulos de la sala
         JLabel lblBadgePartida = new JLabel("PARTIDA COMPETITIVA");
         lblBadgePartida.setFont(new Font("SansSerif", Font.BOLD, 10));
         lblBadgePartida.setForeground(new Color(37, 99, 235));
@@ -164,7 +161,7 @@ public class VistaLobby extends JFrame implements ObserverModelo {
         lblSubtitulo.setForeground(new Color(100, 116, 139));
         lblSubtitulo.setAlignmentX(CENTER_ALIGNMENT);
 
-        // --- CONTENEDOR DE JUGADORES ---
+        // Contenedor de jugadores
         pnlContenedorJugadores = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 10));
         pnlContenedorJugadores.setBackground(Color.WHITE);
         pnlContenedorJugadores.setAlignmentX(CENTER_ALIGNMENT);
@@ -202,7 +199,7 @@ public class VistaLobby extends JFrame implements ObserverModelo {
         pnlContenedorJugadores.repaint();
     }
 
-    // -------------------------------------- TARJETA INDIVIDUAL DE JUGADOR
+    // Tarjeta de cada jugador
 
     private JPanel crearTarjetaJugador(JugadorLobbyDTO dto) {
         JPanel tarjeta = new JPanel();
@@ -214,8 +211,7 @@ public class VistaLobby extends JFrame implements ObserverModelo {
             BorderFactory.createEmptyBorder(20, 10, 20, 10)
         ));
 
-        // Círculo / AvatarDTO superior con el color del jugador
-        // AvatarDTO: imagen del enum dentro de un círculo con el color del jugador
+        // Avatar dentro de un círculo con el color del jugador
         final int TAM_AVATAR = 72;
         final int TAM_ICONO = 48;
         final Color colorJugador = dto.getColor() != null ? dto.getColor() : new Color(37, 99, 235);
@@ -293,13 +289,13 @@ public class VistaLobby extends JFrame implements ObserverModelo {
             btnEstado.setForeground(new Color(71, 85, 105));
         }
 
-        // REQUISITO: Si no es tuyo (esTu == false), el botón no debe poder clickearse.
+        // Si la tarjeta no es del jugador local, el botón no se puede presionar.
         if (!dto.isEsTu()) {
             btnEstado.setEnabled(false);
             btnEstado.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
         } else {
             btnEstado.setCursor(new Cursor(Cursor.HAND_CURSOR));
-            // Asignación de acciones según su estado actual (isReady)
+            // Acción del botón según si el jugador ya está listo o no
             btnEstado.addActionListener(e -> {
                 if (dto.isIsReady()) {
                     if (control != null) {

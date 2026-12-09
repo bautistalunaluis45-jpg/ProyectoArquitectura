@@ -4,11 +4,10 @@
  */
 package ModeloJuego;
 
-import eventos.Event;
 
 /**
- * Lo implementa quien quiere enterarse de los eventos de la Partida (los Modelos de Presentación).
- * Vive en ModeloJuego para que el dominio no dependa de la presentación.
+ * Lo implementan los modelos de presentación para enterarse de los eventos de la Partida.
+ * Está en ModeloJuego para que el dominio no dependa de la presentación.
  *
  * @author luisb
  */

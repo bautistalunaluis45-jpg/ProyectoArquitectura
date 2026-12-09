@@ -6,21 +6,20 @@ import ModeloPresentacion.dto.AvatarDTO;
 import ModeloJuego.IRegistroAcciones;
 import ModeloJuego.IRegistroConsulta;
 import ModeloJuego.Jugador;
-import eventos.Event;
+import ModeloJuego.Event;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import javax.swing.SwingUtilities;
 
 /**
- * Modelo de la pantalla de registro de UN jugador.
+ * Modelo de la pantalla de registro de un jugador.
  *
- * Guarda la lista de avatares libres y es el único que da de alta y de baja al jugador en la
- * Session. Eventos que le interesan: JUGADOR_REGISTRADO y JUGADOR_ABANDONO (cambian los avatares
- * libres y confirman mi alta o mi baja) y los errores de registro (rechazan mi solicitud).
- * La Vista decide si se muestra según estoyRegistrado().
+ * Guarda los avatares libres y es el único que escribe en la Session cuando el jugador entra o
+ * sale. Le interesan JUGADOR_REGISTRADO, JUGADOR_ABANDONO y los errores de registro. La Vista se
+ * muestra o no según estoyRegistrado().
  *
- * IMPORTANTE: debe suscribirse a la Partida ANTES que ModeloLobby y ModeloPresentacionJuego, para que la
- * Session ya esté confirmada (o limpiada) cuando ellos procesen el mismo evento.
+ * Ojo: tiene que suscribirse a la Partida antes que ModeloLobby y ModeloPresentacionJuego, para
+ * que la Session ya esté actualizada cuando ellos reciban el mismo evento.
  *
  * @author luisb
  */
@@ -55,11 +54,11 @@ public class ModeloRegistro implements IConsultaRegistro, ObserverJuego {
     }
 
     /**
-     * Solicitud de registro: guarda en la Session lo pedido SIN confirmar (confirmed = false).
-     * La respuesta llega después como evento del dominio:
-     *  - JUGADOR_REGISTRADO con MI nombre y MI avatar en la lista -> confirmed = true.
-     *  - Un error de registro mientras tengo la solicitud pendiente -> se limpia la Session.
-     * No depende de que el evento llegue durante esta llamada, así que sirve igual con red.
+     * Pide registrar al jugador. Guarda los datos en la Session sin confirmar (confirmed = false).
+     * La respuesta llega después como evento:
+     * - Si llega JUGADOR_REGISTRADO y aparezco con mi nombre y avatar, se confirma.
+     * - Si llega un error de registro, se limpia la Session.
+     * No importa si el evento llega después de esta llamada, por eso funciona igual por red.
      */
     public void registrarJugador(String nombre, AvatarDTO avatarElegido, EsquemaColores colores) throws Exception {
         if (session.registroPendiente()) {
@@ -78,7 +77,7 @@ public class ModeloRegistro implements IConsultaRegistro, ObserverJuego {
         return ultimoError;
     }
 
-    /** ¿Está en la partida un jugador con MI nombre y MI avatar? */
+    /** Revisa si ya estoy en la lista de jugadores con mi nombre y mi avatar. */
     private boolean estoyEnLaLista(boolean compararAvatar) {
         String yo = session.getJugadorLocal();
         if (yo == null) {
@@ -102,9 +101,7 @@ public class ModeloRegistro implements IConsultaRegistro, ObserverJuego {
         return session.getJugadorLocal() != null && session.isConfirmed();
     }
 
-    // ------------------------------------------------------------------
-    // Dominio -> Modelo
-    // ------------------------------------------------------------------
+    // Eventos que llegan de la Partida
 
     @Override
     public void actualizar(Event evento) {
@@ -144,7 +141,7 @@ public class ModeloRegistro implements IConsultaRegistro, ObserverJuego {
     private void notificarVistas(Event evento) {
         SwingUtilities.invokeLater(() -> {
             for (ObserverModelo obs : observadores) {
-                obs.actualizar(evento);
+                obs.actualizar(DTOMapper.toEventoDTO(evento));
             }
         });
     }

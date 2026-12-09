@@ -4,7 +4,6 @@
  */
 package ModeloJuego;
 
-import eventos.Event;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -69,8 +68,8 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
     }
 
     /**
-     * Cambia la semilla ANTES de que empiece la partida. Lo usa la réplica de cada jugador para
-     * adoptar la semilla que eligió el servidor (llega en el primer evento del historial).
+     * Cambia la semilla antes de que empiece la partida. La réplica de cada jugador lo usa para
+     * tomar la semilla del servidor, que llega en el primer evento del historial.
      */
     public void fijarSemilla(long semilla) {
         if (estado != EstadoPartida.PREPARANDO) {
@@ -80,9 +79,9 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
     }
 
     /**
-     * Revuelve los bits de la semilla (finalizador de SplitMix64). java.util.Random sortea mal con
-     * semillas parecidas entre sí (0, 1, 2... o la hora): con esto el sorteo es parejo con
-     * cualquier semilla y sigue siendo determinista.
+     * Mezcla los bits de la semilla (como el final de SplitMix64). java.util.Random da resultados
+     * muy parecidos con semillas cercanas, como 0, 1, 2 o la hora; con esto el sorteo sale parejo
+     * y sigue siendo el mismo para la misma semilla.
      */
     private static long mezclar(long semilla) {
         long z = semilla + 0x9E3779B97F4A7C15L;
@@ -153,7 +152,7 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
    
     
 
-    /** Avisa a cada observador suscrito del hecho ocurrido; ellos consultan el detalle. */
+    /** Avisa a los observadores lo que pasó; ellos consultan los detalles. */
     private void notificar(Event evento) {
         for (ObserverJuego obs : observadores) {
             obs.actualizar(evento);
@@ -378,7 +377,7 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
             turnoActual = siguiente;
             onSelect = null;
         } else if(onSelect != null) {
-            // Al liberarse sus líneas pueden aparecer destinos nuevos: se refresca la selección
+            // Al quitar sus líneas pueden quedar nuevos destinos, así que se actualiza la selección
             Punto sel = onSelect.getPutnoJugado();
             onSelect = tablero.seleccionarPunto(sel.getFila(), sel.getColumna());
         }

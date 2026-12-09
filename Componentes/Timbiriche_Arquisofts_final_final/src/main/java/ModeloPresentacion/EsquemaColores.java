@@ -16,10 +16,10 @@ import java.util.Map;
  */
 public enum EsquemaColores {
     ORIGINAl(
-        Color.decode("#2563EB"), // rojo
-        Color.decode("#DC2626"), // azul oscuro
-        Color.decode("#FF852D"), // verde azulado
-        Color.decode("#059669")  // naranja
+        Color.decode("#2563EB"), // azul
+        Color.decode("#DC2626"), // rojo
+        Color.decode("#FF852D"), // naranja
+        Color.decode("#059669")  // verde
     ),
         AQUA_POP(
         Color.decode("#29ABE2"), // azul cielo
@@ -56,7 +56,9 @@ public enum EsquemaColores {
         return colores.get(colorLogico);
     }
 
-    /** Los colores del esquema en orden (para que la Vista los muestre sin conocer ColorJugador). */
+    /**
+     * Regresa los colores del esquema en orden, para que la Vista no tenga que usar ColorJugador.
+     */
     public List<Color> getColores() {
         return List.copyOf(colores.values());
     }

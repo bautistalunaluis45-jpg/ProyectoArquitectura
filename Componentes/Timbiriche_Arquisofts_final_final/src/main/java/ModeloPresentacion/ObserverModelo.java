@@ -1,12 +1,12 @@
 package ModeloPresentacion;
 
-import eventos.Event;
+import ModeloPresentacion.dto.EventoDTO;
 
 /**
- * Lo que un Modelo le avisa a quien lo observa (sus Vistas y, en un caso, otro Modelo).
- * El evento solo dice qué pasó; el receptor consulta el detalle con los get del Modelo.
+ * Lo implementan las vistas (y ModeloFinal) para enterarse de lo que pasa en un modelo.
+ * El evento solo dice qué pasó; los datos se piden con los get del modelo.
  */
 public interface ObserverModelo {
 
-    void actualizar(Event evento);
+    void actualizar(EventoDTO evento);
 }

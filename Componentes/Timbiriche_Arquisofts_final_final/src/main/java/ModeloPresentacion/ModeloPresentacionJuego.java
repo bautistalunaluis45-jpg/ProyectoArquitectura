@@ -12,17 +12,17 @@ import ModeloPresentacion.dto.JugadorPanelDTO;
 import ModeloPresentacion.dto.JugadorTableroDTO;
 import ModeloPresentacion.dto.SeleccionDTO;
 import ModeloPresentacion.dto.VotacionDTO;
-import eventos.Event;
+import ModeloJuego.Event;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import javax.swing.SwingUtilities;
 
 /**
- * Modelo de la pantalla de partida de UN jugador.
+ * Modelo de la pantalla de partida de un jugador.
  *
- * Flujo: Partida -> actualizar(Event) -> este Modelo relee el dominio y reemplaza los DTOs
- * afectados -> avisa a sus Vistas con el mismo evento -> la Vista consulta con los get (que solo
- * devuelven lo ya guardado, no vuelven a tocar el dominio).
+ * Cuando la Partida avisa un evento, este modelo vuelve a leer lo que cambió, actualiza sus DTOs
+ * y les avisa a sus vistas. Las vistas luego piden los datos con los get, que solo regresan lo
+ * que ya está guardado.
  *
  * @author luisb
  */
@@ -33,7 +33,7 @@ public class ModeloPresentacionJuego implements ObserverJuego, IConsultaJuego {
     private final IJuegoAcciones acciones;
     private final List<ObserverModelo> observadores;
 
-    // Datos visuales: DTOs ya armados, nunca entidades del dominio.
+    // Datos para la vista, ya convertidos a DTO
     private List<JugadorPanelDTO> jugadoresPanel = List.of();
     private List<JugadaDTO> jugadas = List.of();
     private SeleccionDTO seleccion;
@@ -42,7 +42,9 @@ public class ModeloPresentacionJuego implements ObserverJuego, IConsultaJuego {
 
     /** true desde que arranca la partida hasta que este jugador sale de ella o pasa a resultados. */
     private boolean activo;
-    /** Mi solicitud sin respuesta (NINGUNA si no hay): decide si un rechazo es mío. */
+    /**
+     * Solicitud que mandé y que todavía no tiene respuesta (NINGUNA si no hay). Sirve para saber si un rechazo es mío.
+     */
     private Solicitud pendiente = Solicitud.NINGUNA;
     private Event ultimoError;
     private boolean finalSolicitado;
@@ -60,10 +62,8 @@ public class ModeloPresentacionJuego implements ObserverJuego, IConsultaJuego {
         }
     }
 
-    // ------------------------------------------------------------------
-    // Control -> Modelo (comandos). Cada comando es una SOLICITUD: si se acepta llega el evento
-    // de siempre; si se rechaza llega un evento de rechazo que se le pasa a la Vista.
-    // ------------------------------------------------------------------
+    // Comandos que llegan del Control. Cada uno es una solicitud: si se acepta llega el evento
+    // normal, y si se rechaza llega un evento de rechazo que se le pasa a la Vista.
 
     public void seleccionarPunto(int x, int y) throws Exception {
         solicitar(Solicitud.SELECCION);
@@ -71,8 +71,8 @@ public class ModeloPresentacionJuego implements ObserverJuego, IConsultaJuego {
     }
 
     /**
-     * Solicitud de abandono: no cambia nada todavía. Si el dominio acepta, llega JUGADOR_ABANDONO
-     * y yo ya no aparezco en la lista; si lo rechaza, llega el rechazo y se le avisa a la Vista.
+     * Pide abandonar. Aquí todavía no cambia nada: si se acepta llega JUGADOR_ABANDONO y el jugador
+     * ya no aparece en la lista; si se rechaza, se le avisa a la Vista.
      */
     public void abandonarJuego() throws Exception {
         solicitar(Solicitud.ABANDONO);
@@ -99,8 +99,8 @@ public class ModeloPresentacionJuego implements ObserverJuego, IConsultaJuego {
     }
 
     /**
-     * Pasa este jugador a la pantalla de resultados. Solo se hace una vez, y solo si sigue en la
-     * partida. La Vista de la partida se oculta y ModeloFinal arma los resultados.
+     * Manda al jugador a la pantalla de resultados. Solo pasa una vez y solo si sigue en la
+     * partida. La vista del juego se oculta y ModeloFinal arma los resultados.
      */
     public void verResultados() {
         if (!activo || finalSolicitado) {
@@ -111,9 +111,7 @@ public class ModeloPresentacionJuego implements ObserverJuego, IConsultaJuego {
         notificarVistas(Event.RESULTADOS_SOLICITADOS);
     }
 
-    // ------------------------------------------------------------------
-    // Vista -> Modelo (consultas): solo devuelven lo ya guardado
-    // ------------------------------------------------------------------
+    // Consultas de la Vista: regresan lo que ya está guardado
 
     @Override
     public boolean isActivo() {
@@ -168,14 +166,10 @@ public class ModeloPresentacionJuego implements ObserverJuego, IConsultaJuego {
         return votacion;
     }
 
-    // ------------------------------------------------------------------
-    // Dominio -> Modelo
-    //
-    // Eventos que le interesan a la pantalla de partida:
-    //   JUEGO_INICIADO, PUNTO_SELECCIONADO, PUNTO_DESELECCIONADO, LINEA_TRAZADA,
-    //   CAMBIO_TURNO, JUGADOR_ABANDONO, VOTO_REGISTRADO, JUEGO_TERMINADO.
-    // No le interesa JUGADOR_REGISTRADO (es del lobby).
-    // ------------------------------------------------------------------
+    // Eventos que llegan de la Partida.
+    // A esta pantalla le interesan JUEGO_INICIADO, PUNTO_SELECCIONADO, PUNTO_DESELECCIONADO,
+    // LINEA_TRAZADA, CAMBIO_TURNO, JUGADOR_ABANDONO, VOTO_REGISTRADO y JUEGO_TERMINADO.
+    // JUGADOR_REGISTRADO es del lobby.
 
     @Override
     public void actualizar(Event evento) {
@@ -192,7 +186,7 @@ public class ModeloPresentacionJuego implements ObserverJuego, IConsultaJuego {
         switch (evento) {
             case JUEGO_INICIADO -> {
                 if (!sigoEnLaPartida()) {
-                    return;                      // no entré a esta partida (p. ej. abandoné en el lobby)
+                    return;                      // no entré a esta partida, por ejemplo si abandoné en el lobby
                 }
                 activo = true;
                 finalSolicitado = false;
@@ -249,8 +243,8 @@ public class ModeloPresentacionJuego implements ObserverJuego, IConsultaJuego {
                 refrescarPanel();
                 refrescarVotacion();
                 notificarVistas(evento);
-                // Si terminó por acuerdo, primero se ve el aviso y el jugador pasa a resultados
-                // desde la Vista; en cualquier otro caso se pasa de inmediato.
+                // Si se terminó por votación, primero se muestra el aviso y el jugador pasa a resultados
+                // desde la Vista. Si no, pasa de una vez.
                 if (votacion.getResultado() != ResultadoVotacionDTO.GANO_A_FAVOR) {
                     verResultados();
                 }
@@ -263,9 +257,7 @@ public class ModeloPresentacionJuego implements ObserverJuego, IConsultaJuego {
         notificarVistas(evento);
     }
 
-    // ------------------------------------------------------------------
-    // Refrescos: cada uno relee el dominio y REEMPLAZA su DTO completo
-    // ------------------------------------------------------------------
+    // Cada método vuelve a leer el dominio y reemplaza su DTO completo
 
     private void refrescarPanel() {
         try {
@@ -303,9 +295,7 @@ public class ModeloPresentacionJuego implements ObserverJuego, IConsultaJuego {
         }
     }
 
-    // ------------------------------------------------------------------
-    // Utilidades internas
-    // ------------------------------------------------------------------
+    // Métodos de apoyo
 
     private Jugador buscarLocal() throws Exception {
         String local = session.getJugadorLocal();
@@ -321,9 +311,9 @@ public class ModeloPresentacionJuego implements ObserverJuego, IConsultaJuego {
     }
 
     /**
-     * ¿Este evento es la respuesta ACEPTADA a mi solicitud? Se decide por el estado del dominio,
-     * no por el momento en que llega (así funciona igual cuando la respuesta llegue por la red).
-     * El abandono se resuelve en JUGADOR_ABANDONO.
+     * Revisa si el evento significa que mi solicitud se aceptó. Se ve por el estado del dominio y
+     * no por el momento en que llega, así funciona igual cuando la respuesta viene por la red.
+     * El abandono se revisa aparte, en JUGADOR_ABANDONO.
      */
     private void resolverPendiente(Event evento) {
         boolean aceptada = switch (pendiente) {
@@ -371,7 +361,7 @@ public class ModeloPresentacionJuego implements ObserverJuego, IConsultaJuego {
     private void notificarVistas(Event evento) {
         SwingUtilities.invokeLater(() -> {
             for (ObserverModelo obs : observadores) {
-                obs.actualizar(evento);
+                obs.actualizar(DTOMapper.toEventoDTO(evento));
             }
         });
     }

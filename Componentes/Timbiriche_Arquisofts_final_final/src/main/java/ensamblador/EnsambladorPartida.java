@@ -1,19 +1,16 @@
 package ensamblador;
 
 import ModeloJuego.Partida;
-import eda.central.ConectorPartida;
-import eda.central.Ejecutor;
+import ModeloJuego.eda.central.ConectorPartida;
+import ModeloJuego.eda.central.Ejecutor;
 import java.util.Objects;
 import mensajeria.contratos.IMensajeria;
 import mensajeria.servicio.MensajeriaFactory;
 
 /**
- * Raíz de composición del NODO PARTIDA. No tiene MVC: solo la Partida real, el Ejecutor y su
- * conexión fija con el NodoBroker.
- *
- *   NodoBroker ─COMANDOS─▶ ConectorPartida ─▶ Ejecutor ─▶ Partida real
- *                                                │
- *   NodoBroker ◀─EVENTOS / ERRORES─ ConectorPartida ◀┘
+ * Arma el nodo de la Partida. No tiene MVC, solo la Partida real, el Ejecutor y la conexión
+ * con el Broker. Los comandos llegan por ConectorPartida y se los pasa al Ejecutor; los eventos
+ * y errores salen por el mismo conector.
  *
  * @author luisb
  */
@@ -31,10 +28,10 @@ public class EnsambladorPartida {
 
     /** Arma el nodo y lo conecta a la red. */
     public Ejecutor ensamblar() {
-        // Dominio: la Partida REAL. Su semilla (al azar) viaja a las réplicas en el evento 1.
+        // La Partida real. Su semilla es al azar y se manda a las réplicas en el primer evento.
         Partida partida = new Partida();
 
-        // Mensajería y conexión fija con el NodoBroker (recibe COMANDOS; publica EVENTOS y ERRORES)
+        // Mensajería y conexión con el Broker
         mensajeria = MensajeriaFactory.crearMensajeria(red.paraMensajeria(BUZON_PARTIDA));
         ConectorPartida conector = new ConectorPartida(mensajeria, ConfiguracionRed.BUZON_BROKER);
 
@@ -42,12 +39,12 @@ public class EnsambladorPartida {
         Ejecutor ejecutor = new Ejecutor(partida, conector);
         conector.conectar(ejecutor);
 
-        // Red -> Conector (mensajes del Broker y altas/bajas de buzones del Directorio)
+        // La red le pasa al conector los mensajes del Broker y los avisos de altas y bajas del Directorio
         mensajeria.agregarReceptor(conector);
         mensajeria.agregarObservadorBuzones(conector);
 
-        // Arranque: se registra en el Directorio y se suscribe a COMANDOS en el Broker
-        // (y otra vez cuando el Directorio anuncie al BROKER)
+        // Al arrancar se registra en el Directorio y se suscribe a COMANDOS en el Broker
+        // (otra vez si el Broker se reinicia)
         mensajeria.iniciar();
         mensajeria.activarBuzon();
         conector.iniciar();

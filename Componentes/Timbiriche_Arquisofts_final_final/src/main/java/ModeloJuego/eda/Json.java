@@ -1,13 +1,13 @@
-package eda;
+package ModeloJuego.eda;
 
 /**
- * Utilidad mínima para los mensajes del EDA: objetos JSON PLANOS (sin objetos ni arreglos
- * anidados) con valores de texto o numéricos.
+ * Funciones sencillas para los mensajes JSON. Solo maneja objetos planos (sin objetos ni
+ * arreglos anidados) con valores de texto o numéricos.
  *
- * {@link #agregar} pone el campo AL PRINCIPIO y {@link #extraer} devuelve la PRIMERA aparición.
- * Así, agregar un campo que ya existe equivale a reemplazarlo: el último que se agregó es el que
- * se lee. Esto importa para "remitente", que pone el Puente: aunque un cliente lo falsifique en
- * su comando, se lee el que puso el Puente.
+ * {@link #agregar} pone el campo al principio y {@link #extraer} lee la primera vez que
+ * aparece. Por eso, si se agrega un campo que ya existía, se lee el último que se agregó.
+ * Esto sirve para "remitente": aunque un jugador lo ponga en su comando, se lee el que
+ * agrega el Broker.
  *
  * @author luisb
  */
@@ -85,7 +85,6 @@ public final class Json {
         return sb.toString();
     }
 
-    // ------------------------------------------------------------------ internos
 
     private static String insertar(String json, String par) {
         String t = json.trim();
@@ -96,7 +95,7 @@ public final class Json {
         return "{" + par + (cuerpo.isEmpty() ? "" : "," + cuerpo) + "}";
     }
 
-    /** Recorre las claves del objeto y devuelve dónde empieza el valor de 'campo' (o -1). */
+    /** Busca el campo entre las claves del objeto y regresa dónde empieza su valor, o -1. */
     private static int inicioValor(String json, String campo) {
         int i = saltarEspacios(json, 0);
         if (i >= json.length() || json.charAt(i) != '{') {

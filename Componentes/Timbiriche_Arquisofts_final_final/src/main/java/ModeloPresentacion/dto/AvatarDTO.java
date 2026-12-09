@@ -1,9 +1,9 @@
 package ModeloPresentacion.dto;
 
 /**
- * Avatar que la Vista muestra y que el jugador elige al registrarse.
- * Copia de presentación de ModeloJuego.Avatar: la Vista y el Control usan este enum para no depender
- * del dominio. DTOMapper traduce entre ambos.
+ * Avatar que el jugador elige al registrarse y que se muestra en la Vista.
+ * Es igual a ModeloJuego.Avatar; existe para que la Vista y el Control no dependan del dominio.
+ * DTOMapper hace la conversión.
  *
  * @author luisb
  */

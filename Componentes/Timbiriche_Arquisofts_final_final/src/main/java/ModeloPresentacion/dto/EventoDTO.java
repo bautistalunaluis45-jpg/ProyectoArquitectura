@@ -1,14 +1,14 @@
-package eventos;
+package ModeloPresentacion.dto;
 
 /**
- * Hechos que viajan por el observer push. El evento solo dice QUÉ pasó;
- * quien lo recibe consulta el detalle con un get.
+ * Lo que los modelos de presentación les avisan a las vistas. Tiene los mismos valores que
+ * ModeloJuego.Event; existe para que la Vista no dependa del dominio. DTOMapper hace la conversión.
+ *
+ * @author luisb
  */
-public enum Event {
+public enum EventoDTO {
 
-    // ------------------------------------------------------------------
-    // Dominio -> Modelo (los 9 notificar que emite Partida)
-    // ------------------------------------------------------------------
+    // Avisos que vienen de la Partida
 
     /** Un jugador se registró. */
     JUGADOR_REGISTRADO,
@@ -37,21 +37,17 @@ public enum Event {
     /** La partida terminó: tablero completo, acuerdo de fin o un solo jugador. */
     JUEGO_TERMINADO,
 
-    // ------------------------------------------------------------------
-    // Modelo -> Modelo / Vista (no los emite el Dominio)
-    // ------------------------------------------------------------------
+    // Eventos entre modelos y vistas (la Partida no los manda)
 
     /**
-     * Este jugador pasa a la pantalla de resultados. Lo emite ModeloPresentacionJuego (solo para
-     * los jugadores que siguen en la partida) y lo escuchan VistaJuego y ModeloFinal.
+     * El jugador pasa a la pantalla de resultados. Lo manda ModeloPresentacionJuego, solo a los
+     * jugadores que siguen en la partida, y lo reciben VistaJuego y ModeloFinal.
      */
     RESULTADOS_SOLICITADOS,
 
-    // ------------------------------------------------------------------
-    // Dominio -> Modelo: solicitud RECHAZADA (sustituyen a las excepciones).
-    // Le llegan a todos los observadores; solo lo maneja el Modelo que tiene una solicitud
-    // pendiente. El texto que ve el usuario lo decide la Vista (View.MensajesError).
-    // ------------------------------------------------------------------
+    // Rechazos: la Partida los manda en lugar de lanzar excepciones.
+    // Les llegan a todos los observadores, pero solo los atiende el modelo que tenía una solicitud
+    // pendiente. El texto que se muestra lo decide la Vista (View.MensajesError) a partir de EventoDTO.
     PARTIDA_EN_CURSO(true),
     PARTIDA_COMPLETA(true),
     PARTIDA_NO_INICIADA(true),
@@ -73,11 +69,11 @@ public enum Event {
 
     private final boolean rechazo;
 
-    Event() {
+    EventoDTO() {
         this(false);
     }
 
-    Event(boolean rechazo) {
+    EventoDTO(boolean rechazo) {
         this.rechazo = rechazo;
     }
 

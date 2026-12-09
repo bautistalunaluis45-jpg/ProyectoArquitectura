@@ -5,12 +5,11 @@ import ensamblador.EnsambladorJugador;
 import javax.swing.SwingUtilities;
 
 /**
- * Arranca UN jugador (una ventana). Se pueden abrir varios en la misma máquina.
- * Antes deben estar corriendo el Directorio Central y MainServidor.
+ * Inicia un jugador con su propia ventana. Se pueden abrir varios en la misma computadora.
+ * Antes hay que iniciar el Directorio Central y MainServidor.
  *
  * Uso: MainJugador [archivo.config]
- * Por omisión: config/jugador.config (IP y puerto propios + IP y puerto del Directorio).
- * Con nodo.puerto = 0 cada jugador toma un puerto libre.
+ * Si no se indica, se usa config/jugador.config. Con nodo.puerto = 0 cada jugador toma un puerto libre.
  *
  * @author luisb
  */

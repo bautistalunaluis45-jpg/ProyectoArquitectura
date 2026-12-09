@@ -4,14 +4,12 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Puerta de entrada al componente Dominio: implementa las mismas interfaces de rol que Partida y
- * delega cada llamada en ella, sin agregar lógica.
+ * Fachada de ModeloJuego. Implementa las mismas interfaces que Partida y solo le pasa cada
+ * llamada, sin agregar lógica.
  *
- * Hoy la usa EnsambladorJugador: los Modelos consultan la réplica a través de ella. El modo local
- * (Ensamblador) y el EDA (Aplicador, Ejecutor) todavía usan Partida directamente.
- * Pendientes (ver Pendientes.md, puntos 6 y 7):
- *  - que nadie fuera del Dominio conozca la clase Partida, solo esta fachada;
- *  - mover aquí la traducción de dominio a DTO.
+ * Por ahora solo la usa EnsambladorJugador, para que los modelos consulten la réplica. El modo
+ * local (Ensamblador) y el EDA (Aplicador, Ejecutor) todavía usan Partida directamente.
+ * Pendiente (ver Pendientes.md): que fuera de ModeloJuego nadie use Partida, solo esta fachada.
  *
  * @author luisb
  */
@@ -24,7 +22,7 @@ public class FachadaPartida implements IRegistroConsulta, IRegistroAcciones,
         this.partida = Objects.requireNonNull(partida);
     }
 
-    // ------------------------------------------------------------------ Registro
+    // Registro
 
     @Override
     public void registrarJugador(String nombre, Avatar avatar) throws Exception {
@@ -42,7 +40,7 @@ public class FachadaPartida implements IRegistroConsulta, IRegistroAcciones,
         return partida.getJugadores();
     }
 
-    // ------------------------------------------------------------------ Lobby y Juego (acciones)
+    // Acciones del lobby y del juego
 
     /** Lo declaran ILobbyAcciones e IJuegoAcciones. */
     @Override
@@ -71,7 +69,7 @@ public class FachadaPartida implements IRegistroConsulta, IRegistroAcciones,
         partida.proponerFin(nombre);
     }
 
-    // ------------------------------------------------------------------ Lobby y Juego (consultas)
+    // Consultas del lobby y del juego
 
     /** La declaran ILobbyConsulta e IJuegoConsulta. */
     @Override
@@ -109,7 +107,7 @@ public class FachadaPartida implements IRegistroConsulta, IRegistroAcciones,
         return partida.getDimension();
     }
 
-    // ------------------------------------------------------------------ Final
+    // Final
 
     @Override
     public List<Jugador> getClasificacion() throws Exception {

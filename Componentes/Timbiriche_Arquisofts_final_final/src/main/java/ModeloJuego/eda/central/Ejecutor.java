@@ -1,15 +1,15 @@
-package eda.central;
+package ModeloJuego.eda.central;
 
 import ModeloJuego.Avatar;
 import ModeloJuego.Partida;
 import ModeloJuego.Voto;
-import eda.Campos;
-import eda.IConsumer;
-import eda.IPublisher;
-import eda.Json;
-import eda.TipoEvento;
-import eda.Topicos;
-import eventos.Event;
+import ModeloJuego.eda.Campos;
+import ModeloJuego.eda.IConsumer;
+import ModeloJuego.eda.IPublisher;
+import ModeloJuego.eda.Json;
+import ModeloJuego.eda.TipoEvento;
+import ModeloJuego.eda.Topicos;
+import ModeloJuego.Event;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -22,22 +22,22 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * Consumidor de COMANDOS del nodo central y ÚNICA autoridad del juego. Procesa un comando a la vez
- * sobre la Partida real:
- *  - aceptado: arma el evento desde cero, le da la siguiente "secuencia", lo guarda en el historial
- *    y lo publica en EVENTOS para cada buzón conectado;
- *  - rechazado (la Partida avisó un Event de rechazo): lo publica en ERRORES solo al remitente.
+ * Consumidor de COMANDOS del nodo central. Es el que decide qué pasa en el juego. Ejecuta un
+ * comando a la vez sobre la Partida real:
+ * - Si se acepta, crea el evento con la siguiente secuencia, lo guarda en el historial y lo
+ *   publica en EVENTOS.
+ * - Si la Partida lo rechaza, publica el rechazo en ERRORES solo para quien lo mandó.
  *
- * Identidad: el jugador de cada comando sale de la tabla buzón -> jugador (el "remitente" lo pone
- * el NodoBroker con el buzón que reporta Mensajería), NO del JSON. Así nadie puede actuar por otro.
+ * El jugador de cada comando se saca del buzón que lo mandó (el Broker pone el "remitente"),
+ * no del JSON. Así nadie puede jugar por otro.
  *
- * Historial: el evento 1 es PARTIDA_CREADA con la semilla del sorteo de turnos. Cualquier buzón
- * puede pedir el historial (SOLICITAR_HISTORIAL); desde ese momento queda "conectado" y recibe los
- * eventos nuevos, aunque todavía no se registre (así su pantalla de registro ve los avatares
- * ocupados). Un jugador que entra tarde reconstruye la partida aplicando el historial completo.
+ * El evento 1 es PARTIDA_CREADA y trae la semilla para sortear los turnos. Cualquier buzón puede
+ * pedir el historial; desde ese momento recibe los eventos nuevos aunque no se haya registrado,
+ * para que su pantalla de registro vea qué avatares están ocupados. Si un jugador entra tarde,
+ * reconstruye la partida con el historial.
  *
- * Publica una vez por comando aceptado (el comando mismo), no por cada notificación del observer:
- * las réplicas generan sus propios eventos derivados al repetir el comando.
+ * Se publica un evento por cada comando aceptado y no por cada aviso de la Partida, porque las
+ * réplicas generan los demás eventos solas al repetir el comando.
  *
  * @author luisb
  */
@@ -52,7 +52,7 @@ public class Ejecutor implements IConsumer {
     private final List<String> historial = new ArrayList<>();
     /** Buzones que reciben los EVENTOS (registrados o solo observando). */
     private final Set<String> conectados = new LinkedHashSet<>();
-    /** Buzón -> nombre del jugador registrado con ese buzón. */
+    /** Nombre del jugador registrado en cada buzón. */
     private final Map<String, String> jugadorPorBuzon = new LinkedHashMap<>();
 
     /** Rechazo que avisó la Partida durante el comando en curso (null si se aceptó). */
@@ -70,7 +70,6 @@ public class Ejecutor implements IConsumer {
         registrarEnHistorial(Json.agregar(creada, Campos.TIPO_EVENTO, TipoEvento.PARTIDA_CREADA.name()));
     }
 
-    // ------------------------------------------------------------------ IConsumer
 
     @Override
     public synchronized void recibir(Topicos topico, String comando) {
@@ -102,8 +101,8 @@ public class Ejecutor implements IConsumer {
     }
 
     /**
-     * Un buzón dejó de responder (lo avisará Mensajería cuando exista IObservadorBuzones): si era
-     * un jugador, la Partida lo hace abandonar, igual que si lo hubiera pedido.
+     * Un buzón dejó de responder. Si era de un jugador, la Partida lo saca como si hubiera
+     * abandonado. (Lo va a avisar Mensajería cuando exista IObservadorBuzones.)
      */
     public synchronized void jugadorDesconectado(String buzon) {
         conectados.remove(buzon);
@@ -112,7 +111,7 @@ public class Ejecutor implements IConsumer {
         }
     }
 
-    // ------------------------------------------------------------------ consultas (monitoreo y pruebas)
+    // Consultas para monitoreo y pruebas
 
     /** Secuencia del último evento aceptado. */
     public synchronized long getUltimaSecuencia() {
@@ -127,7 +126,7 @@ public class Ejecutor implements IConsumer {
         return Collections.unmodifiableMap(new LinkedHashMap<>(jugadorPorBuzon));
     }
 
-    // ------------------------------------------------------------------ comandos
+    // Comandos
 
     private void registrar(String remitente, String comando) {
         if (jugadorPorBuzon.containsKey(remitente)) {
@@ -149,7 +148,7 @@ public class Ejecutor implements IConsumer {
         } else {
             difundir(evento);
             conectados.add(remitente);
-            enviarHistorial(remitente, 1);               // entra tarde: TODO el historial
+            enviarHistorial(remitente, 1);               // entró tarde: se le manda todo el historial
         }
     }
 
@@ -189,14 +188,15 @@ public class Ejecutor implements IConsumer {
         }
     }
 
-    // ------------------------------------------------------------------ internos
 
     @FunctionalInterface
     private interface Accion {
         void ejecutar() throws Exception;
     }
 
-    /** Ejecuta sobre la Partida. Los rechazos llegan por el observer; una excepción es un error. */
+    /**
+     * Ejecuta el comando en la Partida. Los rechazos llegan por el observer; una excepción es un error.
+     */
     private void ejecutar(Accion accion) {
         try {
             accion.ejecutar();
@@ -217,7 +217,7 @@ public class Ejecutor implements IConsumer {
         return numerado;
     }
 
-    /** Un solo PUBLICAR sin destinatario: el Broker lo reenvía a todos los suscritos de EVENTOS. */
+    /** Publica sin destinatario y el Broker lo reenvía a todos los suscritos de EVENTOS. */
     private void difundir(String evento) {
         publisher.publicar(Topicos.EVENTOS, evento);
     }

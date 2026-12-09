@@ -16,10 +16,10 @@ import View.VistaFinal;
 import View.VistaJuego;
 import View.VistaLobby;
 import View.VistaRegistro;
-import eda.jugador.Aplicador;
-import eda.jugador.ConectorJugador;
-import eda.jugador.Emisor;
-import eda.jugador.ReceptorRechazos;
+import ModeloJuego.eda.jugador.Aplicador;
+import ModeloJuego.eda.jugador.ConectorJugador;
+import ModeloJuego.eda.jugador.Emisor;
+import ModeloJuego.eda.jugador.ReceptorRechazos;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
@@ -28,23 +28,17 @@ import mensajeria.contratos.IMensajeria;
 import mensajeria.servicio.MensajeriaFactory;
 
 /**
- * Raíz de composición del NODO JUGADOR: un MVC completo sobre una réplica de la Partida.
+ * Arma el nodo de un jugador: un MVC completo que trabaja sobre una réplica de la Partida.
  *
- *   Vista ─▶ Control ─▶ Modelo ─(acciones)─▶ Emisor ─COMANDOS─▶ ConectorJugador ─▶ NodoBroker
- *                         ▲  └─(consultas)─▶ Fachada ─▶ réplica
- *                         │                               ▲
- *                         ├──(observer)───────────────────┤
- *                         │                   Aplicador ◀─EVENTOS─ ConectorJugador ◀─ NodoBroker
- *                         └──(rechazos)── ReceptorRechazos ◀─ERRORES─┘
- *
- * Los Modelos consultan la réplica (a través de la fachada) y mandan sus acciones al Emisor. La
- * réplica solo cambia por el Aplicador, con los eventos que el NodoPartida ya aceptó.
+ * Los modelos consultan la réplica a través de FachadaPartida y mandan sus acciones al Emisor,
+ * que las publica como comandos en el Broker. La réplica solo cambia cuando el Aplicador recibe
+ * un evento que la Partida central ya aceptó. Los rechazos llegan por ReceptorRechazos.
  *
  * @author luisb
  */
 public class EnsambladorJugador {
 
-    /** Cada cuánto el Aplicador pide el historial pendiente (recupera eventos perdidos). */
+    /** Cada cuánto el Aplicador pide el historial para recuperar eventos perdidos. */
     public static final long SINCRONIZACION_MS = 1000;
 
     private final ConfiguracionRed red;
@@ -55,25 +49,27 @@ public class EnsambladorJugador {
         this.red = Objects.requireNonNull(red);
     }
 
-    /** Arma el nodo, lo conecta a la red y muestra la pantalla de registro. Llamar en el hilo de Swing. */
+    /**
+     * Arma el nodo, lo conecta a la red y muestra la pantalla de registro. Se llama desde el hilo de Swing.
+     */
     public VistaRegistro ensamblar() {
         String buzon = "jugador-" + UUID.randomUUID();
 
-        // Dominio: la RÉPLICA. Su semilla se reemplaza por la del NodoPartida (evento 1, PARTIDA_CREADA).
+        // Réplica de la Partida. Su semilla se cambia por la del servidor, que llega en el primer evento.
         Partida replica = new Partida();
         FachadaPartida dominio = new FachadaPartida(replica);
 
-        // Mensajería y conexión fija con el NodoBroker (publica COMANDOS; recibe EVENTOS y ERRORES)
+        // Mensajería y conexión con el Broker
         mensajeria = MensajeriaFactory.crearMensajeria(red.paraMensajeria(buzon));
         ConectorJugador conector = new ConectorJugador(mensajeria, ConfiguracionRed.BUZON_BROKER);
 
         // EDA
         Emisor emisor = new Emisor(conector);
         aplicador = new Aplicador(replica, conector, SwingUtilities::invokeLater, SINCRONIZACION_MS);
-        ReceptorRechazos rechazos = new ReceptorRechazos(SwingUtilities::invokeLater);   // MISMO hiloUI
+        ReceptorRechazos rechazos = new ReceptorRechazos(SwingUtilities::invokeLater);   // el mismo hiloUI que el Aplicador
         conector.conectar(aplicador, rechazos);
 
-        // Modelos: consultan la réplica (fachada) y actúan a través del Emisor
+        // Los modelos consultan la réplica por la fachada y mandan sus acciones al Emisor
         Session session = new Session(null, null);
         ModeloRegistro modeloRegistro = new ModeloRegistro(dominio, emisor, session);
         ModeloLobby modeloLobby = new ModeloLobby(dominio, emisor, session);
@@ -92,27 +88,27 @@ public class EnsambladorJugador {
         VistaJuego vistaJuego = new VistaJuego(modeloJuego, controlJuego);
         VistaFinal vistaFinal = new VistaFinal(controlFinal, modeloFinal);
 
-        // Dominio -> Modelos. El ORDEN importa: ModeloRegistro primero (confirma o limpia la
-        // Session con el mismo evento que después procesan el lobby y el juego). Los rechazos
-        // llegan a los mismos Modelos, en el mismo orden.
+        // Los modelos se suscriben a la réplica. ModeloRegistro va primero porque confirma o limpia
+        // la Session antes de que el lobby y el juego procesen el mismo evento. Los rechazos llegan
+        // a los mismos modelos y en el mismo orden.
         for (ObserverJuego modelo : List.<ObserverJuego>of(modeloRegistro, modeloLobby, modeloJuego)) {
             replica.suscribir(modelo);
             rechazos.suscribir(modelo);
         }
 
-        // Modelos -> Vistas (y ModeloPresentacionJuego -> ModeloFinal)
+        // Las vistas se suscriben a sus modelos, y ModeloFinal a ModeloPresentacionJuego
         modeloRegistro.suscribir(vistaRegistro);
         modeloLobby.suscribir(vistaLobby);
         modeloJuego.suscribir(vistaJuego);
         modeloJuego.suscribir(modeloFinal);
         modeloFinal.suscribir(vistaFinal);
 
-        // Red -> Conector (mensajes del Broker y altas/bajas de buzones del Directorio)
+        // La red le pasa al conector los mensajes del Broker y los avisos de altas y bajas del Directorio
         mensajeria.agregarReceptor(conector);
         mensajeria.agregarObservadorBuzones(conector);
 
-        // Arranque: se registra en el Directorio, se suscribe en el Broker (y otra vez cuando el
-        // Directorio anuncie al BROKER) y pide el historial (lo repite cada SINCRONIZACION_MS)
+        // Al arrancar se registra en el Directorio, se suscribe en el Broker y pide el historial.
+        // Si el Broker se reinicia se vuelve a suscribir, y el historial se pide cada SINCRONIZACION_MS.
         mensajeria.iniciar();
         mensajeria.activarBuzon();
         conector.iniciar();

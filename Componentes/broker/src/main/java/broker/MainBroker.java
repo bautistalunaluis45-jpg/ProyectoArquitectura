@@ -1,10 +1,10 @@
 package broker;
 
 /**
- * Arranca el NODO BROKER. Antes debe estar corriendo el Directorio Central.
+ * Inicia el nodo del Broker. Antes hay que iniciar el Directorio Central.
  *
  * Uso: MainBroker [archivo.config]
- * Por omisión: config/broker.config (IP y puerto propios + IP y puerto del Directorio).
+ * Si no se indica, se usa config/broker.config.
  */
 public class MainBroker {
 

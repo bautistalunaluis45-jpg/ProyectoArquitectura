@@ -14,7 +14,7 @@ import ModeloPresentacion.dto.AvatarDTO;
 import ModeloPresentacion.EsquemaColores;
 import ModeloPresentacion.IConsultaRegistro;
 import ModeloPresentacion.ObserverModelo;
-import eventos.Event;
+import ModeloPresentacion.dto.EventoDTO;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
@@ -58,14 +58,13 @@ public class VistaRegistro extends JFrame implements ObserverModelo {
         cargarEsquemasColor();
     }
 
-    // ------------------------------------------------ ObserverModelo
 
     /**
-     * Reacciona a los eventos que reenvía ModeloRegistro. Cualquier registro o abandono cambia los
-     * avatares libres; la ventana se muestra mientras ESTE jugador no esté registrado.
+     * Se llama cuando ModeloRegistro avisa de un evento. Cada registro o abandono cambia los avatares
+     * libres. La ventana se muestra mientras este jugador no esté registrado.
      */
     @Override
-    public void actualizar(Event evento) {
+    public void actualizar(EventoDTO evento) {
         switch (evento) {
             case JUGADOR_REGISTRADO, JUGADOR_ABANDONO -> {
                 cargarAvataresDisponibles();
@@ -84,7 +83,6 @@ public class VistaRegistro extends JFrame implements ObserverModelo {
         }
     }
 
-    // ------------------------------------------------------------------ UI
 
     private void initUI() {
         JPanel mainPanel = new JPanel();
@@ -92,7 +90,7 @@ public class VistaRegistro extends JFrame implements ObserverModelo {
         mainPanel.setBackground(Color.WHITE);
         mainPanel.setBorder(new EmptyBorder(25, 40, 25, 40));
 
-        // --- ENCABEZADO ---
+        // Encabezado
         JLabel lblBadge = new JLabel("LOBBY DE ENTRADA");
         lblBadge.setFont(new Font("SansSerif", Font.BOLD, 10));
         lblBadge.setForeground(new Color(37, 99, 235));
@@ -108,7 +106,7 @@ public class VistaRegistro extends JFrame implements ObserverModelo {
         lblSubtitulo.setForeground(new Color(100, 116, 139));
         lblSubtitulo.setAlignmentX(CENTER_ALIGNMENT);
 
-        // --- SECCIÓN: NOMBRE ---
+        // Nombre
         JPanel pnlNombreWrap = crearSeccionContenedor("Nombre de jugador");
         
         JPanel pnlCampoCentro = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 0));
@@ -126,14 +124,14 @@ public class VistaRegistro extends JFrame implements ObserverModelo {
         pnlCampoCentro.add(txtNombre);
         pnlNombreWrap.add(pnlCampoCentro);
 
-        // --- SECCIÓN: AVATAR ---
-        JPanel pnlAvatarWrap = crearSeccionContenedor("AvatarDTO");
+        // Avatar
+        JPanel pnlAvatarWrap = crearSeccionContenedor("Avatar");
         pnlContenedorAvatares = new JPanel(new FlowLayout(FlowLayout.CENTER, 12, 10));
         pnlContenedorAvatares.setBackground(Color.WHITE);
         pnlContenedorAvatares.setAlignmentX(CENTER_ALIGNMENT);
         pnlAvatarWrap.add(pnlContenedorAvatares);
 
-        // --- SECCIÓN: ESQUEMA DE COLOR ---
+        // Esquema de color
         JPanel pnlEsquemaWrap = crearSeccionContenedor("Esquema de color");
         pnlContenedorEsquemas = new JPanel(new GridLayout(2, 2, 12, 10));
         pnlContenedorEsquemas.setBackground(Color.WHITE);
@@ -141,7 +139,7 @@ public class VistaRegistro extends JFrame implements ObserverModelo {
         pnlContenedorEsquemas.setMaximumSize(new Dimension(520, 150));
         pnlEsquemaWrap.add(pnlContenedorEsquemas);
 
-        // --- BOTÓN INGRESAR ---
+        // Botón de ingresar
         JButton btnIngresar = new JButton("Ingresar a la partida →");
         btnIngresar.setFont(new Font("SansSerif", Font.BOLD, 14));
         btnIngresar.setForeground(Color.WHITE);
@@ -153,7 +151,7 @@ public class VistaRegistro extends JFrame implements ObserverModelo {
         btnIngresar.setAlignmentX(CENTER_ALIGNMENT);
         btnIngresar.addActionListener(e -> intentarIngreso());
 
-        // Ensamblar todo con espaciados limpios (sin el botón de volver)
+        // Se agregan todas las secciones con su espaciado
         mainPanel.add(lblBadge);
         mainPanel.add(Box.createVerticalStrut(8));
         mainPanel.add(lblTitulo);
@@ -188,7 +186,7 @@ public class VistaRegistro extends JFrame implements ObserverModelo {
         return panel;
     }
 
-    // ------------------------------------------------- carga de avatares
+    // Carga de avatares
 
     private void cargarAvataresDisponibles() {
         AvatarDTO seleccionPrevia = avatarSeleccionado;
@@ -226,7 +224,7 @@ public class VistaRegistro extends JFrame implements ObserverModelo {
         pnlContenedorEsquemas.repaint();
     }
 
-    // --------------------------------------- manejo de selección y errores
+    // Selección y errores
 
     private void intentarIngreso() {
         String nombre = txtNombre.getText().trim();
@@ -246,9 +244,8 @@ public class VistaRegistro extends JFrame implements ObserverModelo {
 
         try {
             control.manejarRegistro(nombre, avatarSeleccionado, esquemaSeleccionado);
-            // La respuesta llega como evento: JUGADOR_REGISTRADO oculta esta ventana y abre el
-            // lobby; un error de registro se muestra en actualizar(). Este catch queda solo para
-            // fallas inesperadas.
+            // La respuesta llega como evento: si se acepta, se oculta esta ventana y se abre el lobby;
+            // si hay error, se muestra en actualizar(). Este catch es solo para errores inesperados.
         } catch (Exception e) {
             String detalle = (e.getMessage() != null && !e.getMessage().isBlank())
                     ? e.getMessage()
@@ -258,7 +255,7 @@ public class VistaRegistro extends JFrame implements ObserverModelo {
         }
     }
 
-    // -------------------------------------- componentes visuales propios
+    // Componentes visuales
 
     private JPanel crearPanelSeleccionableAvatar(AvatarDTO avatar) {
         JPanel panel = new JPanel(new BorderLayout());

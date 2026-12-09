@@ -26,13 +26,15 @@ import ModeloPresentacion.dto.SeleccionDTO;
 import ModeloPresentacion.dto.ResultadoVotacionDTO;
 import ModeloPresentacion.dto.VotacionDTO;
 import ModeloPresentacion.dto.VotoDTO;
+import ModeloPresentacion.dto.EventoDTO;
+import ModeloJuego.Event;
 import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Apoyo interno del Modelo de Presentación: traduce objetos del dominio (ModeloJuego) a los DTOs
- * que consume la Vista. Es de paquete: nadie fuera de ModeloPresentacion lo usa.
+ * Convierte los objetos del dominio (ModeloJuego) en los DTOs que usa la Vista. Solo lo usan
+ * las clases de ModeloPresentacion.
  *
  * @author luisb
  */
@@ -40,9 +42,7 @@ final class DTOMapper {
 
     private DTOMapper() { }
 
-    // ------------------------------------------------------------------
-    // Enums: dominio <-> presentación (mismos nombres de constante)
-    // ------------------------------------------------------------------
+    // Conversión de enums entre dominio y presentación (tienen los mismos nombres)
 
     public static AvatarDTO toAvatarDTO(Avatar avatar) {
         return avatar == null ? null : AvatarDTO.valueOf(avatar.name());
@@ -54,6 +54,10 @@ final class DTOMapper {
 
     public static List<AvatarDTO> toAvataresDTO(List<Avatar> avatares) {
         return avatares.stream().map(DTOMapper::toAvatarDTO).toList();
+    }
+
+    public static EventoDTO toEventoDTO(Event evento) {
+        return evento == null ? null : EventoDTO.valueOf(evento.name());
     }
 
     public static Voto toVoto(VotoDTO voto) {

@@ -4,11 +4,11 @@ import ensamblador.ConfiguracionRed;
 import ensamblador.EnsambladorPartida;
 
 /**
- * Arranca el NODO PARTIDA. Antes deben estar corriendo el Directorio Central
- * (directorio.DirectorioCentralMain) y el NodoBroker (broker.MainBroker).
+ * Inicia el nodo de la Partida. Antes hay que iniciar el Directorio Central
+ * (directorio.DirectorioCentralMain) y el Broker (broker.MainBroker).
  *
  * Uso: MainServidor [archivo.config]
- * Por omisión: config/partida.config (IP y puerto propios + IP y puerto del Directorio).
+ * Si no se indica, se usa config/partida.config.
  *
  * @author luisb
  */

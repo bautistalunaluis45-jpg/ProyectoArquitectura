@@ -6,17 +6,17 @@ import ModeloJuego.ILobbyConsulta;
 import ModeloJuego.Voto;
 import ModeloPresentacion.dto.VotoDTO;
 import ModeloPresentacion.dto.JugadorLobbyDTO;
-import eventos.Event;
+import ModeloJuego.Event;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import javax.swing.SwingUtilities;
 
 /**
- * Modelo de la sala de espera de UN jugador.
+ * Modelo de la sala de espera de un jugador.
  *
- * Guarda la lista de jugadores del lobby ya convertida a DTO. Eventos que le interesan:
- * JUGADOR_REGISTRADO, JUGADOR_ABANDONO, VOTO_REGISTRADO y JUEGO_INICIADO. Solo reenvía a su
- * Vista los que le tocan a este jugador (los de quien aún no se registra o ya salió se ignoran).
+ * Guarda la lista de jugadores del lobby como DTOs. Le interesan JUGADOR_REGISTRADO,
+ * JUGADOR_ABANDONO, VOTO_REGISTRADO y JUEGO_INICIADO, y solo le pasa a su Vista los que tienen
+ * que ver con este jugador.
  *
  * @author luisb
  */
@@ -32,7 +32,9 @@ public class ModeloLobby implements IConsultaLobby, ObserverJuego {
 
     /** true mientras este jugador está en la sala de espera. */
     private boolean activo;
-    /** Mi solicitud sin respuesta (NINGUNA si no hay): decide si un rechazo es mío. */
+    /**
+     * Solicitud que mandé y que todavía no tiene respuesta (NINGUNA si no hay). Sirve para saber si un rechazo es mío.
+     */
     private Solicitud pendiente = Solicitud.NINGUNA;
     private Event ultimoError;
 
@@ -49,10 +51,8 @@ public class ModeloLobby implements IConsultaLobby, ObserverJuego {
         }
     }
 
-    // ------------------------------------------------------------------
-    // Control -> Modelo (comandos). Cada comando es una SOLICITUD: si se acepta llega el evento
-    // de siempre; si se rechaza llega un evento de rechazo que se le pasa a la Vista.
-    // ------------------------------------------------------------------
+    // Comandos que llegan del Control. Cada uno es una solicitud: si se acepta llega el evento
+    // normal, y si se rechaza llega un evento de rechazo que se le pasa a la Vista.
 
     public void votar(VotoDTO voto) throws Exception {
         solicitar(Solicitud.VOTO);
@@ -70,8 +70,8 @@ public class ModeloLobby implements IConsultaLobby, ObserverJuego {
     }
 
     /**
-     * Solicitud de abandono: no cambia nada todavía. Si el dominio acepta, llega JUGADOR_ABANDONO
-     * y yo ya no aparezco en la lista; si lo rechaza, llega el rechazo y se le avisa a la Vista.
+     * Pide abandonar. Aquí todavía no cambia nada: si se acepta llega JUGADOR_ABANDONO y el jugador
+     * ya no aparece en la lista; si se rechaza, se le avisa a la Vista.
      */
     public void abandonar() throws Exception {
         solicitar(Solicitud.ABANDONO);
@@ -83,8 +83,8 @@ public class ModeloLobby implements IConsultaLobby, ObserverJuego {
     }
 
     /**
-     * ¿Este evento es la respuesta ACEPTADA a mi solicitud? Se decide por el estado del dominio,
-     * no por el momento en que llega. El abandono se resuelve en JUGADOR_ABANDONO.
+     * Revisa si el evento significa que mi solicitud se aceptó. Se ve por el estado del dominio y
+     * no por el momento en que llega. El abandono se revisa aparte, en JUGADOR_ABANDONO.
      */
     private void resolverPendiente(Event evento) {
         boolean aceptada = switch (pendiente) {
@@ -132,9 +132,7 @@ public class ModeloLobby implements IConsultaLobby, ObserverJuego {
         return true;
     }
 
-    // ------------------------------------------------------------------
-    // Vista -> Modelo (consultas): solo devuelven lo ya guardado
-    // ------------------------------------------------------------------
+    // Consultas de la Vista: regresan lo que ya está guardado
 
     @Override
     public List<JugadorLobbyDTO> getJugadores() {
@@ -146,9 +144,7 @@ public class ModeloLobby implements IConsultaLobby, ObserverJuego {
         return activo;
     }
 
-    // ------------------------------------------------------------------
-    // Dominio -> Modelo
-    // ------------------------------------------------------------------
+    // Eventos que llegan de la Partida
 
     @Override
     public void actualizar(Event evento) {
@@ -212,7 +208,7 @@ public class ModeloLobby implements IConsultaLobby, ObserverJuego {
     private void notificarVistas(Event evento) {
         SwingUtilities.invokeLater(() -> {
             for (ObserverModelo obs : observadores) {
-                obs.actualizar(evento);
+                obs.actualizar(DTOMapper.toEventoDTO(evento));
             }
         });
     }

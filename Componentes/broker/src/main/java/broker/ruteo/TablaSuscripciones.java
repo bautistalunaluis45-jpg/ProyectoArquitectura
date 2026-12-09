@@ -7,8 +7,8 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Tópico -> buzones suscritos. No conoce ningún tópico de antemano: los da de alta el Broker por
- * orden de su Ensamblador (crearTopico). Thread-safe.
+ * Guarda qué buzones están suscritos a cada tópico. Los tópicos los crea el Broker cuando se lo
+ * pide su ensamblador (crearTopico). Se puede usar desde varios hilos.
  */
 public class TablaSuscripciones {
 

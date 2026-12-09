@@ -1,9 +1,9 @@
-package eda;
+package ModeloJuego.eda;
 
 /**
- * Tópicos que Jugador y Partida conocen de antemano (escritos en su código). Deben coincidir con
- * EnsambladorBroker.TOPICOS, que es donde se dan de alta. Para el Broker son solo texto: los
- * Conectores mandan topico.name() en el campo "topico".
+ * Tópicos que conocen el Jugador y la Partida. Tienen que coincidir con
+ * EnsambladorBroker.TOPICOS, que es donde se crean. Los conectores mandan topico.name()
+ * en el campo "topico".
  *
  * @author luisb
  */

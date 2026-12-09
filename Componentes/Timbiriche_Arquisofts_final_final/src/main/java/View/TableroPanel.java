@@ -29,7 +29,7 @@ public class TableroPanel extends JPanel {
 
         setBackground(Color.WHITE);
         setPreferredSize(new Dimension(600, 600));
-        // Tamaño mínimo razonable: evita que un layout lo colapse a unos cuantos píxeles.
+        // Tamaño mínimo para que el layout no lo deje demasiado chico.
         setMinimumSize(new Dimension(320, 320));
 
         addMouseListener(new MouseAdapter() {

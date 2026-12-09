@@ -1,4 +1,4 @@
-package eda;
+package ModeloJuego.eda;
 
 /**
  * Nombres de los campos de los mensajes JSON, en un solo lugar para que los dos nodos coincidan.
@@ -22,12 +22,12 @@ public final class Campos {
     public static final String DESDE = "desde";
     public static final String RECHAZO = "rechazo";
 
-    // Protocolo con el NodoBroker (los usan los Conectores y el Broker, no el contenido del juego)
+    // Campos que usan los conectores y el Broker (no son parte del juego)
     /** SUSCRIBIR, DESUSCRIBIR o PUBLICAR. */
     public static final String OPERACION = "operacion";
     public static final String TOPICO = "topico";
     /** Opcional: el mensaje es solo para ese buzón (rechazos, respuesta de historial). */
     public static final String DESTINATARIO = "destinatario";
-    /** Lo agrega el Broker al reenviar: el buzón que publicó. */
+    /** El Broker lo agrega al reenviar: es el buzón que publicó el mensaje. */
     public static final String REMITENTE = "remitente";
 }

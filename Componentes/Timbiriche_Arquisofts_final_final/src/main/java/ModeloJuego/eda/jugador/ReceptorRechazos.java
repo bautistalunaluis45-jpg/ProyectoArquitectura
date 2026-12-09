@@ -1,11 +1,11 @@
-package eda.jugador;
+package ModeloJuego.eda.jugador;
 
 import ModeloJuego.ObserverJuego;
-import eda.Campos;
-import eda.IConsumer;
-import eda.Json;
-import eda.Topicos;
-import eventos.Event;
+import ModeloJuego.eda.Campos;
+import ModeloJuego.eda.IConsumer;
+import ModeloJuego.eda.Json;
+import ModeloJuego.eda.Topicos;
+import ModeloJuego.Event;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -14,15 +14,14 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * Consumidor de ERRORES del nodo jugador. El NodoPartida rechazó un comando de ESTE jugador: se
- * convierte en el Event de rechazo del dominio (p. ej. NO_ES_TU_TURNO) y se les avisa a los
- * Modelos por su ObserverJuego, igual que si lo hubiera emitido la Partida local.
+ * Consumidor de ERRORES del nodo jugador. Cuando la Partida central rechaza un comando de este
+ * jugador, el rechazo se convierte en su Event (por ejemplo NO_ES_TU_TURNO) y se les avisa a los
+ * modelos por ObserverJuego, como si lo hubiera mandado la Partida local.
  *
- * La réplica no se toca: un rechazo no cambia nada del juego.
+ * La réplica no cambia, porque un rechazo no modifica el juego.
  *
- * Debe usar el MISMO hiloUI que el Aplicador, para que rechazos y eventos lleguen a los Modelos
- * en el orden en que entraron. Los Modelos se suscriben aquí en el mismo orden que a la réplica
- * (ModeloRegistro primero).
+ * Usa el mismo hiloUI que el Aplicador para que rechazos y eventos lleguen en orden. Los modelos
+ * se suscriben aquí en el mismo orden que a la réplica (ModeloRegistro primero).
  *
  * @author luisb
  */

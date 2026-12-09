@@ -7,7 +7,7 @@ package View;
 import Control.ControlFinal;
 import ModeloPresentacion.IConsultaFinal;
 import ModeloPresentacion.ObserverModelo;
-import eventos.Event;
+import ModeloPresentacion.dto.EventoDTO;
 import ModeloPresentacion.dto.JugadorFinalDTO;
 
 import javax.swing.*;
@@ -42,12 +42,12 @@ public class VistaFinal extends JFrame implements ObserverModelo {
         setLocationRelativeTo(null);
         getContentPane().setBackground(FONDO);
 
-        // Nace oculta: se arma y se muestra cuando el modelo avisa que ya hay resultados.
+        // Empieza oculta; se muestra cuando el modelo avisa que ya hay resultados.
     }
 
     @Override
-    public void actualizar(Event evento) {
-        if (evento == Event.RESULTADOS_SOLICITADOS) {
+    public void actualizar(EventoDTO evento) {
+        if (evento == EventoDTO.RESULTADOS_SOLICITADOS) {
             getContentPane().removeAll();
             initUI();
             getContentPane().revalidate();

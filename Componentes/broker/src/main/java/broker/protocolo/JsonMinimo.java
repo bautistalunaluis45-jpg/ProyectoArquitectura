@@ -1,11 +1,11 @@
 package broker.protocolo;
 
 /**
- * Lo mínimo de JSON que necesita el Broker, sobre objetos PLANOS (el formato que usan los nodos):
- * leer un campo de texto y agregar uno al principio. El Broker no depende del código del juego.
+ * Lo poco de JSON que necesita el Broker, para objetos planos como los que usan los nodos:
+ * leer un campo de texto y agregar uno al principio. Así el Broker no depende del código del juego.
  *
- * {@link #agregar} pone el campo AL PRINCIPIO y {@link #extraer} lee la PRIMERA aparición: el
- * "remitente" que agrega el Broker es el que se lee, aunque el publicador haya puesto otro.
+ * {@link #agregar} pone el campo al principio y {@link #extraer} lee la primera vez que aparece.
+ * Por eso se lee el "remitente" que puso el Broker aunque el que publicó haya puesto otro.
  */
 public final class JsonMinimo {
     private JsonMinimo() { }

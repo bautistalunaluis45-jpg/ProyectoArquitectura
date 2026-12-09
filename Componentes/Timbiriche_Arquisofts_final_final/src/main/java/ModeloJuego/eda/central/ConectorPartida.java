@@ -1,10 +1,10 @@
-package eda.jugador;
+package ModeloJuego.eda.central;
 
-import eda.Campos;
-import eda.IConsumer;
-import eda.IPublisher;
-import eda.Json;
-import eda.Topicos;
+import ModeloJuego.eda.Campos;
+import ModeloJuego.eda.IConsumer;
+import ModeloJuego.eda.IPublisher;
+import ModeloJuego.eda.Json;
+import ModeloJuego.eda.Topicos;
 import java.util.Objects;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -14,44 +14,39 @@ import mensajeria.contratos.IObservadorBuzones;
 import mensajeria.contratos.IReceptorMensajes;
 
 /**
- * Conexión FIJA del nodo jugador con el NodoBroker. No es un broker: no hay mapa ni lista de
- * consumidores, solo "si llega esto, llamo a este".
- *  - iniciar(): manda SUSCRIBIR de EVENTOS y ERRORES (los tópicos ya existen: los creó el Broker).
- *  - recibirMensaje(): EVENTOS -> aplicador; ERRORES -> receptorRechazos.
- *  - publicar(): manda PUBLICAR al buzón del Broker (el Emisor y el Aplicador publican COMANDOS).
- *  - buzonRegistrado(BROKER): el Directorio anunció al Broker (arrancó o se reinició): se vuelve a
- *    suscribir. Así no importa si el primer SUSCRIBIR se perdió porque aún no se sabía dónde estaba.
+ * Conecta el nodo de la Partida con el Broker. Solo tiene un consumidor:
+ * - iniciar() se suscribe a COMANDOS.
+ * - recibirMensaje() le pasa los COMANDOS al Ejecutor. El "remitente" lo puso el Broker.
+ * - publicar() manda los mensajes al Broker. Los EVENTOS van sin destinatario (a todos); los
+ *   ERRORES y el historial van solo al jugador que los pidió.
+ * - buzonRegistrado() vuelve a suscribirse si el Broker se reinicia.
  *
  * @author luisb
  */
-public class ConectorJugador implements IPublisher, IReceptorMensajes, IObservadorBuzones {
+public class ConectorPartida implements IPublisher, IReceptorMensajes, IObservadorBuzones {
 
-    private static final Logger LOG = Logger.getLogger(ConectorJugador.class.getName());
+    private static final Logger LOG = Logger.getLogger(ConectorPartida.class.getName());
 
     private final IMensajeria mensajeria;
     /** Nombre del buzón del Broker (lo da el Ensamblador). */
     private final String broker;
-    private IConsumer aplicador;
-    private IConsumer receptorRechazos;
+    private IConsumer ejecutor;
 
-    public ConectorJugador(IMensajeria mensajeria, String broker) {
+    public ConectorPartida(IMensajeria mensajeria, String broker) {
         this.mensajeria = Objects.requireNonNull(mensajeria);
         this.broker = Objects.requireNonNull(broker);
     }
 
     /**
-     * Segunda fase del ensamblado: el Aplicador necesita al conector para publicar y el conector
-     * necesita al Aplicador para entregarle los EVENTOS.
+     * Se llama después de crear el Ejecutor: el Ejecutor publica con este conector y el conector le entrega los COMANDOS.
      */
-    public void conectar(IConsumer aplicador, IConsumer receptorRechazos) {
-        this.aplicador = Objects.requireNonNull(aplicador);
-        this.receptorRechazos = Objects.requireNonNull(receptorRechazos);
+    public void conectar(IConsumer ejecutor) {
+        this.ejecutor = Objects.requireNonNull(ejecutor);
     }
 
     /** Se suscribe en el Broker a lo que este nodo consume. */
     public void iniciar() {
-        enviarAlBroker("SUSCRIBIR", Topicos.EVENTOS, Json.vacio());
-        enviarAlBroker("SUSCRIBIR", Topicos.ERRORES, Json.vacio());
+        enviarAlBroker("SUSCRIBIR", Topicos.COMANDOS, Json.vacio());
     }
 
     @Override
@@ -67,10 +62,10 @@ public class ConectorJugador implements IPublisher, IReceptorMensajes, IObservad
         }
         try {
             Topicos topico = Topicos.valueOf(Json.extraer(mensaje.getContenido(), Campos.TOPICO));
-            switch (topico) {
-                case EVENTOS -> aplicador.recibir(topico, mensaje.getContenido());
-                case ERRORES -> receptorRechazos.recibir(topico, mensaje.getContenido());
-                default -> LOG.warning("Tópico inesperado en el nodo jugador: " + topico);
+            if (topico == Topicos.COMANDOS) {
+                ejecutor.recibir(topico, mensaje.getContenido());
+            } else {
+                LOG.warning("Tópico inesperado en el nodo partida: " + topico);
             }
         } catch (RuntimeException e) {
             LOG.log(Level.WARNING, "Mensaje inválido del Broker: " + mensaje.getContenido(), e);
@@ -87,7 +82,7 @@ public class ConectorJugador implements IPublisher, IReceptorMensajes, IObservad
     @Override
     public void buzonDesactivado(String nombreBuzon) {
         if (broker.equals(nombreBuzon)) {
-            LOG.warning("El Broker se dio de baja: no llegarán eventos hasta que vuelva");
+            LOG.warning("El Broker se dio de baja: no llegarán comandos hasta que vuelva");
         }
     }
 
@@ -97,7 +92,6 @@ public class ConectorJugador implements IPublisher, IReceptorMensajes, IObservad
             String contenido = Json.agregar(Json.agregar(json, Campos.TOPICO, topico.name()), Campos.OPERACION, operacion);
             mensajeria.enviarMensaje(mensajeria.crearMensaje(broker, contenido));
         } catch (RuntimeException e) {
-            // p. ej. "Destinatario desconocido" mientras el Directorio aún no anuncia al Broker
             LOG.warning("No se pudo enviar " + operacion + " de " + topico + " al Broker (" + e.getMessage()
                     + "); al suscribirse se reintenta cuando el Directorio anuncie al BROKER");
         }

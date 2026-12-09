@@ -2,17 +2,17 @@ package ModeloPresentacion;
 
 import ModeloJuego.IFinalConsulta;
 import ModeloPresentacion.dto.JugadorFinalDTO;
-import eventos.Event;
+import ModeloPresentacion.dto.EventoDTO;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import javax.swing.SwingUtilities;
 
 /**
- * Modelo de la pantalla de resultados de UN jugador.
+ * Modelo de la pantalla de resultados de un jugador.
  *
- * No escucha al dominio: escucha a ModeloPresentacionJuego, que es quien sabe si este jugador sigue en la
- * partida y si ya le toca ver los resultados (RESULTADOS_SOLICITADOS). Entonces arma los
- * DTOs de resultados y avisa a su Vista.
+ * No escucha a la Partida sino a ModeloPresentacionJuego, que sabe si el jugador sigue en la
+ * partida y cuándo le toca ver los resultados (RESULTADOS_SOLICITADOS). En ese momento arma
+ * los DTOs y avisa a su Vista.
  *
  * @author luisb
  */
@@ -38,7 +38,7 @@ public class ModeloFinal implements IConsultaFinal, ObserverModelo {
     }
 
     public void salir() {
-        // Salir es cosa de la Vista (cerrar su ventana); el Modelo no guarda nada más.
+        // Salir lo maneja la Vista cerrando su ventana; aquí no hay nada que guardar.
     }
 
     @Override
@@ -46,13 +46,11 @@ public class ModeloFinal implements IConsultaFinal, ObserverModelo {
         return resultados;
     }
 
-    // ------------------------------------------------------------------
-    // ModeloPresentacionJuego -> ModeloFinal
-    // ------------------------------------------------------------------
+    // Eventos que manda ModeloPresentacionJuego
 
     @Override
-    public void actualizar(Event evento) {
-        if (evento != Event.RESULTADOS_SOLICITADOS) {
+    public void actualizar(EventoDTO evento) {
+        if (evento != EventoDTO.RESULTADOS_SOLICITADOS) {
             return;
         }
         try {
@@ -66,7 +64,7 @@ public class ModeloFinal implements IConsultaFinal, ObserverModelo {
     }
 
     /** Las Vistas se pintan en el hilo de Swing. */
-    private void notificarVistas(Event evento) {
+    private void notificarVistas(EventoDTO evento) {
         SwingUtilities.invokeLater(() -> {
             for (ObserverModelo obs : observadores) {
                 obs.actualizar(evento);

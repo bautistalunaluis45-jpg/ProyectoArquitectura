@@ -3,7 +3,7 @@ package View;
 import Control.ControlEjercerTurno;
 import ModeloPresentacion.IConsultaJuego;
 import ModeloPresentacion.ObserverModelo;
-import eventos.Event;
+import ModeloPresentacion.dto.EventoDTO;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -46,7 +46,7 @@ public class VistaJuego extends JFrame implements ObserverModelo {
         mainPanel.setBackground(new Color(248, 250, 252));
         mainPanel.setBorder(new EmptyBorder(15, 25, 25, 25));
 
-        // --- ENCABEZADO SUPERIOR ---
+        // Encabezado
         JPanel pnlHeader = new JPanel(new BorderLayout());
         pnlHeader.setBackground(new Color(248, 250, 252));
         pnlHeader.setBorder(new EmptyBorder(0, 0, 15, 0));
@@ -111,12 +111,10 @@ public class VistaJuego extends JFrame implements ObserverModelo {
         pnlHeader.add(pnlLogo, BorderLayout.WEST);
         pnlHeader.add(pnlAccionesTop, BorderLayout.EAST);
 
-        // --- CONTENEDOR CENTRAL ---
-        // BorderLayout: los jugadores arriba con su alto natural y el tablero ocupa TODO el espacio
-        // restante. Antes se usaba un GridBagLayout como envoltorio: cuando la ventana no tenía
-        // los 600px de alto que pide el tablero, GridBagLayout lo encogía a su tamaño MÍNIMO
-        // (unos 10x10 px) y el tablero se veía minúsculo. TableroPanel ya se dibuja escalado y
-        // centrado según su tamaño real, así que basta con darle el espacio disponible.
+        // Contenedor central
+        // Con BorderLayout los jugadores quedan arriba y el tablero usa todo el espacio que sobra.
+        // Antes se usaba GridBagLayout, pero cuando la ventana era chica el tablero se encogía
+        // casi por completo.
         JPanel pnlCentro = new JPanel(new BorderLayout(0, 15));
         pnlCentro.setBackground(new Color(248, 250, 252));
 
@@ -137,14 +135,13 @@ public class VistaJuego extends JFrame implements ObserverModelo {
         distribucionPantallas.show(pnlPantallas, PANTALLA_JUEGO);
     }
 
-    // ------------------------------------------------ ObserverModelo
 
     /**
-     * Reacciona a los eventos que reenvía ModeloPresentacionJuego. La ventana aparece cuando la partida inicia
-     * y se oculta cuando este jugador la abandona o pasa a los resultados.
+     * Se llama cuando ModeloPresentacionJuego avisa de un evento. La ventana se muestra al iniciar la
+     * partida y se oculta cuando el jugador abandona o pasa a los resultados.
      */
     @Override
-    public void actualizar(Event evento) {
+    public void actualizar(EventoDTO evento) {
         switch (evento) {
             case JUEGO_INICIADO -> {
                 sincronizarPaneles();

@@ -1,10 +1,10 @@
 package View;
 
-import eventos.Event;
+import ModeloPresentacion.dto.EventoDTO;
 
 /**
- * Traduce un evento de solicitud rechazada al texto que ve el usuario. El dominio solo dice QUÉ
- * falló (el valor del evento); el texto es decisión de la Vista.
+ * Convierte un evento de rechazo en el mensaje que ve el usuario. El dominio solo indica qué
+ * falló; el texto lo decide la Vista.
  *
  * @author luisb
  */
@@ -14,7 +14,7 @@ public final class MensajesError {
     }
 
     /** Texto del error, o null si el evento no es un error. */
-    public static String de(Event evento) {
+    public static String de(EventoDTO evento) {
         return switch (evento) {
             case PARTIDA_EN_CURSO -> "La partida ya está en curso";
             case PARTIDA_COMPLETA -> "La partida ya está completa";

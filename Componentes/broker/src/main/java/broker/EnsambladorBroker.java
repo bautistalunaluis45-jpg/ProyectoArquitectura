@@ -7,8 +7,8 @@ import mensajeria.contratos.IMensajeria;
 import mensajeria.servicio.MensajeriaFactory;
 
 /**
- * Raíz de composición del NODO BROKER. Es el ÚNICO lugar donde se escriben los tópicos que existen:
- * los da de alta antes de activar el buzón, así que cuando los demás nodos se suscriben ya existen.
+ * Arma el nodo del Broker. Es el único lugar donde se definen los tópicos: se crean antes de
+ * activar el buzón, así ya existen cuando los demás nodos se suscriben.
  */
 public class EnsambladorBroker {
 
