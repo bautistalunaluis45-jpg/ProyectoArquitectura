@@ -1,12 +1,12 @@
 package com.mycompany.timbiriche_arquisofts;
 
-import Dominio.Partida;
+import ModeloJuego.Partida;
 import ensamblador.Ensamblador;
 import javax.swing.SwingUtilities;
 
 /**
- * Punto de entrada: una sola Partida compartida y un conjunto MVC por jugador.
- * Uso: Timbiriche_Arquisofts [numeroDeJugadores]   (por omisión 3)
+ * Versión local: una sola Partida compartida y un MVC para cada jugador.
+ * Uso: Timbiriche_Arquisofts [numeroDeJugadores] (por defecto 3)
  *
  * @author luisb
  */

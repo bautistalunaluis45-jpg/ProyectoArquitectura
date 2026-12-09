@@ -4,7 +4,7 @@
  */
 package View;
 
-import Dominio.Avatar;
+import ModeloPresentacion.dto.AvatarDTO;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.FontMetrics;
@@ -29,47 +29,48 @@ public final class RecursosAvatar {
     private static final String CARPETA = "/avatares/";
     private static final String EXTENSION = ".png";
  
-    private record Clave(Avatar avatar, int tamano) { }
+    private record Clave(AvatarDTO avatar, int tamano) { }
  
-    private static final Map<Avatar, BufferedImage> ORIGINALES = new EnumMap<>(Avatar.class);
+    private static final Map<AvatarDTO, BufferedImage> ORIGINALES = new EnumMap<>(AvatarDTO.class);
     private static final Map<Clave, ImageIcon> ICONOS = new HashMap<>();
  
     private RecursosAvatar() { }
  
-    /** Ruta de classpath del recurso de un avatar. Locale.ROOT evita el bug de "I" en equipos con idioma turco. */
-    static String ruta(Avatar avatar) {
+    /**
+     * Ruta de la imagen del avatar. Se usa Locale.ROOT para que toLowerCase funcione igual en cualquier idioma.
+     */
+    static String ruta(AvatarDTO avatar) {
         return CARPETA + avatar.name().toLowerCase(Locale.ROOT) + EXTENSION;
     }
  
-    /** Opcional: llamar al arrancar para que la primera ventana no pague la carga. */
+    /** Se puede llamar al iniciar para que la primera ventana no tarde cargando las imágenes. */
     public static void precargar() {
-        for (Avatar avatar : Avatar.values()) {
+        for (AvatarDTO avatar : AvatarDTO.values()) {
             original(avatar);
         }
     }
  
-    /** Icono cuadrado del avatar en el tamaño pedido (px). Seguro para llamar muchas veces. */
-    public static ImageIcon icono(Avatar avatar, int tamano) {
+    /** Regresa el icono del avatar con el tamaño indicado en píxeles. */
+    public static ImageIcon icono(AvatarDTO avatar, int tamano) {
         if (tamano <= 0) {
             throw new IllegalArgumentException("Tamaño inválido: " + tamano);
         }
-        Avatar a = (avatar != null) ? avatar : Avatar.values()[0];
+        AvatarDTO a = (avatar != null) ? avatar : AvatarDTO.values()[0];
         return ICONOS.computeIfAbsent(new Clave(a, tamano),
                 k -> new ImageIcon(escalar(original(k.avatar()), k.tamano())));
     }
  
-    /** Variante atenuada, p. ej. para avatares ya ocupados en el registro. */
-    public static ImageIcon iconoDeshabilitado(Avatar avatar, int tamano) {
+    /** Versión en gris del icono, para los avatares que ya están ocupados. */
+    public static ImageIcon iconoDeshabilitado(AvatarDTO avatar, int tamano) {
         return new ImageIcon(javax.swing.GrayFilter.createDisabledImage(icono(avatar, tamano).getImage()));
     }
  
-    // ------------------------------------------------------------------ interno
  
-    private static BufferedImage original(Avatar avatar) {
+    private static BufferedImage original(AvatarDTO avatar) {
         return ORIGINALES.computeIfAbsent(avatar, RecursosAvatar::cargar);
     }
  
-    private static BufferedImage cargar(Avatar avatar) {
+    private static BufferedImage cargar(AvatarDTO avatar) {
         String ruta = ruta(avatar);
         try (InputStream in = RecursosAvatar.class.getResourceAsStream(ruta)) {
             if (in == null) {
@@ -87,7 +88,9 @@ public final class RecursosAvatar {
         return generarPorDefecto(avatar);
     }
  
-    /** Escala con interpolación bicúbica. Conviene entregar los PNG a ~2x del tamaño máximo mostrado (p. ej. 128 px). */
+    /**
+     * Escala la imagen con interpolación bicúbica. Lo ideal es que los PNG midan el doble del tamaño más grande que se muestra (unos 128 px).
+     */
     private static BufferedImage escalar(BufferedImage origen, int tamano) {
         BufferedImage destino = new BufferedImage(tamano, tamano, BufferedImage.TYPE_INT_ARGB);
         Graphics2D g = destino.createGraphics();
@@ -99,8 +102,8 @@ public final class RecursosAvatar {
         return destino;
     }
  
-    /** Fallback: círculo gris con la inicial del avatar (128 px, se escala como cualquier otro original). */
-    private static BufferedImage generarPorDefecto(Avatar avatar) {
+    /** Si no se encuentra la imagen, se dibuja un círculo gris con la inicial del avatar. */
+    private static BufferedImage generarPorDefecto(AvatarDTO avatar) {
         int t = 128;
         BufferedImage img = new BufferedImage(t, t, BufferedImage.TYPE_INT_ARGB);
         Graphics2D g = img.createGraphics();

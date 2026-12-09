@@ -1,10 +1,12 @@
 package mensajeria.servicio;
 
+import mensajeria.directorio.DirectorioLocal;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import entrada.ServidorTCP;
 import mensajeria.contratos.IMensajeCliente;
+import mensajeria.contratos.IObservadorBuzones;
 import mensajeria.contratos.IReceptorMensajes;
 import mensajeria.entrada.BuzonCliente;
 import mensajeria.entrada.Handler;
@@ -28,19 +30,21 @@ public class Mensajeria implements IMensajeriaInterna {
     private Sender sender;
     private Handler handler;
     private ServidorTCP servidor;
+    private DirectorioLocal directorio;
     private volatile boolean iniciado;
 
     Mensajeria(ConfiguracionMensajeria config) { this.config = config; }
 
     /** Segunda fase del ensamblado (rompe la dependencia circular componentes <-> fachada). */
     void conectar(Dispatcher dispatcher, Buzon buzon, BuzonCliente buzonCliente,
-                  Sender sender, Handler handler, ServidorTCP servidor) {
+                  Sender sender, Handler handler, ServidorTCP servidor, DirectorioLocal directorio) {
         this.dispatcher = dispatcher;
         this.buzon = buzon;
         this.buzonCliente = buzonCliente;
         this.sender = sender;
         this.handler = handler;
         this.servidor = servidor;
+        this.directorio = directorio;
     }
 
     @Override public synchronized void iniciar() {
@@ -86,6 +90,8 @@ public class Mensajeria implements IMensajeriaInterna {
     @Override public void desactivarBuzon() { buzon.desactivar(); }
     @Override public void agregarReceptor(IReceptorMensajes r) { buzonCliente.agregarReceptor(r); }
     @Override public void removerReceptor(IReceptorMensajes r) { buzonCliente.removerReceptor(r); }
+    @Override public void agregarObservadorBuzones(IObservadorBuzones o) { directorio.agregarObservador(o); }
+    @Override public void removerObservadorBuzones(IObservadorBuzones o) { directorio.removerObservador(o); }
 
     @Override public String getNombreLocal() { return config.getNombreLocal(); }
     @Override public DireccionFisica getDireccionLocal() { return config.getDireccionLocal(); }

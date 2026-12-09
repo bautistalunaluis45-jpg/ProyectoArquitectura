@@ -3,6 +3,7 @@
 /home/luisb/Documents/ProyectoArquitectura/Componentes/mensajeria/src/main/java/mensajeria/comunes/ColaMensajes.java
 /home/luisb/Documents/ProyectoArquitectura/Componentes/mensajeria/src/main/java/mensajeria/contratos/IMensajeCliente.java
 /home/luisb/Documents/ProyectoArquitectura/Componentes/mensajeria/src/main/java/mensajeria/contratos/IMensajeria.java
+/home/luisb/Documents/ProyectoArquitectura/Componentes/mensajeria/src/main/java/mensajeria/contratos/IObservadorBuzones.java
 /home/luisb/Documents/ProyectoArquitectura/Componentes/mensajeria/src/main/java/mensajeria/contratos/IReceptorMensajes.java
 /home/luisb/Documents/ProyectoArquitectura/Componentes/mensajeria/src/main/java/mensajeria/directorio/DirectorioLocal.java
 /home/luisb/Documents/ProyectoArquitectura/Componentes/mensajeria/src/main/java/mensajeria/entrada/Administrador.java

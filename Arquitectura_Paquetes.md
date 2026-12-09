@@ -7,26 +7,29 @@
 
 ## 0. Vista general
 
-El sistema son **cuatro programas** que se comunican por TCP:
+El sistema son **cuatro tipos de nodo** que se comunican por TCP (más un modo local sin red):
 
 | Programa | Proyecto | Clase de arranque | Qué es |
 |---|---|---|---|
 | Directorio Central | `Componentes/directorio-central` | `directorio.DirectorioCentralMain` | Sabe qué buzones existen y en qué IP/puerto están |
-| Servidor (nodo central) | `Componentes/Timbiriche_Arquisofts_final_final` | `MainServidor` | Tiene la **Partida real**; única autoridad del juego |
+| Broker | `Componentes/broker` | `broker.MainBroker` | Ruteador **genérico** por tópico: recibe SUSCRIBIR/DESUSCRIBIR/PUBLICAR y reenvía a los suscritos. Sus tópicos los crea su Ensamblador |
+| Partida (nodo central) | `Componentes/Timbiriche_Arquisofts_final_final` | `MainServidor` | Tiene la **Partida real**; única autoridad del juego |
 | Jugador (uno por persona) | `Componentes/Timbiriche_Arquisofts_final_final` | `MainJugador` | Ventanas del juego (MVC) sobre una **réplica** de la Partida |
 | (modo local, sin red) | `Componentes/Timbiriche_Arquisofts_final_final` | `Timbiriche_Arquisofts` | Varias ventanas sobre una sola Partida, en un solo proceso |
+
+Ningún nodo tiene un broker local. Cada nodo conoce solo su IP/puerto y los del Directorio (su `.config`); al Broker lo encuentra **por nombre** (`BROKER`) en el Directorio. Una jugada viaja **Jugador → Broker → Partida → Broker → Jugadores**.
 
 Capas, de arriba hacia abajo, en el nodo jugador:
 
 ```
- View ─▶ Control ─▶ Model ─(acciones)──▶ eda.jugador.Emisor ──┐
-                      ▲   └(consultas)─▶ Dominio (réplica)    │  COMANDOS
-                      │                      ▲                ▼
-                      │        eda.jugador.Aplicador ◀─ EVENTOS ─ eda (Broker + Puente) ─ Mensajería ─ Red ─▶ servidor
+ View ─▶ Control ─▶ Model ─(acciones)──▶ eda.jugador.Emisor ──┐ COMANDOS
+                      ▲   └(consultas)─▶ Dominio (réplica)    ▼
+                      │                      ▲         eda.jugador.ConectorJugador ─ Mensajería ─ Red ─▶ NodoBroker
+                      │        eda.jugador.Aplicador ◀─ EVENTOS ─┤
                       └── eda.jugador.ReceptorRechazos ◀─ ERRORES ┘
 ```
 
-En el servidor: `Mensajería ─▶ Puente ─COMANDOS─▶ eda.central.Ejecutor ─▶ Dominio (Partida real)`, y las respuestas (`EVENTOS` a todos, `ERRORES` al que pidió) salen por el mismo Puente.
+En el nodo Partida: `NodoBroker ─COMANDOS─▶ ConectorPartida ─▶ eda.central.Ejecutor ─▶ Dominio (Partida real)`, y las respuestas salen por el mismo Conector al Broker: `EVENTOS` sin destinatario (a todos los suscritos), `ERRORES` e historial con `destinatario` (solo a ese jugador).
 
 ---
 
@@ -36,8 +39,8 @@ En el servidor: `Mensajería ─▶ Puente ─COMANDOS─▶ eda.central.Ejecuto
 
 | Clase | Objetivo |
 |---|---|
-| `MainServidor` | Arranca el nodo central. Argumentos: `[ipLocal] [puerto] [ipDirectorio] [puertoDirectorio]` (por omisión `127.0.0.1 6000 127.0.0.1 5000`). |
-| `MainJugador` | Arranca un jugador (una ventana). Mismos argumentos; si no se da puerto, busca uno libre para poder abrir varios jugadores en la misma máquina. |
+| `MainServidor` | Arranca el nodo Partida. Argumento: la ruta de su `.config` (por omisión `config/partida.config`). |
+| `MainJugador` | Arranca un jugador (una ventana). Argumento: la ruta de su `.config` (por omisión `config/jugador.config`); con `nodo.puerto=0` busca un puerto libre para poder abrir varios jugadores en la misma máquina. |
 | `Timbiriche_Arquisofts` | Modo **local**: una sola `Partida` compartida y un MVC por jugador, sin red ni EDA. Útil para probar el juego aislado. |
 
 ### 1.2 `ensamblador` — raíces de composición
@@ -46,9 +49,9 @@ Crean todos los objetos y los conectan. Después de arrancar no intervienen.
 
 | Clase | Objetivo |
 |---|---|
-| `ConfiguracionRed` | (record) Dónde escucha el nodo y dónde está el Directorio. Arma la configuración de Mensajería y ofrece `puertoLibre()`. |
-| `EnsambladorServidor` | Arma el nodo central: `Partida` real (semilla al azar), `Broker`, `Ejecutor`, Mensajería con el buzón `"SERVIDOR"` y el `PuenteMensajeria`. Define la constante `BUZON_SERVIDOR`. Al cerrar, da de baja el buzón. |
-| `EnsambladorJugador` | Arma el nodo jugador: réplica + `FachadaPartida`, `Broker`, `Emisor`, `Aplicador`, `ReceptorRechazos`, Mensajería con un buzón único (`jugador-<UUID>`), el Puente y el MVC completo. Respeta el orden de suscripción (`ModeloRegistro` primero) y que `Aplicador` y `ReceptorRechazos` usen el mismo hilo de Swing. |
+| `ConfiguracionRed` | (record) Dónde escucha el nodo y dónde está el Directorio. Constante `BUZON_BROKER = "BROKER"` (el nombre, no la dirección). `leer(ruta)` la carga de un `.config` (`nodo.ip`, `nodo.puerto`, `directorio.ip`, `directorio.puerto`); arma la configuración de Mensajería y ofrece `puertoLibre()`. |
+| `EnsambladorPartida` | Arma el nodo Partida: `Partida` real (semilla al azar), Mensajería con el buzón `"PARTIDA"` (`BUZON_PARTIDA`), `ConectorPartida` y `Ejecutor`. Registra el conector como receptor y observador de buzones, arranca y se suscribe a COMANDOS. Al cerrar, da de baja el buzón. |
+| `EnsambladorJugador` | Arma el nodo jugador: réplica + `FachadaPartida`, Mensajería con un buzón único (`jugador-<UUID>`), `ConectorJugador`, `Emisor`, `Aplicador`, `ReceptorRechazos` y el MVC completo. Respeta el orden de suscripción (`ModeloRegistro` primero) y que `Aplicador` y `ReceptorRechazos` usen el mismo hilo de Swing. |
 | `Ensamblador` | Arma el modo local: un MVC por jugador conectado directamente a la `Partida`. |
 
 ### 1.3 `Dominio` — reglas del juego
@@ -174,20 +177,19 @@ Inmutables; no tienen lógica. Llevan los datos que dependen del jugador (`esTu`
 
 | Clase | Objetivo |
 |---|---|
-| `Topicos` | (enum) Canales: COMANDOS (jugador → servidor), EVENTOS (servidor → todos), ERRORES (servidor → el que pidió). |
+| `Topicos` | (enum) Tópicos que los nodos conocen de antemano: COMANDOS (jugador → partida), EVENTOS (partida → todos), ERRORES (partida → el que pidió). Deben coincidir con `EnsambladorBroker.TOPICOS`. |
 | `IPublisher` | Lo único que conoce un productor: `publicar(topico, mensaje)`. |
 | `IConsumer` | Lo que implementa un consumidor: `recibir(topico, mensaje)`. |
-| `Broker` | Bus de eventos **local** de cada nodo: entrega cada mensaje a los suscritos a su tópico, en el mismo hilo y en orden. Si un consumidor falla, sigue con los demás. |
-| `PuenteMensajeria` | Frontera entre el EDA (tópicos) y Mensajería (buzones). **La misma clase en los dos nodos.** Hacia la red: toma el `destinatario` del JSON y le agrega `topico`. Desde la red: agrega el `remitente` real que reporta Mensajería y publica en el tópico. Evita el eco y atrapa toda excepción. |
 | `Json` | Utilidad para objetos JSON planos: `vacio`, `agregar` (reemplaza si existe), `extraer`, `extraerNumero`, `tiene`, `escapar`. |
 | `TipoEvento` | (enum) Valor de `tipoEvento`: las acciones del juego, PARTIDA_CREADA (lleva la semilla), SOLICITAR_HISTORIAL y RECHAZO. Un comando y su evento usan el mismo tipo; el evento además trae `secuencia`. |
-| `Campos` | Nombres de los campos del JSON en un solo lugar, para que ambos nodos coincidan. |
+| `Campos` | Nombres de los campos del JSON en un solo lugar. Los del protocolo con el Broker: `operacion`, `topico`, `destinatario` (opcional) y `remitente` (lo pone el Broker). |
 
 ### 1.10 `eda.jugador` — EDA del nodo jugador
 
 | Clase | Objetivo |
 |---|---|
-| `Emisor` | **Productor.** Para los Modelos ocupa el lugar de la Partida (implementa las interfaces de acciones), pero publica un COMANDO y regresa de inmediato. |
+| `ConectorJugador` | Conexión **fija** con el NodoBroker (no es un broker: no tiene lista de consumidores). `iniciar()` manda SUSCRIBIR de EVENTOS y ERRORES; `publicar` manda PUBLICAR al buzón `BROKER`; al recibir: EVENTOS → `Aplicador`, ERRORES → `ReceptorRechazos`. Como `IObservadorBuzones`, se vuelve a suscribir cuando el Directorio anuncia al `BROKER`. |
+| `Emisor` | **Productor.** Para los Modelos ocupa el lugar de la Partida (implementa las interfaces de acciones), pero publica un COMANDO (sin destinatario) y regresa de inmediato. |
 | `Aplicador` | **Consumidor de EVENTOS** y el único que cambia la réplica. Aplica los eventos **en orden de secuencia**: ignora repetidos, guarda adelantados y pide el historial si hay un hueco; además lo pide cada cierto tiempo para recuperar el último evento perdido. Aplica la semilla del servidor (PARTIDA_CREADA). |
 | `ReceptorRechazos` | **Consumidor de ERRORES.** Convierte el rechazo en el `Event` correspondiente y avisa a los Modelos por su `ObserverDominio`, sin tocar la réplica. Usa el mismo hilo que el Aplicador para conservar el orden. |
 
@@ -195,25 +197,36 @@ Inmutables; no tienen lógica. Llevan los datos que dependen del jugador (`esTu`
 
 | Clase | Objetivo |
 |---|---|
-| `Ejecutor` | **Consumidor de COMANDOS y única autoridad.** Identifica al jugador por su buzón (no por el JSON), ejecuta sobre la Partida real y, si se aceptó, arma el evento, le da su secuencia, lo guarda en el historial y lo difunde; si se rechazó, manda ERRORES solo al remitente. Atiende `SOLICITAR_HISTORIAL` (también a quien aún no se registra), manda el historial completo a quien entra tarde y tiene `jugadorDesconectado(buzon)` para cuando Mensajería avise bajas. |
+| `ConectorPartida` | Conexión **fija** con el NodoBroker. `iniciar()` manda SUSCRIBIR de COMANDOS; al recibir COMANDOS llama al `Ejecutor`; `publicar` manda PUBLICAR al `BROKER`. Se vuelve a suscribir cuando el Directorio anuncia al `BROKER`. |
+| `Ejecutor` | **Consumidor de COMANDOS y única autoridad.** Identifica al jugador por su buzón (el `remitente` que puso el Broker, no el nombre del JSON), ejecuta sobre la Partida real y, si se aceptó, arma el evento, le da su secuencia, lo guarda en el historial y lo difunde; si se rechazó, manda ERRORES solo al remitente. Atiende `SOLICITAR_HISTORIAL` (también a quien aún no se registra), manda el historial completo a quien entra tarde y tiene `jugadorDesconectado(buzon)` para cuando Mensajería avise bajas. |
 
 ---
 
 ## 2. Componente Mensajería (`Componentes/mensajeria`)
 
-Entrega mensajes entre **buzones** con nombre, sin que el cliente conozca IPs ni puertos. Lo usa el Puente en ambos nodos.
+Entrega mensajes entre **buzones** con nombre, sin que el cliente conozca IPs ni puertos. La usan los Conectores del juego y el Broker.
 
 | Paquete | Clases | Objetivo |
 |---|---|---|
-| `mensajeria.contratos` | `IMensajeria`, `IMensajeCliente`, `IReceptorMensajes` | Lo único que ve el cliente: iniciar/detener, crear y enviar mensajes, activar/desactivar su buzón y registrar receptores. |
+| `mensajeria.contratos` | `IMensajeria`, `IMensajeCliente`, `IReceptorMensajes`, `IObservadorBuzones` | Lo único que ve el cliente: iniciar/detener, crear y enviar mensajes, activar/desactivar su buzón, registrar receptores y observadores de altas/bajas de buzones (`buzonRegistrado`, `buzonDesactivado`). |
 | `mensajeria.servicio` | `Mensajeria`, `MensajeriaFactory`, `ConfiguracionMensajeria` | Fachada del componente, fábrica que conecta todas las piezas internas y parámetros del nodo. |
 | `mensajeria.salida` | `Dispatcher`, `Sender`, `DispatcherConTimeout`, `Buzon`, `PingAlive` | Valida el destinatario y asigna la dirección física, envía en un solo hilo, limita el tiempo de envío, activa/desactiva el buzón en el Directorio y manda los ALIVE periódicos. |
 | `mensajeria.entrada` | `ReceptorMensajes`, `Handler`, `BuzonCliente`, `Administrador` | Recibe de la red, separa mensajes NORMAL (al cliente) de ADMINISTRACIÓN (altas y bajas del directorio) y los entrega en el hilo `Handler`. |
-| `mensajeria.directorio` | `DirectorioLocal` | Copia local de nombre de buzón → IP/puerto, que mantiene al día el Directorio Central. |
+| `mensajeria.directorio` | `DirectorioLocal` | Copia local de nombre de buzón → IP/puerto, que mantiene al día el Directorio Central. Avisa cada alta y baja a los `IObservadorBuzones`. |
 | `mensajeria.comunes` | `ColaMensajes` | Cola concurrente con observadores (entrada y salida). |
 | `mensajeria.interno` | `IMensajeriaInterna`, `IConsultaDirectorio`, `IActualizacionDirectorio`, `IObservadorCola` | Contratos entre piezas internas. |
 | `mensajeria.modelo` | `Mensaje`, `MensajeJson`, `JsonMinimo`, `EntradaDirectorio`, `DireccionFisica`, `TipoMensaje`, `AccionAdministrativa` | El mensaje y su formato de transporte. |
-| `juego` | `ClienteMensajeria`, `NodoDemo` | Demostración previa al EDA. **No se usa**: su lugar lo ocupa `PuenteMensajeria`. |
+| `juego` | `ClienteMensajeria`, `NodoDemo` | Demostración previa al EDA. **No se usa**: su lugar lo ocupan los Conectores. |
+
+## 2b. Componente Broker (`Componentes/broker`)
+
+Nodo de red aparte, con su propia Mensajería. **No conoce el juego**: no tiene tópicos escritos en su código ni lee `tipoEvento`.
+
+| Paquete | Clases | Objetivo |
+|---|---|---|
+| `broker` | `MainBroker`, `ConfiguracionBroker`, `EnsambladorBroker` | Arranque (lee `config/broker.config`: `nodo.*` y `directorio.*`). El Ensamblador crea Mensajería con el buzón `"BROKER"` y **da de alta los tópicos** (`TOPICOS = {COMANDOS, EVENTOS, ERRORES}`) antes de activar el buzón: es el único lugar donde se crean. |
+| `broker.ruteo` | `Broker`, `TablaSuscripciones` | `Broker` es `IReceptorMensajes` e `IObservadorBuzones`: SUSCRIBIR/DESUSCRIBIR actualizan la tabla tópico → buzones; PUBLICAR agrega `remitente` (el buzón que lo mandó) y reenvía al `destinatario` si viene, o a todos los suscritos. Tópico inexistente: se descarta. Si el Directorio da de baja un buzón, se quitan sus suscripciones. |
+| `broker.protocolo` | `OperacionBroker`, `CamposBroker`, `JsonMinimo` | El protocolo: SUSCRIBIR, DESUSCRIBIR, PUBLICAR, los nombres de campo y lo mínimo de JSON para leerlos. |
 
 ## 3. Componente Directorio Central (`Componentes/directorio-central`)
 
@@ -221,7 +234,7 @@ Programa aparte que lleva el registro de buzones activos y avisa a todos los nod
 
 | Paquete | Clases | Objetivo |
 |---|---|---|
-| `directorio` | `DirectorioCentralMain` | Arranca el Directorio (por omisión `127.0.0.1:5000`). |
+| `directorio` | `DirectorioCentralMain` | Arranca el Directorio. Argumento: la ruta de su `.config` (por omisión `config/directorio.config`, con `127.0.0.1:5000`); lo lee `ConfiguracionDirectorioCentral.leer(ruta)`. |
 | `directorio.servicio` | `DirectorioCentral`, `DirectorioCentralFactory`, `ConfiguracionDirectorioCentral` | Fachada, fábrica y parámetros (tiempo máximo sin ALIVE, intervalo de revisión). |
 | `directorio.administracion` | `ReceptorDirectorio`, `ManejadorAdministracion`, `NotificadorMensajeria`, `DispatcherConTimeout` | Recibe REGISTRAR / DESACTIVAR / ALIVE, actualiza el registro, sincroniza al buzón nuevo y avisa altas y bajas a todos. |
 | `directorio.registro` | `RegistroBuzones`, `RegistroBuzon` | Tabla de buzones activos con la hora de su último ALIVE. |

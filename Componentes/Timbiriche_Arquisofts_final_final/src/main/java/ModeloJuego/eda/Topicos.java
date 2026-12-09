@@ -1,0 +1,20 @@
+package ModeloJuego.eda;
+
+/**
+ * Tópicos que conocen el Jugador y la Partida. Tienen que coincidir con
+ * EnsambladorBroker.TOPICOS, que es donde se crean. Los conectores mandan topico.name()
+ * en el campo "topico".
+ *
+ * @author luisb
+ */
+public enum Topicos {
+
+    /** Peticiones de un jugador al servidor. Pueden aceptarse o rechazarse. */
+    COMANDOS,
+
+    /** Hechos que el servidor ya aceptó, numerados con "secuencia". Van a todos los jugadores. */
+    EVENTOS,
+
+    /** Rechazos del servidor. Van solo al jugador que hizo la petición. */
+    ERRORES
+}

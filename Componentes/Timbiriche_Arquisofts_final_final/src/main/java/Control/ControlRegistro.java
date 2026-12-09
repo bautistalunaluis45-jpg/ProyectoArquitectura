@@ -4,9 +4,9 @@
  */
 package Control;
 
-import Dominio.Avatar;
-import Model.EsquemaColores;
-import Model.ModeloRegistro;
+import ModeloPresentacion.dto.AvatarDTO;
+import ModeloPresentacion.EsquemaColores;
+import ModeloPresentacion.ModeloRegistro;
 
 /**
  *
@@ -23,7 +23,7 @@ public class ControlRegistro {
     
     
     
-    public void manejarRegistro(String nombre, Avatar avatar, EsquemaColores colores) throws Exception{
+    public void manejarRegistro(String nombre, AvatarDTO avatar, EsquemaColores colores) throws Exception{
         
         modelo.registrarJugador(nombre, avatar, colores);
     

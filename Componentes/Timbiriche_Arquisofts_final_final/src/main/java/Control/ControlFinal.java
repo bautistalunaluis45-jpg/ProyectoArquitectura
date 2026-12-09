@@ -4,7 +4,7 @@
  */
 package Control;
 
-import Model.ModeloFinal;
+import ModeloPresentacion.ModeloFinal;
 
 /**
  *

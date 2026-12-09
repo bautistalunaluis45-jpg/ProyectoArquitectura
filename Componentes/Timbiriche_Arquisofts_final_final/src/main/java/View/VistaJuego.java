@@ -1,9 +1,9 @@
 package View;
 
 import Control.ControlEjercerTurno;
-import Model.IConsultaJuego;
-import Model.ObserverModelo;
-import eventos.Event;
+import ModeloPresentacion.IConsultaJuego;
+import ModeloPresentacion.ObserverModelo;
+import ModeloPresentacion.dto.EventoDTO;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -46,7 +46,7 @@ public class VistaJuego extends JFrame implements ObserverModelo {
         mainPanel.setBackground(new Color(248, 250, 252));
         mainPanel.setBorder(new EmptyBorder(15, 25, 25, 25));
 
-        // --- ENCABEZADO SUPERIOR ---
+        // Encabezado
         JPanel pnlHeader = new JPanel(new BorderLayout());
         pnlHeader.setBackground(new Color(248, 250, 252));
         pnlHeader.setBorder(new EmptyBorder(0, 0, 15, 0));
@@ -84,8 +84,8 @@ public class VistaJuego extends JFrame implements ObserverModelo {
         btnProponerTerminar.setBackground(Color.WHITE);
         btnProponerTerminar.setFocusPainted(false);
         btnProponerTerminar.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(203, 213, 225), 1, true),
-            BorderFactory.createEmptyBorder(6, 12, 6, 12)
+                BorderFactory.createLineBorder(new Color(203, 213, 225), 1, true),
+                BorderFactory.createEmptyBorder(6, 12, 6, 12)
         ));
         btnProponerTerminar.setCursor(new Cursor(Cursor.HAND_CURSOR));
         btnProponerTerminar.addActionListener(e -> {
@@ -111,19 +111,15 @@ public class VistaJuego extends JFrame implements ObserverModelo {
         pnlHeader.add(pnlLogo, BorderLayout.WEST);
         pnlHeader.add(pnlAccionesTop, BorderLayout.EAST);
 
-        // --- CONTENEDOR CENTRAL ---
-        JPanel pnlCentro = new JPanel();
-        pnlCentro.setLayout(new BoxLayout(pnlCentro, BoxLayout.Y_AXIS));
+        // Contenedor central
+        // Con BorderLayout los jugadores quedan arriba y el tablero usa todo el espacio que sobra.
+        // Antes se usaba GridBagLayout, pero cuando la ventana era chica el tablero se encogía
+        // casi por completo.
+        JPanel pnlCentro = new JPanel(new BorderLayout(0, 15));
         pnlCentro.setBackground(new Color(248, 250, 252));
 
-        pnlCentro.add(panelJugadores);
-        pnlCentro.add(Box.createVerticalStrut(15));
-        
-        // Contenedor para mantener el tablero centrado y con tamaño óptimo
-        JPanel pnlTableroWrapper = new JPanel(new GridBagLayout());
-        pnlTableroWrapper.setBackground(new Color(248, 250, 252));
-        pnlTableroWrapper.add(tableroPanel);
-        pnlCentro.add(pnlTableroWrapper);
+        pnlCentro.add(panelJugadores, BorderLayout.NORTH);
+        pnlCentro.add(tableroPanel, BorderLayout.CENTER);
 
         mainPanel.add(pnlHeader, BorderLayout.NORTH);
         mainPanel.add(pnlCentro, BorderLayout.CENTER);
@@ -139,14 +135,13 @@ public class VistaJuego extends JFrame implements ObserverModelo {
         distribucionPantallas.show(pnlPantallas, PANTALLA_JUEGO);
     }
 
-    // ------------------------------------------------ ObserverModelo
 
     /**
-     * Reacciona a los eventos que reenvía ModeloJuego. La ventana aparece cuando la partida inicia
-     * y se oculta cuando este jugador la abandona o pasa a los resultados.
+     * Se llama cuando ModeloPresentacionJuego avisa de un evento. La ventana se muestra al iniciar la
+     * partida y se oculta cuando el jugador abandona o pasa a los resultados.
      */
     @Override
-    public void actualizar(Event evento) {
+    public void actualizar(EventoDTO evento) {
         switch (evento) {
             case JUEGO_INICIADO -> {
                 sincronizarPaneles();
@@ -156,7 +151,7 @@ public class VistaJuego extends JFrame implements ObserverModelo {
                 }
             }
             case PUNTO_SELECCIONADO, PUNTO_DESELECCIONADO, LINEA_TRAZADA, CAMBIO_TURNO, JUEGO_TERMINADO ->
-                sincronizarPaneles();
+                    sincronizarPaneles();
             case JUGADOR_ABANDONO -> {
                 if (!modelo.isActivo()) {
                     setVisible(false);           // el que salió fui yo

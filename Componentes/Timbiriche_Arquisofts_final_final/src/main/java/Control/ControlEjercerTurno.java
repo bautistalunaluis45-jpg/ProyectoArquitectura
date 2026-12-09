@@ -4,8 +4,8 @@
  */
 package Control;
 
-import Dominio.Voto;
-import Model.ModeloJuego;
+import ModeloPresentacion.dto.VotoDTO;
+import ModeloPresentacion.ModeloPresentacionJuego;
 
 /**
  *
@@ -13,9 +13,9 @@ import Model.ModeloJuego;
  */
 public class ControlEjercerTurno {
     
-    private ModeloJuego modelo;
+    private ModeloPresentacionJuego modelo;
 
-    public ControlEjercerTurno(ModeloJuego modelo) {
+    public ControlEjercerTurno(ModeloPresentacionJuego modelo) {
         this.modelo = modelo;
     }
     
@@ -27,7 +27,7 @@ public class ControlEjercerTurno {
         modelo.proponerFin();
     }
     
-    public void votarFin(Voto voto) throws Exception {
+    public void votarFin(VotoDTO voto) throws Exception {
         modelo.votarFin(voto);
     }
     

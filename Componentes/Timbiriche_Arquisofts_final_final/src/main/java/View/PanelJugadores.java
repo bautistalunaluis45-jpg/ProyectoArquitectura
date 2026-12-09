@@ -4,8 +4,8 @@
  */
 package View;
 
-import Model.IConsultaJugadores;
-import dto.JugadorPanelDTO;
+import ModeloPresentacion.IConsultaJugadores;
+import ModeloPresentacion.dto.JugadorPanelDTO;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
