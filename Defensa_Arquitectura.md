@@ -195,13 +195,13 @@ Piezas (productor / consumidor):
 
 ## 8. Semilla determinista
 
-**Decisión.** `Partida` tiene una semilla; el sorteo de turnos usa `new Random(mezclar(semilla))`. El servidor manda su semilla en el **primer evento** (`PARTIDA_CREADA`) y cada réplica la adopta con `fijarSemilla`.
+**Decisión.** `Partida` tiene una semilla; el sorteo de turnos usa `new Random(semilla)`. El servidor manda su semilla en el **primer evento** (`PARTIDA_CREADA`) y cada réplica la adopta con `fijarSemilla`.
 
 **Por qué.** El sorteo de turnos era lo único no determinista del dominio. Sin semilla compartida, cada réplica repartiría turnos distintos.
 
 **Preguntas probables.**
-- **"¿Para qué `mezclar`?"**
-  `java.util.Random` sortea mal con semillas parecidas (0, 1, 2…): medimos que solo salían 12 de los 24 órdenes posibles. Revolver los bits (finalizador de SplitMix64) da los 24 de forma pareja y sigue siendo determinista.
+- **"¿El sorteo sale parejo?"**
+  Sí, porque la semilla del servidor es al azar (`new Random().nextLong()`). `java.util.Random` solo sortea mal si se le dan semillas seguidas como 0, 1, 2, y eso aquí no pasa.
 - **"¿Un cliente no podría predecir el orden?"**
   Sí, conoce la semilla; pero el orden de turnos no es información secreta (se ve en pantalla al empezar).
 
@@ -318,18 +318,18 @@ Piezas (productor / consumidor):
 
 ---
 
-## 16. JSON propio y mensajes como texto
+## 16. JSON con Gson y mensajes como texto
 
-**Decisión.** Los mensajes del EDA son JSON **planos** (sin anidar), manejados con la clase `Json` propia.
+**Decisión.** Los mensajes del EDA son JSON **planos** (sin anidar). La clase `Json` del juego y `JsonMinimo` del Broker son envolturas pequeñas sobre **Gson**.
 
 **Por qué.**
 - Mensajería exige que el contenido sea JSON válido.
-- Los mensajes del juego son pocos campos planos; una librería (Jackson, Gson) sería una dependencia para cuatro operaciones.
-- `agregar` pone el campo al principio y `extraer` lee la primera aparición: agregar = **reemplazar**, lo que protege el `remitente`.
+- Escribir un parser propio no aporta nada al diseño; Gson ya maneja escapes, acentos y comillas.
+- `agregar` usa `addProperty`, que **reemplaza** el campo si ya existía. Así el `remitente` que pone el Broker sustituye cualquiera que haya escrito el jugador.
 
 **Preguntas probables.**
-- **"¿No es frágil un parser propio?"**
-  Maneja escapes (`\"`, `\\`, `\n`, `\uXXXX`) y valida la estructura; está probado con nombres que traen comillas. Para objetos anidados sí usaríamos una librería.
+- **"¿Por qué no usan Gson directamente en todo el código?"**
+  Con `Json.agregar` / `Json.extraer` el resto del código no depende de la librería: si se cambiara por otra, solo se tocan esas dos clases.
 
 ---
 

@@ -8,7 +8,6 @@ import ModeloPresentacion.dto.JugadorPanelDTO;
 import java.util.List;
 
 /**
- *
  * @author luisb
  */
 public interface IConsultaJugadores {

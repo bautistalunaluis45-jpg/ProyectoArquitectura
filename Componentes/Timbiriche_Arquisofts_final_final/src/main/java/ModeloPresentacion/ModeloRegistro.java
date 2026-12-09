@@ -14,13 +14,6 @@ import javax.swing.SwingUtilities;
 /**
  * Modelo de la pantalla de registro de un jugador.
  *
- * Guarda los avatares libres y es el único que escribe en la Session cuando el jugador entra o
- * sale. Le interesan JUGADOR_REGISTRADO, JUGADOR_ABANDONO y los errores de registro. La Vista se
- * muestra o no según estoyRegistrado().
- *
- * Ojo: tiene que suscribirse a la Partida antes que ModeloLobby y ModeloPresentacionJuego, para
- * que la Session ya esté actualizada cuando ellos reciban el mismo evento.
- *
  * @author luisb
  */
 public class ModeloRegistro implements IConsultaRegistro, ObserverJuego {
@@ -49,17 +42,7 @@ public class ModeloRegistro implements IConsultaRegistro, ObserverJuego {
         }
     }
 
-    public void desuscribir(ObserverModelo o) {
-        observadores.remove(o);
-    }
-
-    /**
-     * Pide registrar al jugador. Guarda los datos en la Session sin confirmar (confirmed = false).
-     * La respuesta llega después como evento:
-     * - Si llega JUGADOR_REGISTRADO y aparezco con mi nombre y avatar, se confirma.
-     * - Si llega un error de registro, se limpia la Session.
-     * No importa si el evento llega después de esta llamada, por eso funciona igual por red.
-     */
+    /** Pide registrar al jugador. Guarda los datos en la Session sin confirmar (confirmed = false). */
     public void registrarJugador(String nombre, AvatarDTO avatarElegido, EsquemaColores colores) throws Exception {
         if (session.registroPendiente()) {
             return;                                  // ya hay una solicitud en curso

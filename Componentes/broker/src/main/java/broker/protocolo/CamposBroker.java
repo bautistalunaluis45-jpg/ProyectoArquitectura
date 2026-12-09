@@ -1,6 +1,8 @@
 package broker.protocolo;
 
-/** Campos del JSON que el Broker lee o escribe. El resto del contenido no lo interpreta. */
+/**
+ * Campos del JSON que el Broker lee o escribe. El resto del contenido no lo interpreta.
+ */
 public final class CamposBroker {
     private CamposBroker() { }
 

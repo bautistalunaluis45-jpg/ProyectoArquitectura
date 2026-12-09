@@ -6,7 +6,6 @@ import javax.swing.SwingUtilities;
 
 /**
  * Versión local: una sola Partida compartida y un MVC para cada jugador.
- * Uso: Timbiriche_Arquisofts [numeroDeJugadores] (por defecto 3)
  *
  * @author luisb
  */

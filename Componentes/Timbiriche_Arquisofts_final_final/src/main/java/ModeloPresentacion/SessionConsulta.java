@@ -5,7 +5,6 @@
 package ModeloPresentacion;
 
 /**
- *
  * @author luisb
  */
 public interface SessionConsulta {

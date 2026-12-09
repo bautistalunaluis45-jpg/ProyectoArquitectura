@@ -7,7 +7,6 @@ package ModeloPresentacion;
 import ModeloPresentacion.dto.VotacionDTO;
 
 /**
- *
  * @author luisb
  */
 public interface IConsultaVotacion {

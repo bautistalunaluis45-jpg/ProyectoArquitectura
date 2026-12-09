@@ -5,7 +5,6 @@
 package ModeloPresentacion.dto;
 
 /**
- *
  * @author luisb
  */
 public class LineaDTO {

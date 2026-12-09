@@ -1,38 +1,28 @@
 package ModeloJuego;
 
 /**
- * Eventos que se mandan a los observadores. Solo indican qué pasó; quien los recibe
- * pide los detalles con los get.
+ * Eventos que se mandan a los observadores. Solo indican qué pasó; quien los recibe pide los detalles con los get.
  */
 public enum Event {
 
     // Eventos que la Partida les manda a los modelos
 
-    /** Un jugador se registró. */
     JUGADOR_REGISTRADO,
 
-    /** La partida arrancó: tablero creado y primer turno fijado. */
     JUEGO_INICIADO,
 
-    /** Se seleccionó un punto. */
     PUNTO_SELECCIONADO,
 
-    /** Se deseleccionó el punto, o se limpió por un abandono. */
     PUNTO_DESELECCIONADO,
 
-    /** Se trazó una línea. */
     LINEA_TRAZADA,
 
-    /** Cambió el jugador en turno. */
     CAMBIO_TURNO,
 
-    /** Un jugador abandonó, en el lobby o en la partida. */
     JUGADOR_ABANDONO,
 
-    /** Se registró, quitó o resolvió un voto. */
     VOTO_REGISTRADO,
 
-    /** La partida terminó: tablero completo, acuerdo de fin o un solo jugador. */
     JUEGO_TERMINADO,
 
     // Eventos entre modelos y vistas (la Partida no los manda)
@@ -43,9 +33,7 @@ public enum Event {
      */
     RESULTADOS_SOLICITADOS,
 
-    // Rechazos: la Partida los manda en lugar de lanzar excepciones.
-    // Les llegan a todos los observadores, pero solo los atiende el modelo que tenía una solicitud
-    // pendiente. El texto que se muestra lo decide la Vista (View.MensajesError) a partir de EventoDTO.
+    // Rechazos (en lugar de excepciones)
     PARTIDA_EN_CURSO(true),
     PARTIDA_COMPLETA(true),
     PARTIDA_NO_INICIADA(true),

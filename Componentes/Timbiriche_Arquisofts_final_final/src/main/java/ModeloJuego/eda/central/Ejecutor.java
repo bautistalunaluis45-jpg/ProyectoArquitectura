@@ -11,33 +11,16 @@ import ModeloJuego.eda.TipoEvento;
 import ModeloJuego.eda.Topicos;
 import ModeloJuego.Event;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * Consumidor de COMANDOS del nodo central. Es el que decide qué pasa en el juego. Ejecuta un
- * comando a la vez sobre la Partida real:
- * - Si se acepta, crea el evento con la siguiente secuencia, lo guarda en el historial y lo
- *   publica en EVENTOS.
- * - Si la Partida lo rechaza, publica el rechazo en ERRORES solo para quien lo mandó.
- *
- * El jugador de cada comando se saca del buzón que lo mandó (el Broker pone el "remitente"),
- * no del JSON. Así nadie puede jugar por otro.
- *
- * El evento 1 es PARTIDA_CREADA y trae la semilla para sortear los turnos. Cualquier buzón puede
- * pedir el historial; desde ese momento recibe los eventos nuevos aunque no se haya registrado,
- * para que su pantalla de registro vea qué avatares están ocupados. Si un jugador entra tarde,
- * reconstruye la partida con el historial.
- *
- * Se publica un evento por cada comando aceptado y no por cada aviso de la Partida, porque las
- * réplicas generan los demás eventos solas al repetir el comando.
+ * Consumidor de COMANDOS del nodo central. Es el que decide qué pasa en el juego.
  *
  * @author luisb
  */
@@ -59,8 +42,8 @@ public class Ejecutor implements IConsumer {
     private Event rechazo;
 
     public Ejecutor(Partida partida, IPublisher publisher) {
-        this.partida = Objects.requireNonNull(partida);
-        this.publisher = Objects.requireNonNull(publisher);
+        this.partida = partida;
+        this.publisher = publisher;
         partida.suscribir(evento -> {
             if (evento.esRechazo()) {
                 rechazo = evento;
@@ -77,82 +60,54 @@ public class Ejecutor implements IConsumer {
             return;
         }
         String remitente = Json.extraer(comando, Campos.REMITENTE);
-        TipoEvento tipo;
         try {
-            tipo = TipoEvento.valueOf(Json.extraer(comando, Campos.TIPO_EVENTO));
-        } catch (RuntimeException e) {
-            LOG.log(Level.WARNING, "Comando ilegible de " + remitente + ": " + comando, e);
-            return;
-        }
-        if (remitente == null) {
-            LOG.warning("Comando sin remitente (no pasó por el Broker): " + comando);
-            return;
-        }
-        try {
+            TipoEvento tipo = TipoEvento.valueOf(Json.extraer(comando, Campos.TIPO_EVENTO));
             switch (tipo) {
                 case SOLICITAR_HISTORIAL -> enviarHistorial(remitente, Json.extraerNumero(comando, Campos.DESDE));
                 case REGISTRAR_JUGADOR -> registrar(remitente, comando);
                 case VOTAR, QUITAR_VOTO, ABANDONAR, PROPONER_FIN, SELECCIONAR_PUNTO -> jugar(remitente, tipo, comando);
                 default -> LOG.warning("Tipo no válido como comando: " + comando);
             }
-        } catch (RuntimeException e) {
-            LOG.log(Level.WARNING, "No se pudo procesar el comando de " + remitente + ": " + comando, e);
+        } catch (Exception e) {
+            LOG.log(Level.WARNING, "No se pudo procesar el comando: " + comando, e);
         }
     }
 
-    /**
-     * Un buzón dejó de responder. Si era de un jugador, la Partida lo saca como si hubiera
-     * abandonado. (Lo va a avisar Mensajería cuando exista IObservadorBuzones.)
-     */
+    /** Un buzón se dio de baja. Si era de un jugador, cuenta como si hubiera abandonado. */
     public synchronized void jugadorDesconectado(String buzon) {
         conectados.remove(buzon);
         if (jugadorPorBuzon.containsKey(buzon)) {
-            jugar(buzon, TipoEvento.ABANDONAR, Json.vacio());
+            try {
+                jugar(buzon, TipoEvento.ABANDONAR, Json.vacio());
+            } catch (Exception e) {
+                LOG.log(Level.WARNING, "No se pudo sacar al jugador desconectado", e);
+            }
         }
-    }
-
-    // Consultas para monitoreo y pruebas
-
-    /** Secuencia del último evento aceptado. */
-    public synchronized long getUltimaSecuencia() {
-        return historial.size();
-    }
-
-    public synchronized boolean estaConectado(String buzon) {
-        return conectados.contains(buzon);
-    }
-
-    public synchronized Map<String, String> getJugadoresPorBuzon() {
-        return Collections.unmodifiableMap(new LinkedHashMap<>(jugadorPorBuzon));
     }
 
     // Comandos
 
-    private void registrar(String remitente, String comando) {
+    private void registrar(String remitente, String comando) throws Exception {
         if (jugadorPorBuzon.containsKey(remitente)) {
-            LOG.warning("El buzón " + remitente + " ya tiene un jugador registrado; se ignora: " + comando);
-            return;
+            return; // ese buzón ya tiene jugador
         }
         String nombre = Json.extraer(comando, Campos.JUGADOR);
         String avatar = Json.extraer(comando, Campos.AVATAR);
         rechazo = null;
-        ejecutar(() -> partida.registrarJugador(nombre, Avatar.valueOf(avatar)));
+        partida.registrarJugador(nombre, Avatar.valueOf(avatar));
         if (rechazo != null) {
             enviarRechazo(remitente);
             return;
         }
         jugadorPorBuzon.put(remitente, nombre);
         String evento = registrarEnHistorial(Json.agregar(base(TipoEvento.REGISTRAR_JUGADOR, nombre), Campos.AVATAR, avatar));
-        if (conectados.contains(remitente)) {
-            difundir(evento);                            // ya tenía el historial: solo el nuevo
-        } else {
-            difundir(evento);
-            conectados.add(remitente);
+        difundir(evento);
+        if (!conectados.contains(remitente)) {
             enviarHistorial(remitente, 1);               // entró tarde: se le manda todo el historial
         }
     }
 
-    private void jugar(String remitente, TipoEvento tipo, String comando) {
+    private void jugar(String remitente, TipoEvento tipo, String comando) throws Exception {
         String jugador = jugadorPorBuzon.get(remitente);
         if (jugador == null) {
             rechazo = Event.JUGADOR_NO_EXISTE;           // no está registrado con ese buzón
@@ -164,16 +119,16 @@ public class Ejecutor implements IConsumer {
         switch (tipo) {
             case VOTAR -> {
                 String voto = Json.extraer(comando, Campos.VOTO);
-                ejecutar(() -> partida.votar(Voto.valueOf(voto), jugador));
+                partida.votar(Voto.valueOf(voto), jugador);
                 evento = Json.agregar(evento, Campos.VOTO, voto);
             }
-            case QUITAR_VOTO -> ejecutar(() -> partida.quitarVoto(jugador));
-            case ABANDONAR -> ejecutar(() -> partida.abandonar(jugador));
-            case PROPONER_FIN -> ejecutar(() -> partida.proponerFin(jugador));
+            case QUITAR_VOTO -> partida.quitarVoto(jugador);
+            case ABANDONAR -> partida.abandonar(jugador);
+            case PROPONER_FIN -> partida.proponerFin(jugador);
             case SELECCIONAR_PUNTO -> {
                 long x = Json.extraerNumero(comando, Campos.X);
                 long y = Json.extraerNumero(comando, Campos.Y);
-                ejecutar(() -> partida.seleccionarPunto((int) x, (int) y, jugador));
+                partida.seleccionarPunto((int) x, (int) y, jugador);
                 evento = Json.agregar(Json.agregar(evento, Campos.Y, y), Campos.X, x);
             }
             default -> throw new IllegalArgumentException("No es una jugada: " + tipo);
@@ -188,24 +143,6 @@ public class Ejecutor implements IConsumer {
         }
     }
 
-
-    @FunctionalInterface
-    private interface Accion {
-        void ejecutar() throws Exception;
-    }
-
-    /**
-     * Ejecuta el comando en la Partida. Los rechazos llegan por el observer; una excepción es un error.
-     */
-    private void ejecutar(Accion accion) {
-        try {
-            accion.ejecutar();
-        } catch (RuntimeException e) {
-            throw e;
-        } catch (Exception e) {
-            throw new IllegalStateException("La Partida lanzó una excepción inesperada", e);
-        }
-    }
 
     private static String base(TipoEvento tipo, String jugador) {
         return Json.agregar(Json.agregar(Json.vacio(), Campos.JUGADOR, jugador), Campos.TIPO_EVENTO, tipo.name());

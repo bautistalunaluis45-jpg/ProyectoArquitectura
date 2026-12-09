@@ -14,8 +14,7 @@ import javax.swing.*;
 import java.awt.*;
 
 /**
- * Pantallas de la votación para terminar la partida: votación en curso,
- * partida terminada por acuerdo y partida que continúa.
+ * Pantallas de la votación para terminar la partida: votación en curso.
  *
  * @author luisb
  */

@@ -20,10 +20,6 @@ import javax.swing.SwingUtilities;
 /**
  * Modelo de la pantalla de partida de un jugador.
  *
- * Cuando la Partida avisa un evento, este modelo vuelve a leer lo que cambió, actualiza sus DTOs
- * y les avisa a sus vistas. Las vistas luego piden los datos con los get, que solo regresan lo
- * que ya está guardado.
- *
  * @author luisb
  */
 public class ModeloPresentacionJuego implements ObserverJuego, IConsultaJuego {
@@ -166,10 +162,7 @@ public class ModeloPresentacionJuego implements ObserverJuego, IConsultaJuego {
         return votacion;
     }
 
-    // Eventos que llegan de la Partida.
-    // A esta pantalla le interesan JUEGO_INICIADO, PUNTO_SELECCIONADO, PUNTO_DESELECCIONADO,
-    // LINEA_TRAZADA, CAMBIO_TURNO, JUGADOR_ABANDONO, VOTO_REGISTRADO y JUEGO_TERMINADO.
-    // JUGADOR_REGISTRADO es del lobby.
+    // Eventos que llegan de la Partida
 
     @Override
     public void actualizar(Event evento) {
@@ -310,11 +303,7 @@ public class ModeloPresentacionJuego implements ObserverJuego, IConsultaJuego {
         return null;
     }
 
-    /**
-     * Revisa si el evento significa que mi solicitud se aceptó. Se ve por el estado del dominio y
-     * no por el momento en que llega, así funciona igual cuando la respuesta viene por la red.
-     * El abandono se revisa aparte, en JUGADOR_ABANDONO.
-     */
+    /** Revisa si el evento significa que mi solicitud se aceptó. */
     private void resolverPendiente(Event evento) {
         boolean aceptada = switch (pendiente) {
             case SELECCION -> (evento == Event.PUNTO_SELECCIONADO || evento == Event.PUNTO_DESELECCIONADO

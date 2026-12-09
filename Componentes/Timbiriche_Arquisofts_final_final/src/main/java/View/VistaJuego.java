@@ -55,23 +55,12 @@ public class VistaJuego extends JFrame implements ObserverModelo {
         JPanel pnlLogo = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
         pnlLogo.setOpaque(false);
 
-        JPanel badgeLogo = new JPanel() {
-            @Override
-            protected void paintComponent(Graphics g) {
-                super.paintComponent(g);
-                Graphics2D g2 = (Graphics2D) g;
-                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-                g2.setColor(new Color(37, 99, 235));
-                g2.fillRoundRect(0, 0, getWidth(), getHeight(), 8, 8);
-            }
-        };
+        JLabel badgeLogo = new JLabel("#", SwingConstants.CENTER);
+        badgeLogo.setOpaque(true);
+        badgeLogo.setBackground(new Color(37, 99, 235));
+        badgeLogo.setForeground(Color.WHITE);
+        badgeLogo.setFont(new Font("SansSerif", Font.BOLD, 16));
         badgeLogo.setPreferredSize(new Dimension(32, 32));
-        badgeLogo.setOpaque(false);
-        JLabel lblHash = new JLabel("#", SwingConstants.CENTER);
-        lblHash.setForeground(Color.WHITE);
-        lblHash.setFont(new Font("SansSerif", Font.BOLD, 16));
-        badgeLogo.setLayout(new BorderLayout());
-        badgeLogo.add(lblHash, BorderLayout.CENTER);
         pnlLogo.add(badgeLogo);
 
         // Botones de acción superior (Proponer terminar y Abandonar)
@@ -111,10 +100,7 @@ public class VistaJuego extends JFrame implements ObserverModelo {
         pnlHeader.add(pnlLogo, BorderLayout.WEST);
         pnlHeader.add(pnlAccionesTop, BorderLayout.EAST);
 
-        // Contenedor central
-        // Con BorderLayout los jugadores quedan arriba y el tablero usa todo el espacio que sobra.
-        // Antes se usaba GridBagLayout, pero cuando la ventana era chica el tablero se encogía
-        // casi por completo.
+        // Contenedor central: jugadores arriba y el tablero ocupa lo que sobra
         JPanel pnlCentro = new JPanel(new BorderLayout(0, 15));
         pnlCentro.setBackground(new Color(248, 250, 252));
 

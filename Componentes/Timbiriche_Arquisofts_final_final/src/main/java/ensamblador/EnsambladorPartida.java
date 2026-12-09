@@ -3,14 +3,11 @@ package ensamblador;
 import ModeloJuego.Partida;
 import ModeloJuego.eda.central.ConectorPartida;
 import ModeloJuego.eda.central.Ejecutor;
-import java.util.Objects;
 import mensajeria.contratos.IMensajeria;
 import mensajeria.servicio.MensajeriaFactory;
 
 /**
- * Arma el nodo de la Partida. No tiene MVC, solo la Partida real, el Ejecutor y la conexión
- * con el Broker. Los comandos llegan por ConectorPartida y se los pasa al Ejecutor; los eventos
- * y errores salen por el mismo conector.
+ * Arma el nodo de la Partida. No tiene MVC, solo la Partida real, el Ejecutor y la conexión con el Broker.
  *
  * @author luisb
  */
@@ -23,7 +20,7 @@ public class EnsambladorPartida {
     private IMensajeria mensajeria;
 
     public EnsambladorPartida(ConfiguracionRed red) {
-        this.red = Objects.requireNonNull(red);
+        this.red = red;
     }
 
     /** Arma el nodo y lo conecta a la red. */

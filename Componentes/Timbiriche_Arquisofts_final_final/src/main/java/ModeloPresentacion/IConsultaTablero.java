@@ -10,7 +10,6 @@ import ModeloPresentacion.dto.SeleccionDTO;
 import java.util.List;
 
 /**
- *
  * @author luisb
  */
 public interface IConsultaTablero {

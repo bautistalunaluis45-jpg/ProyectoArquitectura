@@ -11,14 +11,12 @@ import ModeloPresentacion.dto.EventoDTO;
 import ModeloPresentacion.dto.JugadorFinalDTO;
 
 import javax.swing.*;
-import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Pantalla de resultados finales. Todos los jugadores empatados en el primer
- * puesto se muestran con tarjeta grande; el resto aparece en tarjetas pequeñas.
+ * Pantalla de resultados finales.
  *
  * @author luisb
  */
@@ -80,23 +78,12 @@ public class VistaFinal extends JFrame implements ObserverModelo {
         pnlHeader.setBackground(Color.WHITE);
         pnlHeader.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, new Color(226, 232, 240)));
 
-        JPanel badgeLogo = new JPanel() {
-            @Override
-            protected void paintComponent(Graphics g) {
-                super.paintComponent(g);
-                Graphics2D g2 = (Graphics2D) g;
-                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-                g2.setColor(new Color(37, 99, 235));
-                g2.fillRoundRect(0, 0, getWidth(), getHeight(), 8, 8);
-            }
-        };
+        JLabel badgeLogo = new JLabel("#", SwingConstants.CENTER);
+        badgeLogo.setOpaque(true);
+        badgeLogo.setBackground(new Color(37, 99, 235));
+        badgeLogo.setForeground(Color.WHITE);
+        badgeLogo.setFont(new Font("SansSerif", Font.BOLD, 16));
         badgeLogo.setPreferredSize(new Dimension(32, 32));
-        badgeLogo.setOpaque(false);
-        JLabel lblHash = new JLabel("#", SwingConstants.CENTER);
-        lblHash.setForeground(Color.WHITE);
-        lblHash.setFont(new Font("SansSerif", Font.BOLD, 16));
-        badgeLogo.setLayout(new BorderLayout());
-        badgeLogo.add(lblHash, BorderLayout.CENTER);
 
         pnlHeader.add(badgeLogo);
         return pnlHeader;

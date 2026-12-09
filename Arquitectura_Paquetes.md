@@ -94,7 +94,7 @@ No sabe nada de Swing, de la red ni del EDA. Avisa lo que pasa con `ObserverDomi
 | `EstadoPartida` | (enum) PREPARANDO, EN_CURSO, TERMINADA. *(VOTANDO está declarado pero no se usa.)* |
 | `Orientacion` | (enum) HORIZONTAL, VERTICAL. |
 | `Voto` | (enum) FAVOR, EN_CONTRA. |
-| `ResultadoVotacion` | (enum) GANO_A_FAVOR, GANO_EN_CONTRA, EMPATE, EN_PROCESO, SIN_JUGADORES, SIN_VOTACION. |
+| `ResultadoVotacion` | (enum) GANO_A_FAVOR, GANO_EN_CONTRA, EMPATE, EN_PROCESO, SIN_VOTACION. |
 
 ### 1.4 `eventos`
 

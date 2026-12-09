@@ -1,8 +1,7 @@
 package ModeloJuego.eda;
 
 /**
- * Publica un mensaje en un tópico. Quien publica no sabe quién lo va a recibir: el conector
- * lo manda al Broker y el Broker lo reenvía a los suscritos.
+ * Publica un mensaje en un tópico.
  *
  * @author luisb
  */

@@ -8,7 +8,6 @@ import ModeloPresentacion.dto.VotoDTO;
 import ModeloPresentacion.ModeloPresentacionJuego;
 
 /**
- *
  * @author luisb
  */
 public class ControlEjercerTurno {

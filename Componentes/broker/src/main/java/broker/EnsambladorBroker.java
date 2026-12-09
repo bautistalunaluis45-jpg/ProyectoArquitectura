@@ -2,13 +2,11 @@ package broker;
 
 import broker.ruteo.Broker;
 import broker.ruteo.TablaSuscripciones;
-import java.util.Objects;
 import mensajeria.contratos.IMensajeria;
 import mensajeria.servicio.MensajeriaFactory;
 
 /**
- * Arma el nodo del Broker. Es el único lugar donde se definen los tópicos: se crean antes de
- * activar el buzón, así ya existen cuando los demás nodos se suscriben.
+ * Arma el nodo del Broker.
  */
 public class EnsambladorBroker {
 
@@ -21,7 +19,7 @@ public class EnsambladorBroker {
     private IMensajeria mensajeria;
 
     public EnsambladorBroker(ConfiguracionBroker configuracion) {
-        this.configuracion = Objects.requireNonNull(configuracion);
+        this.configuracion = configuracion;
     }
 
     public Broker ensamblar() {

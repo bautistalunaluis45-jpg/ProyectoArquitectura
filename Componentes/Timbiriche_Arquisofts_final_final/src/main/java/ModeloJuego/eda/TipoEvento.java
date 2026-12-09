@@ -1,11 +1,7 @@
 package ModeloJuego.eda;
 
 /**
- * Valores del campo "tipoEvento". Los usan los dos nodos: el Emisor arma los comandos, el
- * servidor los ejecuta y el Aplicador repite en la réplica los que se aceptaron.
- *
- * Un comando y su evento usan el mismo tipo. La diferencia es que el evento trae "secuencia",
- * porque ya se aceptó y tiene su lugar en el historial.
+ * Valores del campo "tipoEvento".
  *
  * @author luisb
  */

@@ -10,10 +10,6 @@ import javax.swing.SwingUtilities;
 /**
  * Modelo de la pantalla de resultados de un jugador.
  *
- * No escucha a la Partida sino a ModeloPresentacionJuego, que sabe si el jugador sigue en la
- * partida y cuándo le toca ver los resultados (RESULTADOS_SOLICITADOS). En ese momento arma
- * los DTOs y avisa a su Vista.
- *
  * @author luisb
  */
 public class ModeloFinal implements IConsultaFinal, ObserverModelo {

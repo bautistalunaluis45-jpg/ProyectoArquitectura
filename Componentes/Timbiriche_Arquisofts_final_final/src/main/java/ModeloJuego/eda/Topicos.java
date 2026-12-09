@@ -1,9 +1,7 @@
 package ModeloJuego.eda;
 
 /**
- * Tópicos que conocen el Jugador y la Partida. Tienen que coincidir con
- * EnsambladorBroker.TOPICOS, que es donde se crean. Los conectores mandan topico.name()
- * en el campo "topico".
+ * Tópicos que conocen el Jugador y la Partida. Tienen que coincidir con EnsambladorBroker.TOPICOS, que es donde se crean.
  *
  * @author luisb
  */

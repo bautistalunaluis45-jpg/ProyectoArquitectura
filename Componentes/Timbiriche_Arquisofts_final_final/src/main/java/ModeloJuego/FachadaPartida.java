@@ -1,15 +1,9 @@
 package ModeloJuego;
 
 import java.util.List;
-import java.util.Objects;
 
 /**
- * Fachada de ModeloJuego. Implementa las mismas interfaces que Partida y solo le pasa cada
- * llamada, sin agregar lógica.
- *
- * Por ahora solo la usa EnsambladorJugador, para que los modelos consulten la réplica. El modo
- * local (Ensamblador) y el EDA (Aplicador, Ejecutor) todavía usan Partida directamente.
- * Pendiente (ver Pendientes.md): que fuera de ModeloJuego nadie use Partida, solo esta fachada.
+ * Fachada de ModeloJuego.
  *
  * @author luisb
  */
@@ -19,7 +13,7 @@ public class FachadaPartida implements IRegistroConsulta, IRegistroAcciones,
     private final Partida partida;
 
     public FachadaPartida(Partida partida) {
-        this.partida = Objects.requireNonNull(partida);
+        this.partida = partida;
     }
 
     // Registro

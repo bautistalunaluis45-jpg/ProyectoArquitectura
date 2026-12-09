@@ -7,7 +7,6 @@ package Control;
 import ModeloPresentacion.ModeloFinal;
 
 /**
- *
  * @author luisb
  */
 public class ControlFinal {

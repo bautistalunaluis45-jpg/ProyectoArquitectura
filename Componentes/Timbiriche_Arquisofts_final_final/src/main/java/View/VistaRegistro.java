@@ -244,8 +244,7 @@ public class VistaRegistro extends JFrame implements ObserverModelo {
 
         try {
             control.manejarRegistro(nombre, avatarSeleccionado, esquemaSeleccionado);
-            // La respuesta llega como evento: si se acepta, se oculta esta ventana y se abre el lobby;
-            // si hay error, se muestra en actualizar(). Este catch es solo para errores inesperados.
+            // La respuesta llega como evento en actualizar()
         } catch (Exception e) {
             String detalle = (e.getMessage() != null && !e.getMessage().isBlank())
                     ? e.getMessage()

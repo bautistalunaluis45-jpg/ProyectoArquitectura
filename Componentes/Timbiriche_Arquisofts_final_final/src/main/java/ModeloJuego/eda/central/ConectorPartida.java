@@ -5,7 +5,6 @@ import ModeloJuego.eda.IConsumer;
 import ModeloJuego.eda.IPublisher;
 import ModeloJuego.eda.Json;
 import ModeloJuego.eda.Topicos;
-import java.util.Objects;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import mensajeria.contratos.IMensajeCliente;
@@ -14,12 +13,7 @@ import mensajeria.contratos.IObservadorBuzones;
 import mensajeria.contratos.IReceptorMensajes;
 
 /**
- * Conecta el nodo de la Partida con el Broker. Solo tiene un consumidor:
- * - iniciar() se suscribe a COMANDOS.
- * - recibirMensaje() le pasa los COMANDOS al Ejecutor. El "remitente" lo puso el Broker.
- * - publicar() manda los mensajes al Broker. Los EVENTOS van sin destinatario (a todos); los
- *   ERRORES y el historial van solo al jugador que los pidió.
- * - buzonRegistrado() vuelve a suscribirse si el Broker se reinicia.
+ * Conecta el nodo de la Partida con el Broker. Solo tiene un consumidor.
  *
  * @author luisb
  */
@@ -33,15 +27,15 @@ public class ConectorPartida implements IPublisher, IReceptorMensajes, IObservad
     private IConsumer ejecutor;
 
     public ConectorPartida(IMensajeria mensajeria, String broker) {
-        this.mensajeria = Objects.requireNonNull(mensajeria);
-        this.broker = Objects.requireNonNull(broker);
+        this.mensajeria = mensajeria;
+        this.broker = broker;
     }
 
     /**
      * Se llama después de crear el Ejecutor: el Ejecutor publica con este conector y el conector le entrega los COMANDOS.
      */
     public void conectar(IConsumer ejecutor) {
-        this.ejecutor = Objects.requireNonNull(ejecutor);
+        this.ejecutor = ejecutor;
     }
 
     /** Se suscribe en el Broker a lo que este nodo consume. */
@@ -92,8 +86,7 @@ public class ConectorPartida implements IPublisher, IReceptorMensajes, IObservad
             String contenido = Json.agregar(Json.agregar(json, Campos.TOPICO, topico.name()), Campos.OPERACION, operacion);
             mensajeria.enviarMensaje(mensajeria.crearMensaje(broker, contenido));
         } catch (RuntimeException e) {
-            LOG.warning("No se pudo enviar " + operacion + " de " + topico + " al Broker (" + e.getMessage()
-                    + "); al suscribirse se reintenta cuando el Directorio anuncie al BROKER");
+            LOG.warning("No se pudo enviar al Broker: " + e.getMessage());
         }
     }
 }

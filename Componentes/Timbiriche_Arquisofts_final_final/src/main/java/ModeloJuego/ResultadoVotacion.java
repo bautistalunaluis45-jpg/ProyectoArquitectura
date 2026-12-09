@@ -5,7 +5,6 @@
 package ModeloJuego;
 
 /**
- *
  * @author luisb
  */
 public enum ResultadoVotacion {
@@ -13,6 +12,5 @@ public enum ResultadoVotacion {
     GANO_EN_CONTRA,
     EMPATE,
     EN_PROCESO,
-    SIN_JUGADORES,
     SIN_VOTACION
 }

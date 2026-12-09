@@ -8,7 +8,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- *
  * @author luisb
  */
 public class Votacion {
@@ -27,67 +26,14 @@ public class Votacion {
         return votos.get(jugador);
     }
     
-        /**
-     * Determina si los votos a favor alcanzan la mayoría absoluta.
-     * Ignora los votos en contra para determinar el resultado.
-     */
+    /** En el lobby la partida empieza cuando todos votaron a favor. */
     public ResultadoVotacion analizarVotosAFavor(int cantidadJugadores) {
-        if (cantidadJugadores <= 0) {
-            return ResultadoVotacion.SIN_JUGADORES;
-        }
-
-        int aFavor = 0;
-
-        for (Voto voto : votos.values()) {
-            if (voto == Voto.FAVOR) {
-                aFavor++;
-            }
-        }
-
-        int votosParaGanar = cantidadJugadores;
-
-        if (aFavor >= votosParaGanar) {
+        if (contarVotos(Voto.FAVOR) >= cantidadJugadores) {
             return ResultadoVotacion.GANO_A_FAVOR;
         }
-
         return ResultadoVotacion.EN_PROCESO;
     }
 
-    /**
-     * Determina si los votos a favor o en contra alcanzan
-     * la mayoría absoluta, sin esperar a que voten todos.
-     */
-    public ResultadoVotacion analizarVotosAFavorYEnContra(
-            int cantidadJugadores) {
-
-        if (cantidadJugadores <= 0) {
-            return ResultadoVotacion.SIN_JUGADORES;
-        }
-
-        int aFavor = 0;
-        int enContra = 0;
-
-        for (Voto voto : votos.values()) {
-            if (voto == Voto.FAVOR) {
-                aFavor++;
-            } else if (voto == Voto.EN_CONTRA) {
-                enContra++;
-            }
-        }
-
-        int votosParaGanar = (cantidadJugadores / 2) + 1;
-
-        if (aFavor >= votosParaGanar) {
-            return ResultadoVotacion.GANO_A_FAVOR;
-        }
-
-        if (enContra >= votosParaGanar) {
-            return ResultadoVotacion.GANO_EN_CONTRA;
-        }
-
-        return ResultadoVotacion.EN_PROCESO;
-    }
-    
     /**
      * Cuenta cuántos jugadores han emitido el voto indicado.
      */
@@ -108,9 +54,6 @@ public class Votacion {
      * Un solo voto en contra la desestima sin esperar a que voten todos.
      */
     public ResultadoVotacion analizarVotosParaTerminar(int cantidadJugadores) {
-        if (cantidadJugadores <= 0) {
-            return ResultadoVotacion.SIN_JUGADORES;
-        }
 
         if (contarVotos(Voto.EN_CONTRA) > 0) {
             return ResultadoVotacion.GANO_EN_CONTRA;

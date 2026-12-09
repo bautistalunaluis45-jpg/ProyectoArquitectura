@@ -5,7 +5,6 @@
 package ModeloJuego;
 
 /**
- *
  * @author luisb
  */
 public enum ColorJugador {

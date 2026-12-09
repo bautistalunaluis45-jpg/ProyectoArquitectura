@@ -9,7 +9,6 @@ import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
-import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
@@ -18,7 +17,6 @@ import javax.swing.JPanel;
 
 /**
  * Imagen del avatar dentro de un círculo con el color del jugador.
- * Opcionalmente muestra una estrella en la esquina, para marcar a los ganadores.
  *
  * @author luisb
  */
@@ -65,14 +63,9 @@ public class AvatarCirculo extends JPanel {
         icono.paintIcon(this, g2, (w - tamanoIcono) / 2, (h - tamanoIcono) / 2);
 
         if (ganador) {
-            int d = Math.max(18, w / 4);
-            int x = w - d;
-            g2.setColor(new Color(254, 215, 170));
-            g2.fillOval(x, 0, d, d);
-            g2.setColor(new Color(194, 65, 12));
-            g2.setFont(new Font("SansSerif", Font.BOLD, d - 6));
-            FontMetrics fm = g2.getFontMetrics();
-            g2.drawString("★", x + (d - fm.stringWidth("★")) / 2, (d + fm.getAscent() - fm.getDescent()) / 2);
+            g2.setColor(new Color(234, 179, 8));
+            g2.setFont(new Font("SansSerif", Font.BOLD, w / 4));
+            g2.drawString("★", w - w / 4, w / 4);
         }
 
         g2.dispose();

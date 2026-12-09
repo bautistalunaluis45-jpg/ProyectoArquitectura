@@ -8,16 +8,15 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.ListIterator;
-import java.util.Objects;
 import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
+ * Estado y reglas de una partida.
  *
  * @author luisb
  */
-public class Partida implements IRegistroConsulta, IRegistroAcciones,
-        ILobbyConsulta, ILobbyAcciones, IJuegoConsulta, IJuegoAcciones, IFinalConsulta {
+public class Partida {
     
     //sout
     
@@ -78,17 +77,6 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
         this.semilla = semilla;
     }
 
-    /**
-     * Mezcla los bits de la semilla (como el final de SplitMix64). java.util.Random da resultados
-     * muy parecidos con semillas cercanas, como 0, 1, 2 o la hora; con esto el sorteo sale parejo
-     * y sigue siendo el mismo para la misma semilla.
-     */
-    private static long mezclar(long semilla) {
-        long z = semilla + 0x9E3779B97F4A7C15L;
-        z = (z ^ (z >>> 30)) * 0xBF58476D1CE4E5B9L;
-        z = (z ^ (z >>> 27)) * 0x94D049BB133111EBL;
-        return z ^ (z >>> 31);
-    }
 
     public int getDimension(){
         return tablero.getDimension();
@@ -183,9 +171,6 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
     }
     
     
-    public void desuscribir(ObserverJuego observador) {
-            observadores.remove(observador);
-        }    
     
     
     /**
@@ -208,7 +193,7 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
         
         tablero = new Tablero(calcularDimension());
         estado = EstadoPartida.EN_CURSO;
-        Collections.shuffle(jugadores, new Random(mezclar(semilla)));
+        Collections.shuffle(jugadores, new Random(semilla));
         turnoActual = jugadores.get(0);
         
         notificar(Event.JUEGO_INICIADO);
@@ -276,11 +261,8 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
     }
      
     
-    @Override
     public void registrarJugador(String nombre, Avatar avatar) throws Exception{
         
-        Objects.requireNonNull(nombre, "El nombre es obligatorio");
-        Objects.requireNonNull(avatar, "El avatar es obligatorio");
 
         
         if(estado != EstadoPartida.PREPARANDO) {
@@ -335,9 +317,7 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
     }
     
     
-    @Override
     public void abandonar(String nombre) throws Exception {
-        Objects.requireNonNull(nombre, "El nombre es obligatorio");
 
         if(nombre.isBlank()) {
             notificar(Event.NOMBRE_VACIO);
@@ -402,10 +382,7 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
     }
         
         
-    @Override
     public void votar(Voto voto, String nombre) throws Exception {
-        Objects.requireNonNull(voto, "El voto es obligatorio");
-        Objects.requireNonNull(nombre, "El nombre es obligatorio");
         
         if (estado == EstadoPartida.TERMINADA) {
             notificar(Event.PARTIDA_TERMINADA);
@@ -460,9 +437,7 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
      * Abre una votación para terminar la partida antes de tiempo.
      * Quien la propone vota a favor automáticamente.
      */
-    @Override
     public void proponerFin(String nombre) throws Exception {
-        Objects.requireNonNull(nombre, "El nombre es obligatorio");
 
         if(estado == EstadoPartida.PREPARANDO) {
             notificar(Event.PARTIDA_NO_INICIADA);
@@ -496,9 +471,7 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
     
     
     
-    @Override
     public void seleccionarPunto(int x, int y, String nombre) throws Exception{
-        Objects.requireNonNull(nombre, "El nombre es obligatorio");
 
         if(estado == EstadoPartida.PREPARANDO) {
             notificar(Event.PARTIDA_NO_INICIADA);
@@ -573,14 +546,11 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
         
     }
     
-    @Override
     public Jugador getJugadorEnTurno() {
         return turnoActual;
     }
     
-    @Override
     public void quitarVoto(String nombre) throws Exception {
-        Objects.requireNonNull(nombre, "El nombre es obligatorio");
 
         if (estado != EstadoPartida.PREPARANDO) {
             notificar(Event.SOLO_EN_SALA_DE_ESPERA);
@@ -603,7 +573,6 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
     }
 
 
-    @Override
     public List<Avatar> getAvataresDisponibles() {
         List<Avatar> avataresDisponibles = new ArrayList<>();
 
@@ -617,32 +586,26 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
     }
 
 
-    @Override
     public PuntoSeleccionado getPuntoSeleccionado() {
         return onSelect;     
     }
 
-    @Override
     public Jugada getUltimaJugada() {
         return jugadas.isEmpty() ? null : jugadas.get(jugadas.size() - 1);
     }
 
-    @Override
     public List<Jugador> getJugadores() {
         return List.copyOf(jugadores);
     }
 
-    @Override
     public List<Jugada> getJugadas() {
         return List.copyOf(jugadas);
     }
 
-    @Override
     public Votacion getVotacion() {
         return votacion;
     }
 
-    @Override
     public ResultadoVotacion getResultadoVotacion() {
         return resultadoFin;
     }
@@ -650,7 +613,6 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
     /**
      * Jugadores ordenados de mayor a menor puntaje. En caso de empate conservan su orden.
      */
-    @Override
     public List<Jugador> getClasificacion() throws Exception {
         if(estado != EstadoPartida.TERMINADA) {
             throw new Exception("La partida aún no ha terminado");
@@ -665,7 +627,6 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
     /**
      * Jugadores con el puntaje más alto; hay más de uno cuando empatan.
      */
-    @Override
     public List<Jugador> getGanadores() throws Exception {
         List<Jugador> clasificacion = getClasificacion();
         List<Jugador> ganadores = new ArrayList<>();

@@ -33,8 +33,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Convierte los objetos del dominio (ModeloJuego) en los DTOs que usa la Vista. Solo lo usan
- * las clases de ModeloPresentacion.
+ * Convierte los objetos del dominio (ModeloJuego) en los DTOs que usa la Vista.
  *
  * @author luisb
  */

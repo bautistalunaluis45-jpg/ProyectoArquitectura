@@ -5,7 +5,6 @@ import ModeloJuego.eda.IConsumer;
 import ModeloJuego.eda.IPublisher;
 import ModeloJuego.eda.Json;
 import ModeloJuego.eda.Topicos;
-import java.util.Objects;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import mensajeria.contratos.IMensajeCliente;
@@ -14,12 +13,7 @@ import mensajeria.contratos.IObservadorBuzones;
 import mensajeria.contratos.IReceptorMensajes;
 
 /**
- * Conecta el nodo jugador con el Broker. No es un broker, solo reparte lo que llega:
- * - iniciar() se suscribe a EVENTOS y ERRORES.
- * - recibirMensaje() manda EVENTOS al Aplicador y ERRORES a ReceptorRechazos.
- * - publicar() manda los comandos al buzón del Broker.
- * - buzonRegistrado() vuelve a suscribirse cuando el Directorio avisa que el Broker arrancó o se
- *   reinició. Así no importa si la primera suscripción se perdió.
+ * Conecta el nodo jugador con el Broker. No es un broker, solo reparte lo que llega.
  *
  * @author luisb
  */
@@ -34,8 +28,8 @@ public class ConectorJugador implements IPublisher, IReceptorMensajes, IObservad
     private IConsumer receptorRechazos;
 
     public ConectorJugador(IMensajeria mensajeria, String broker) {
-        this.mensajeria = Objects.requireNonNull(mensajeria);
-        this.broker = Objects.requireNonNull(broker);
+        this.mensajeria = mensajeria;
+        this.broker = broker;
     }
 
     /**
@@ -43,8 +37,8 @@ public class ConectorJugador implements IPublisher, IReceptorMensajes, IObservad
      * publicar y el conector lo necesita para entregarle los EVENTOS.
      */
     public void conectar(IConsumer aplicador, IConsumer receptorRechazos) {
-        this.aplicador = Objects.requireNonNull(aplicador);
-        this.receptorRechazos = Objects.requireNonNull(receptorRechazos);
+        this.aplicador = aplicador;
+        this.receptorRechazos = receptorRechazos;
     }
 
     /** Se suscribe en el Broker a lo que este nodo consume. */
@@ -60,10 +54,6 @@ public class ConectorJugador implements IPublisher, IReceptorMensajes, IObservad
 
     @Override
     public void recibirMensaje(IMensajeCliente mensaje) {
-        if (!broker.equals(mensaje.getRemitente())) {
-            LOG.warning("Mensaje que no viene del Broker (" + mensaje.getRemitente() + "); se ignora");
-            return;
-        }
         try {
             Topicos topico = Topicos.valueOf(Json.extraer(mensaje.getContenido(), Campos.TOPICO));
             switch (topico) {
@@ -96,9 +86,7 @@ public class ConectorJugador implements IPublisher, IReceptorMensajes, IObservad
             String contenido = Json.agregar(Json.agregar(json, Campos.TOPICO, topico.name()), Campos.OPERACION, operacion);
             mensajeria.enviarMensaje(mensajeria.crearMensaje(broker, contenido));
         } catch (RuntimeException e) {
-            // por ejemplo, "Destinatario desconocido" si el Directorio todavía no conoce al Broker
-            LOG.warning("No se pudo enviar " + operacion + " de " + topico + " al Broker (" + e.getMessage()
-                    + "); al suscribirse se reintenta cuando el Directorio anuncie al BROKER");
+            LOG.warning("No se pudo enviar al Broker: " + e.getMessage());
         }
     }
 }

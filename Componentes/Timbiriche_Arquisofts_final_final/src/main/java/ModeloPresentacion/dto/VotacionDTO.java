@@ -7,7 +7,6 @@ package ModeloPresentacion.dto;
 
 /**
  * Estado de la votación para terminar la partida, tal como lo ve el jugador local.
- * Los votos son anónimos: solo se informa cuántos hay de cada tipo.
  *
  * @author luisb
  */

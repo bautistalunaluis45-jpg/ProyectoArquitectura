@@ -3,7 +3,6 @@ package broker.ruteo;
 import broker.protocolo.CamposBroker;
 import broker.protocolo.JsonMinimo;
 import broker.protocolo.OperacionBroker;
-import java.util.Objects;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import mensajeria.contratos.IMensajeCliente;
@@ -12,17 +11,7 @@ import mensajeria.contratos.IObservadorBuzones;
 import mensajeria.contratos.IReceptorMensajes;
 
 /**
- * Reenvía mensajes según su tópico. No tiene tópicos escritos en el código (los crea el
- * EnsambladorBroker con crearTopico) y no le importa el contenido del juego.
- *
- * Qué hace con lo que llega por Mensajería:
- * - SUSCRIBIR / DESUSCRIBIR: actualiza la tabla con el buzón que lo mandó.
- * - PUBLICAR: agrega el "remitente" (el buzón que lo mandó, porque al reenviar el sobre dice
- *   BROKER) y lo reenvía. Si trae "destinatario" solo va a ese buzón; si no, a todos los
- *   suscritos del tópico.
- * Si el tópico no existe o la operación es desconocida, el mensaje se descarta y se anota en el log.
- *
- * Cuando el Directorio da de baja un buzón, se quita de todas las suscripciones.
+ * Reenvía mensajes según su tópico.
  */
 public class Broker implements IReceptorMensajes, IObservadorBuzones {
 
@@ -32,13 +21,13 @@ public class Broker implements IReceptorMensajes, IObservadorBuzones {
     private final TablaSuscripciones suscripciones;
 
     public Broker(IMensajeria mensajeria, TablaSuscripciones suscripciones) {
-        this.mensajeria = Objects.requireNonNull(mensajeria);
-        this.suscripciones = Objects.requireNonNull(suscripciones);
+        this.mensajeria = mensajeria;
+        this.suscripciones = suscripciones;
     }
 
     /** Da de alta un tópico. Solo lo llama el EnsambladorBroker al arrancar. */
     public void crearTopico(String topico) {
-        suscripciones.crearTopico(Objects.requireNonNull(topico));
+        suscripciones.crearTopico(topico);
     }
 
     // Métodos de IReceptorMensajes

@@ -3,8 +3,7 @@ package View;
 import ModeloPresentacion.dto.EventoDTO;
 
 /**
- * Convierte un evento de rechazo en el mensaje que ve el usuario. El dominio solo indica qué
- * falló; el texto lo decide la Vista.
+ * Convierte un evento de rechazo en el mensaje que ve el usuario.
  *
  * @author luisb
  */

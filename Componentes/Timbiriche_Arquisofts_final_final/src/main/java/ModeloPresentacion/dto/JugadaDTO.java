@@ -8,7 +8,6 @@ import java.awt.Color;
 import java.util.List;
 
 /**
- *
  * @author luisb
  */
 public class JugadaDTO {

@@ -1,34 +1,33 @@
 package broker;
 
+import java.io.FileReader;
 import java.io.IOException;
-import java.io.Reader;
-import java.io.UncheckedIOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.Properties;
 import mensajeria.modelo.DireccionFisica;
 import mensajeria.servicio.ConfiguracionMensajeria;
 
 /**
- * Dónde escucha el Broker y dónde está el Directorio Central. Se lee de broker.config, igual que
- * los demás nodos: nodo.ip, nodo.puerto, directorio.ip, directorio.puerto.
+ * Lee broker.config: dónde escucha el Broker y dónde está el Directorio Central.
  */
-public record ConfiguracionBroker(String ipLocal, int puertoLocal, String ipDirectorio, int puertoDirectorio) {
+public class ConfiguracionBroker {
 
     /** Cada cuántos segundos el Broker le avisa al Directorio que sigue vivo. */
     public static final int INTERVALO_ALIVE_SEGUNDOS = 5;
 
-    public static ConfiguracionBroker leer(String ruta) {
+    private final String ipLocal;
+    private final int puertoLocal;
+    private final String ipDirectorio;
+    private final int puertoDirectorio;
+
+    public ConfiguracionBroker(String ruta) throws IOException {
         Properties p = new Properties();
-        try (Reader r = Files.newBufferedReader(Path.of(ruta), StandardCharsets.UTF_8)) {
-            p.load(r);
-        } catch (IOException e) {
-            throw new UncheckedIOException("No se pudo leer el archivo de configuración "
-                    + Path.of(ruta).toAbsolutePath(), e);
+        try (FileReader lector = new FileReader(ruta)) {
+            p.load(lector);
         }
-        return new ConfiguracionBroker(texto(p, ruta, "nodo.ip"), entero(p, ruta, "nodo.puerto"),
-                texto(p, ruta, "directorio.ip"), entero(p, ruta, "directorio.puerto"));
+        ipLocal = p.getProperty("nodo.ip").trim();
+        puertoLocal = Integer.parseInt(p.getProperty("nodo.puerto").trim());
+        ipDirectorio = p.getProperty("directorio.ip").trim();
+        puertoDirectorio = Integer.parseInt(p.getProperty("directorio.puerto").trim());
     }
 
     public ConfiguracionMensajeria paraMensajeria(String nombreBuzon) {
@@ -38,20 +37,11 @@ public record ConfiguracionBroker(String ipLocal, int puertoLocal, String ipDire
                 INTERVALO_ALIVE_SEGUNDOS);
     }
 
-    private static String texto(Properties p, String ruta, String clave) {
-        String valor = p.getProperty(clave);
-        if (valor == null || valor.isBlank()) {
-            throw new IllegalArgumentException("Falta '" + clave + "' en " + ruta);
-        }
-        return valor.strip();
+    public String getIpLocal() {
+        return ipLocal;
     }
 
-    private static int entero(Properties p, String ruta, String clave) {
-        String valor = texto(p, ruta, clave);
-        try {
-            return Integer.parseInt(valor);
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("'" + clave + "' debe ser un número en " + ruta + ": " + valor, e);
-        }
+    public int getPuertoLocal() {
+        return puertoLocal;
     }
 }

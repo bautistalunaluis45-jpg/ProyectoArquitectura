@@ -4,6 +4,7 @@ import Control.ControlFinal;
 import Control.ControlRegistro;
 import Control.ControlEjercerTurno;
 import Control.ControlLobby;
+import ModeloJuego.FachadaPartida;
 import ModeloJuego.Partida;
 import ModeloPresentacion.ModeloFinal;
 import ModeloPresentacion.ModeloPresentacionJuego;
@@ -16,11 +17,7 @@ import View.VistaLobby;
 import View.VistaRegistro;
 
 /**
- * Crea y conecta todo al iniciar: Session, Modelos, Controles y Vistas de cada jugador. Después ya
- * no interviene; cada Vista se muestra u oculta según los eventos que recibe.
- *
- * Cada modelo recibe solo las interfaces que necesita, separadas en consulta y acciones:
- * IRegistro*, ILobby*, IJuego* e IFinalConsulta (la pantalla final no tiene acciones).
+ * Crea y conecta todo al iniciar: Session, Modelos, Controles y Vistas de cada jugador.
  *
  * @author luisb
  */
@@ -36,11 +33,12 @@ public class Ensamblador {
     public VistaRegistro crearJugador() {
         Session session = new Session(null, null);
 
-        // Modelos
-        ModeloRegistro modeloRegistro = new ModeloRegistro(partida, partida, session);
-        ModeloLobby modeloLobby = new ModeloLobby(partida, partida, session);
-        ModeloPresentacionJuego modeloJuego = new ModeloPresentacionJuego(partida, partida, session);
-        ModeloFinal modeloFinal = new ModeloFinal(partida, session);
+        // Modelos. Usan la Partida a través de la fachada
+        FachadaPartida fachada = new FachadaPartida(partida);
+        ModeloRegistro modeloRegistro = new ModeloRegistro(fachada, fachada, session);
+        ModeloLobby modeloLobby = new ModeloLobby(fachada, fachada, session);
+        ModeloPresentacionJuego modeloJuego = new ModeloPresentacionJuego(fachada, fachada, session);
+        ModeloFinal modeloFinal = new ModeloFinal(fachada, session);
 
         // Controles
         ControlRegistro controlRegistro = new ControlRegistro(modeloRegistro);

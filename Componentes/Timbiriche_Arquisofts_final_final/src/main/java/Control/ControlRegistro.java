@@ -9,7 +9,6 @@ import ModeloPresentacion.EsquemaColores;
 import ModeloPresentacion.ModeloRegistro;
 
 /**
- *
  * @author luisb
  */
 public class ControlRegistro {

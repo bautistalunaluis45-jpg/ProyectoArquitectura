@@ -21,7 +21,6 @@ import ModeloJuego.eda.jugador.ConectorJugador;
 import ModeloJuego.eda.jugador.Emisor;
 import ModeloJuego.eda.jugador.ReceptorRechazos;
 import java.util.List;
-import java.util.Objects;
 import java.util.UUID;
 import javax.swing.SwingUtilities;
 import mensajeria.contratos.IMensajeria;
@@ -30,23 +29,15 @@ import mensajeria.servicio.MensajeriaFactory;
 /**
  * Arma el nodo de un jugador: un MVC completo que trabaja sobre una réplica de la Partida.
  *
- * Los modelos consultan la réplica a través de FachadaPartida y mandan sus acciones al Emisor,
- * que las publica como comandos en el Broker. La réplica solo cambia cuando el Aplicador recibe
- * un evento que la Partida central ya aceptó. Los rechazos llegan por ReceptorRechazos.
- *
  * @author luisb
  */
 public class EnsambladorJugador {
 
-    /** Cada cuánto el Aplicador pide el historial para recuperar eventos perdidos. */
-    public static final long SINCRONIZACION_MS = 1000;
-
     private final ConfiguracionRed red;
     private IMensajeria mensajeria;
-    private Aplicador aplicador;
 
     public EnsambladorJugador(ConfiguracionRed red) {
-        this.red = Objects.requireNonNull(red);
+        this.red = red;
     }
 
     /**
@@ -65,7 +56,7 @@ public class EnsambladorJugador {
 
         // EDA
         Emisor emisor = new Emisor(conector);
-        aplicador = new Aplicador(replica, conector, SwingUtilities::invokeLater, SINCRONIZACION_MS);
+        Aplicador aplicador = new Aplicador(replica, conector, SwingUtilities::invokeLater);
         ReceptorRechazos rechazos = new ReceptorRechazos(SwingUtilities::invokeLater);   // el mismo hiloUI que el Aplicador
         conector.conectar(aplicador, rechazos);
 
@@ -88,9 +79,7 @@ public class EnsambladorJugador {
         VistaJuego vistaJuego = new VistaJuego(modeloJuego, controlJuego);
         VistaFinal vistaFinal = new VistaFinal(controlFinal, modeloFinal);
 
-        // Los modelos se suscriben a la réplica. ModeloRegistro va primero porque confirma o limpia
-        // la Session antes de que el lobby y el juego procesen el mismo evento. Los rechazos llegan
-        // a los mismos modelos y en el mismo orden.
+        // ModeloRegistro va primero porque actualiza la Session antes que los demás
         for (ObserverJuego modelo : List.<ObserverJuego>of(modeloRegistro, modeloLobby, modeloJuego)) {
             replica.suscribir(modelo);
             rechazos.suscribir(modelo);
@@ -107,8 +96,7 @@ public class EnsambladorJugador {
         mensajeria.agregarReceptor(conector);
         mensajeria.agregarObservadorBuzones(conector);
 
-        // Al arrancar se registra en el Directorio, se suscribe en el Broker y pide el historial.
-        // Si el Broker se reinicia se vuelve a suscribir, y el historial se pide cada SINCRONIZACION_MS.
+        // Se registra en el Directorio, se suscribe en el Broker y pide el historial
         mensajeria.iniciar();
         mensajeria.activarBuzon();
         conector.iniciar();
@@ -119,11 +107,8 @@ public class EnsambladorJugador {
         return vistaRegistro;
     }
 
-    /** Deja de sincronizar, da de baja el buzón en el Directorio y apaga Mensajería. */
+    /** Da de baja el buzón en el Directorio y apaga Mensajería. */
     public void detener() {
-        if (aplicador != null) {
-            aplicador.detener();
-        }
         if (mensajeria != null) {
             mensajeria.detener();
             mensajeria = null;

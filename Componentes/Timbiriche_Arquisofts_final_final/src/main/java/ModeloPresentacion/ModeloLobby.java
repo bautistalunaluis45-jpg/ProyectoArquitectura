@@ -14,10 +14,6 @@ import javax.swing.SwingUtilities;
 /**
  * Modelo de la sala de espera de un jugador.
  *
- * Guarda la lista de jugadores del lobby como DTOs. Le interesan JUGADOR_REGISTRADO,
- * JUGADOR_ABANDONO, VOTO_REGISTRADO y JUEGO_INICIADO, y solo le pasa a su Vista los que tienen
- * que ver con este jugador.
- *
  * @author luisb
  */
 public class ModeloLobby implements IConsultaLobby, ObserverJuego {

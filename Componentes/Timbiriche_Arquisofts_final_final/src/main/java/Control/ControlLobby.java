@@ -8,7 +8,6 @@ import ModeloPresentacion.dto.VotoDTO;
 import ModeloPresentacion.ModeloLobby;
 
 /**
- *
  * @author luisb
  */
 public class ControlLobby {

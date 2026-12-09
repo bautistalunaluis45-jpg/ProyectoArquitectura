@@ -7,7 +7,6 @@ package ModeloPresentacion.dto;
 import java.awt.Color;
 
 /**
- *
  * @author luisb
  */
 public class JugadorLobbyDTO {

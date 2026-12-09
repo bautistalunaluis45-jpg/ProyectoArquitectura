@@ -1,8 +1,7 @@
 package ModeloPresentacion;
 
 /**
- * Datos del jugador local que la Partida no conoce: su nombre, el esquema de colores que eligió
- * y si ya se confirmó su registro. Solo ModeloRegistro la modifica; los demás modelos solo la leen.
+ * Datos del jugador local que la Partida no conoce: su nombre.
  *
  * @author luisb
  */

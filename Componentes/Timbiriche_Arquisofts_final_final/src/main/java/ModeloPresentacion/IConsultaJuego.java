@@ -1,8 +1,7 @@
 package ModeloPresentacion;
 
 /**
- * Lo que VistaJuego puede consultar de ModeloPresentacionJuego: los datos de sus tres paneles
- * y si el jugador sigue en la partida. No tiene comandos.
+ * Lo que VistaJuego puede consultar de ModeloPresentacionJuego: los datos de sus tres paneles y si el jugador sigue en.
  *
  * @author luisb
  */

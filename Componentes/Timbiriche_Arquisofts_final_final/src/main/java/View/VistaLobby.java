@@ -99,23 +99,12 @@ public class VistaLobby extends JFrame implements ObserverModelo {
         JPanel pnlLogo = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
         pnlLogo.setOpaque(false);
         
-        JPanel badgeLogo = new JPanel() {
-            @Override
-            protected void paintComponent(Graphics g) {
-                super.paintComponent(g);
-                Graphics2D g2 = (Graphics2D) g;
-                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-                g2.setColor(new Color(37, 99, 235));
-                g2.fillRoundRect(0, 0, getWidth(), getHeight(), 8, 8);
-            }
-        };
+        JLabel badgeLogo = new JLabel("T", SwingConstants.CENTER);
+        badgeLogo.setOpaque(true);
+        badgeLogo.setBackground(new Color(37, 99, 235));
+        badgeLogo.setForeground(Color.WHITE);
+        badgeLogo.setFont(new Font("SansSerif", Font.BOLD, 14));
         badgeLogo.setPreferredSize(new Dimension(28, 28));
-        badgeLogo.setOpaque(false);
-        JLabel lblT = new JLabel("T", SwingConstants.CENTER);
-        lblT.setForeground(Color.WHITE);
-        lblT.setFont(new Font("SansSerif", Font.BOLD, 14));
-        badgeLogo.setLayout(new BorderLayout());
-        badgeLogo.add(lblT, BorderLayout.CENTER);
 
         JLabel lblTim = new JLabel("TIMBIRICHE");
         lblTim.setFont(new Font("SansSerif", Font.BOLD, 14));
@@ -213,39 +202,8 @@ public class VistaLobby extends JFrame implements ObserverModelo {
 
         // Avatar dentro de un círculo con el color del jugador
         final int TAM_AVATAR = 72;
-        final int TAM_ICONO = 48;
         final Color colorJugador = dto.getColor() != null ? dto.getColor() : new Color(37, 99, 235);
-        final javax.swing.ImageIcon iconoAvatar = RecursosAvatar.icono(dto.getAvatar(), TAM_ICONO);
-
-        JPanel pnlAvatarCirculo = new JPanel() {
-            @Override
-            protected void paintComponent(Graphics g) {
-                super.paintComponent(g);
-                Graphics2D g2 = (Graphics2D) g.create();
-                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-
-                int w = getWidth();
-                int h = getHeight();
-
-                // Fondo: el color del jugador, suavizado, para que el avatar destaque
-                g2.setColor(new Color(colorJugador.getRed(), colorJugador.getGreen(), colorJugador.getBlue(), 45));
-                g2.fillOval(0, 0, w - 1, h - 1);
-
-                // Aro con el color característico del jugador
-                g2.setColor(colorJugador);
-                g2.setStroke(new BasicStroke(3f));
-                g2.drawOval(2, 2, w - 5, h - 5);
-
-                // Imagen del avatar, centrada
-                iconoAvatar.paintIcon(this, g2, (w - TAM_ICONO) / 2, (h - TAM_ICONO) / 2);
-
-                g2.dispose();
-            }
-        };
-        pnlAvatarCirculo.setPreferredSize(new Dimension(TAM_AVATAR, TAM_AVATAR));
-        pnlAvatarCirculo.setMinimumSize(new Dimension(TAM_AVATAR, TAM_AVATAR));
-        pnlAvatarCirculo.setMaximumSize(new Dimension(TAM_AVATAR, TAM_AVATAR));
-        pnlAvatarCirculo.setOpaque(false);
+        AvatarCirculo pnlAvatarCirculo = new AvatarCirculo(dto.getAvatar(), colorJugador, TAM_AVATAR);
         pnlAvatarCirculo.setAlignmentX(CENTER_ALIGNMENT);
 
         // Nombre y etiqueta "TÚ" si es el usuario actual
