@@ -1,5 +1,7 @@
 # Cómo jugar Timbiriche en red
 
+> 🎥 **Video de una partida en red (hotspot):** [ver en Google Drive](https://drive.google.com/file/d/1mQd8Uc2Tzn95zsZdjkhsirbxHOJyENM_/view?usp=sharing)
+
 Se juega con **cuatro tipos de programa**, que se abren **en este orden**:
 
 | # | Programa | Proyecto | Clase | Puerto por omisión | Cuántos |
