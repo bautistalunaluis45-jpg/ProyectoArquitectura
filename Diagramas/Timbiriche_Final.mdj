@@ -4467,7 +4467,6 @@
 												"$ref": "60iYkjKpR/WafCuj"
 											},
 											"name": "ControlEjercerTurno",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -4605,7 +4604,6 @@
 												"$ref": "201Ax0kjRdWeo6vf"
 											},
 											"name": "ControlFinal",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -4678,7 +4676,6 @@
 												"$ref": "IPKytsHtQom59UiB"
 											},
 											"name": "ControlLobby",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -4780,7 +4777,6 @@
 												"$ref": "5xtVfqBhT6iDDpVg"
 											},
 											"name": "ControlRegistro",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -8678,24 +8674,6 @@
 														},
 														{
 															"_type": "UMLOperationView",
-															"_id": "AAAAAAGiWNodjTGxEpA=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNodhzFCsno="
-															},
-															"model": {
-																"$ref": "LJ2Wf27MREql+v/A"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 1157,
-															"top": 961,
-															"width": 593.15380859375,
-															"height": 13,
-															"text": "+desuscribir(o: ObserverModelo)",
-															"horizontalAlignment": 0
-														},
-														{
-															"_type": "UMLOperationView",
 															"_id": "AAAAAAGiWNodjTG0Boo=",
 															"_parent": {
 																"$ref": "AAAAAAGiWNodhzFCsno="
@@ -9200,7 +9178,7 @@
 															}
 														}
 													],
-													"documentation": "Conecta el nodo de la Partida con el Broker. Solo tiene un consumidor:\n- iniciar() se suscribe a COMANDOS.\n- recibirMensaje() le pasa los COMANDOS al Ejecutor. El \"remitente\" lo puso el Broker.\n- publicar() manda los mensajes al Broker. Los EVENTOS van sin destinatario (a todos); los\n  ERRORES y el historial van solo al jugador que los pidió.\n- buzonRegistrado() vuelve a suscribirse si el Broker se reinicia.",
+													"documentation": "Conecta el nodo de la Partida con el Broker. Solo tiene un consumidor.",
 													"attributes": [
 														{
 															"_type": "UMLAttribute",
@@ -9234,7 +9212,6 @@
 																"$ref": "lL3FeJuERQ6BCVaI"
 															},
 															"name": "ConectorPartida",
-															"stereotype": "create",
 															"parameters": [
 																{
 																	"_type": "UMLParameter",
@@ -9427,25 +9404,6 @@
 													"name": "Ejecutor",
 													"ownedElements": [
 														{
-															"_type": "UMLInterface",
-															"_id": "8zMmTWrqSR6pkUrh",
-															"_parent": {
-																"$ref": "r6aMFa/XSKi04SXq"
-															},
-															"name": "Accion",
-															"visibility": "private",
-															"operations": [
-																{
-																	"_type": "UMLOperation",
-																	"_id": "wOBmVSpVQ/OKJ9nm",
-																	"_parent": {
-																		"$ref": "8zMmTWrqSR6pkUrh"
-																	},
-																	"name": "ejecutar"
-																}
-															]
-														},
-														{
 															"_type": "UMLInterfaceRealization",
 															"_id": "zjSHDUR7QAiBjWn7",
 															"_parent": {
@@ -9521,7 +9479,7 @@
 															}
 														}
 													],
-													"documentation": "Consumidor de COMANDOS del nodo central. Es el que decide qué pasa en el juego. Ejecuta un\ncomando a la vez sobre la Partida real:\n- Si se acepta, crea el evento con la siguiente secuencia, lo guarda en el historial y lo\n  publica en EVENTOS.\n- Si la Partida lo rechaza, publica el rechazo en ERRORES solo para quien lo mandó.\n\nEl jugador de cada comando se saca del buzón que lo mandó (el Broker pone el \"remitente\"),\nno del JSON. Así nadie puede jugar por otro.\n\nEl evento 1 es PARTIDA_CREADA y trae la semilla para sortear los turnos. Cualquier buzón puede\npedir el historial; desde ese momento recibe los eventos nuevos aunque no se haya registrado,\npara que su pantalla de registro vea qué avatares están ocupados. Si un jugador entra tarde,\nreconstruye la partida con el historial.\n\nSe publica un evento por cada comando aceptado y no por cada aviso de la Partida, porque las\nréplicas generan los demás eventos solas al repetir el comando.",
+													"documentation": "Consumidor de COMANDOS del nodo central. Es el que decide qué pasa en el juego.",
 													"attributes": [
 														{
 															"_type": "UMLAttribute",
@@ -9592,7 +9550,6 @@
 																"$ref": "r6aMFa/XSKi04SXq"
 															},
 															"name": "Ejecutor",
-															"stereotype": "create",
 															"parameters": [
 																{
 																	"_type": "UMLParameter",
@@ -9818,28 +9775,6 @@
 														},
 														{
 															"_type": "UMLOperation",
-															"_id": "Mtpz8b+FR2Cf6RLV",
-															"_parent": {
-																"$ref": "r6aMFa/XSKi04SXq"
-															},
-															"name": "ejecutar",
-															"visibility": "private",
-															"parameters": [
-																{
-																	"_type": "UMLParameter",
-																	"_id": "ZpElWe6MR7e2GwLw",
-																	"_parent": {
-																		"$ref": "Mtpz8b+FR2Cf6RLV"
-																	},
-																	"name": "accion",
-																	"type": {
-																		"$ref": "8zMmTWrqSR6pkUrh"
-																	}
-																}
-															]
-														},
-														{
-															"_type": "UMLOperation",
 															"_id": "rRGUCG3GQaSsfrmJ",
 															"_parent": {
 																"$ref": "r6aMFa/XSKi04SXq"
@@ -9934,72 +9869,6 @@
 																	},
 																	"name": "buzon",
 																	"type": "String"
-																}
-															]
-														},
-														{
-															"_type": "UMLOperation",
-															"_id": "nDUMeDeRRTW39MPt",
-															"_parent": {
-																"$ref": "r6aMFa/XSKi04SXq"
-															},
-															"name": "getUltimaSecuencia",
-															"parameters": [
-																{
-																	"_type": "UMLParameter",
-																	"_id": "yZWUEXXcSG6egJkH",
-																	"_parent": {
-																		"$ref": "nDUMeDeRRTW39MPt"
-																	},
-																	"type": "long",
-																	"direction": "return"
-																}
-															]
-														},
-														{
-															"_type": "UMLOperation",
-															"_id": "ApSUy3+WRli9q20t",
-															"_parent": {
-																"$ref": "r6aMFa/XSKi04SXq"
-															},
-															"name": "estaConectado",
-															"parameters": [
-																{
-																	"_type": "UMLParameter",
-																	"_id": "ZwIwvOM4TKCBW8Mx",
-																	"_parent": {
-																		"$ref": "ApSUy3+WRli9q20t"
-																	},
-																	"name": "buzon",
-																	"type": "String"
-																},
-																{
-																	"_type": "UMLParameter",
-																	"_id": "5yMs5z82SGidlRhw",
-																	"_parent": {
-																		"$ref": "ApSUy3+WRli9q20t"
-																	},
-																	"type": "boolean",
-																	"direction": "return"
-																}
-															]
-														},
-														{
-															"_type": "UMLOperation",
-															"_id": "oEWHj7ExRs6rRlKK",
-															"_parent": {
-																"$ref": "r6aMFa/XSKi04SXq"
-															},
-															"name": "getJugadoresPorBuzon",
-															"parameters": [
-																{
-																	"_type": "UMLParameter",
-																	"_id": "I3OV8RdQS1KLm4Nq",
-																	"_parent": {
-																		"$ref": "oEWHj7ExRs6rRlKK"
-																	},
-																	"type": "Map<String, String>",
-																	"direction": "return"
 																}
 															]
 														}
@@ -10748,24 +10617,6 @@
 																		},
 																		{
 																			"_type": "UMLOperationView",
-																			"_id": "AAAAAAGiWNof80juR1k=",
-																			"_parent": {
-																				"$ref": "AAAAAAGiWNof8UirbQ8="
-																			},
-																			"model": {
-																				"$ref": "Mtpz8b+FR2Cf6RLV"
-																			},
-																			"font": "Arial;13;0",
-																			"parentStyle": true,
-																			"left": 1670.5852539062498,
-																			"top": 1019,
-																			"width": 340.8408203125,
-																			"height": 13,
-																			"text": "-ejecutar(accion: Accion)",
-																			"horizontalAlignment": 0
-																		},
-																		{
-																			"_type": "UMLOperationView",
 																			"_id": "AAAAAAGiWNof80jx5c4=",
 																			"_parent": {
 																				"$ref": "AAAAAAGiWNof8UirbQ8="
@@ -10835,60 +10686,6 @@
 																			"height": 13,
 																			"text": "+jugadorDesconectado(buzon: String)",
 																			"horizontalAlignment": 0
-																		},
-																		{
-																			"_type": "UMLOperationView",
-																			"_id": "AAAAAAGiWNof80j99sM=",
-																			"_parent": {
-																				"$ref": "AAAAAAGiWNof8UirbQ8="
-																			},
-																			"model": {
-																				"$ref": "nDUMeDeRRTW39MPt"
-																			},
-																			"font": "Arial;13;0",
-																			"parentStyle": true,
-																			"left": 1670.5852539062498,
-																			"top": 1094,
-																			"width": 340.8408203125,
-																			"height": 13,
-																			"text": "+getUltimaSecuencia(): long",
-																			"horizontalAlignment": 0
-																		},
-																		{
-																			"_type": "UMLOperationView",
-																			"_id": "AAAAAAGiWNof80kAeEE=",
-																			"_parent": {
-																				"$ref": "AAAAAAGiWNof8UirbQ8="
-																			},
-																			"model": {
-																				"$ref": "ApSUy3+WRli9q20t"
-																			},
-																			"font": "Arial;13;0",
-																			"parentStyle": true,
-																			"left": 1670.5852539062498,
-																			"top": 1109,
-																			"width": 340.8408203125,
-																			"height": 13,
-																			"text": "+estaConectado(buzon: String): boolean",
-																			"horizontalAlignment": 0
-																		},
-																		{
-																			"_type": "UMLOperationView",
-																			"_id": "AAAAAAGiWNof9EkDQTg=",
-																			"_parent": {
-																				"$ref": "AAAAAAGiWNof8UirbQ8="
-																			},
-																			"model": {
-																				"$ref": "oEWHj7ExRs6rRlKK"
-																			},
-																			"font": "Arial;13;0",
-																			"parentStyle": true,
-																			"left": 1670.5852539062498,
-																			"top": 1124,
-																			"width": 340.8408203125,
-																			"height": 13,
-																			"text": "+getJugadoresPorBuzon(): Map<String, String>",
-																			"horizontalAlignment": 0
 																		}
 																	],
 																	"font": "Arial;13;0",
@@ -10950,207 +10747,6 @@
 															},
 															"templateParameterCompartment": {
 																"$ref": "AAAAAAGiWNof8Uit/fM="
-															}
-														},
-														{
-															"_type": "UMLInterfaceView",
-															"_id": "AAAAAAGiWNof9UkHip4=",
-															"_parent": {
-																"$ref": "388D0J4qRZqPe+Ex"
-															},
-															"model": {
-																"$ref": "8zMmTWrqSR6pkUrh"
-															},
-															"subViews": [
-																{
-																	"_type": "UMLNameCompartmentView",
-																	"_id": "AAAAAAGiWNof9UkIwpA=",
-																	"_parent": {
-																		"$ref": "AAAAAAGiWNof9UkHip4="
-																	},
-																	"model": {
-																		"$ref": "8zMmTWrqSR6pkUrh"
-																	},
-																	"subViews": [
-																		{
-																			"_type": "LabelView",
-																			"_id": "AAAAAAGiWNof9UkJMaQ=",
-																			"_parent": {
-																				"$ref": "AAAAAAGiWNof9UkIwpA="
-																			},
-																			"font": "Arial;13;0",
-																			"parentStyle": true,
-																			"left": 45,
-																			"top": 1247,
-																			"width": 86.9599609375,
-																			"height": 13,
-																			"text": "«interface»"
-																		},
-																		{
-																			"_type": "LabelView",
-																			"_id": "AAAAAAGiWNof9UkK9yA=",
-																			"_parent": {
-																				"$ref": "AAAAAAGiWNof9UkIwpA="
-																			},
-																			"font": "Arial;13;1",
-																			"parentStyle": true,
-																			"left": 45,
-																			"top": 1262,
-																			"width": 86.9599609375,
-																			"height": 13,
-																			"text": "Accion"
-																		},
-																		{
-																			"_type": "LabelView",
-																			"_id": "AAAAAAGiWNof9UkLgpc=",
-																			"_parent": {
-																				"$ref": "AAAAAAGiWNof9UkIwpA="
-																			},
-																			"font": "Arial;13;0",
-																			"parentStyle": true,
-																			"left": 45,
-																			"top": 1277,
-																			"width": 86.9599609375,
-																			"height": 13,
-																			"text": "(from Ejecutor)"
-																		},
-																		{
-																			"_type": "LabelView",
-																			"_id": "AAAAAAGiWNof9UkMd+I=",
-																			"_parent": {
-																				"$ref": "AAAAAAGiWNof9UkIwpA="
-																			},
-																			"visible": false,
-																			"font": "Arial;13;0",
-																			"parentStyle": true,
-																			"height": 13,
-																			"horizontalAlignment": 1
-																		}
-																	],
-																	"font": "Arial;13;0",
-																	"parentStyle": true,
-																	"left": 40,
-																	"top": 1242,
-																	"width": 96.9599609375,
-																	"height": 53,
-																	"stereotypeLabel": {
-																		"$ref": "AAAAAAGiWNof9UkJMaQ="
-																	},
-																	"nameLabel": {
-																		"$ref": "AAAAAAGiWNof9UkK9yA="
-																	},
-																	"namespaceLabel": {
-																		"$ref": "AAAAAAGiWNof9UkLgpc="
-																	},
-																	"propertyLabel": {
-																		"$ref": "AAAAAAGiWNof9UkMd+I="
-																	}
-																},
-																{
-																	"_type": "UMLAttributeCompartmentView",
-																	"_id": "AAAAAAGiWNof9UkNTWI=",
-																	"_parent": {
-																		"$ref": "AAAAAAGiWNof9UkHip4="
-																	},
-																	"model": {
-																		"$ref": "8zMmTWrqSR6pkUrh"
-																	},
-																	"visible": false,
-																	"font": "Arial;13;0",
-																	"parentStyle": true,
-																	"width": 10,
-																	"height": 10
-																},
-																{
-																	"_type": "UMLOperationCompartmentView",
-																	"_id": "AAAAAAGiWNof9UkOGzA=",
-																	"_parent": {
-																		"$ref": "AAAAAAGiWNof9UkHip4="
-																	},
-																	"model": {
-																		"$ref": "8zMmTWrqSR6pkUrh"
-																	},
-																	"subViews": [
-																		{
-																			"_type": "UMLOperationView",
-																			"_id": "AAAAAAGiWNof90kth9o=",
-																			"_parent": {
-																				"$ref": "AAAAAAGiWNof9UkOGzA="
-																			},
-																			"model": {
-																				"$ref": "wOBmVSpVQ/OKJ9nm"
-																			},
-																			"font": "Arial;13;0",
-																			"parentStyle": true,
-																			"left": 45,
-																			"top": 1300,
-																			"width": 86.9599609375,
-																			"height": 13,
-																			"text": "+ejecutar()",
-																			"horizontalAlignment": 0
-																		}
-																	],
-																	"font": "Arial;13;0",
-																	"parentStyle": true,
-																	"left": 40,
-																	"top": 1295,
-																	"width": 96.9599609375,
-																	"height": 23
-																},
-																{
-																	"_type": "UMLReceptionCompartmentView",
-																	"_id": "AAAAAAGiWNof9UkPFHs=",
-																	"_parent": {
-																		"$ref": "AAAAAAGiWNof9UkHip4="
-																	},
-																	"model": {
-																		"$ref": "8zMmTWrqSR6pkUrh"
-																	},
-																	"visible": false,
-																	"font": "Arial;13;0",
-																	"parentStyle": true,
-																	"width": 10,
-																	"height": 10
-																},
-																{
-																	"_type": "UMLTemplateParameterCompartmentView",
-																	"_id": "AAAAAAGiWNof9UkQOkU=",
-																	"_parent": {
-																		"$ref": "AAAAAAGiWNof9UkHip4="
-																	},
-																	"model": {
-																		"$ref": "8zMmTWrqSR6pkUrh"
-																	},
-																	"visible": false,
-																	"font": "Arial;13;0",
-																	"parentStyle": true,
-																	"width": 10,
-																	"height": 10
-																}
-															],
-															"font": "Arial;13;0",
-															"parentStyle": false,
-															"containerChangeable": true,
-															"left": 40,
-															"top": 1242,
-															"width": 95.9599609375,
-															"height": 76,
-															"showNamespace": true,
-															"nameCompartment": {
-																"$ref": "AAAAAAGiWNof9UkIwpA="
-															},
-															"suppressAttributes": true,
-															"attributeCompartment": {
-																"$ref": "AAAAAAGiWNof9UkNTWI="
-															},
-															"operationCompartment": {
-																"$ref": "AAAAAAGiWNof9UkOGzA="
-															},
-															"receptionCompartment": {
-																"$ref": "AAAAAAGiWNof9UkPFHs="
-															},
-															"templateParameterCompartment": {
-																"$ref": "AAAAAAGiWNof9UkQOkU="
 															}
 														},
 														{
@@ -14110,24 +13706,6 @@
 																		},
 																		{
 																			"_type": "UMLOperationView",
-																			"_id": "AAAAAAGiWNogEEuJcKg=",
-																			"_parent": {
-																				"$ref": "AAAAAAGiWNogC0r54II="
-																			},
-																			"model": {
-																				"$ref": "AuXMHFhYQ/+3nLGp"
-																			},
-																			"font": "Arial;13;0",
-																			"parentStyle": true,
-																			"left": 1885.1774414062497,
-																			"top": 438,
-																			"width": 285.0830078125,
-																			"height": 13,
-																			"text": "+desuscribir(observador: ObserverJuego)",
-																			"horizontalAlignment": 0
-																		},
-																		{
-																			"_type": "UMLOperationView",
 																			"_id": "AAAAAAGiWNogEEuM3/I=",
 																			"_parent": {
 																				"$ref": "AAAAAAGiWNogC0r54II="
@@ -14160,25 +13738,6 @@
 																			"width": 285.0830078125,
 																			"height": 13,
 																			"text": "+calcularDimension(): int",
-																			"horizontalAlignment": 0
-																		},
-																		{
-																			"_type": "UMLOperationView",
-																			"_id": "AAAAAAGiWNogEEuSDp0=",
-																			"_parent": {
-																				"$ref": "AAAAAAGiWNogC0r54II="
-																			},
-																			"model": {
-																				"$ref": "da5RqkilS7O03iOk"
-																			},
-																			"font": "Arial;13;0",
-																			"parentStyle": true,
-																			"left": 1885.1774414062497,
-																			"top": 483,
-																			"width": 285.0830078125,
-																			"height": 13,
-																			"underline": true,
-																			"text": "-mezclar(semilla: long): long",
 																			"horizontalAlignment": 0
 																		},
 																		{
@@ -14875,7 +14434,7 @@
 															}
 														}
 													],
-													"documentation": "Consumidor de EVENTOS del nodo jugador. Es la única clase que modifica la réplica: aplica en\norden cada evento que la Partida central ya aceptó, y la réplica avisa a los modelos como siempre.\n\nLos eventos se aplican según su \"secuencia\" (1, 2, 3...). Si llega uno repetido se ignora; si\nllega uno adelantado se guarda y se pide el historial desde el que falta. Los rechazos no pasan\npor aquí, los maneja ReceptorRechazos.\n\nTambién pide el historial cada cierto tiempo, para recuperar el último evento si se pierde.\n\nrecibir() corre en el hilo de Mensajería y el temporizador en el suyo, por eso la secuencia se\nprotege con synchronized. La réplica, los modelos y las vistas solo se tocan desde hiloUI\n(en Swing, SwingUtilities::invokeLater).",
+													"documentation": "Recibe los EVENTOS en el nodo jugador y los aplica en la réplica, en orden de secuencia.",
 													"attributes": [
 														{
 															"_type": "UMLAttribute",
@@ -14891,18 +14450,6 @@
 														},
 														{
 															"_type": "UMLAttribute",
-															"_id": "n4oY8fzVRsqgbbQX",
-															"_parent": {
-																"$ref": "PZONsVJGTo6cqKGq"
-															},
-															"name": "ESPERA_ENTRE_PEDIDOS_MS",
-															"visibility": "private",
-															"isStatic": true,
-															"type": "long",
-															"isReadOnly": true
-														},
-														{
-															"_type": "UMLAttribute",
 															"_id": "CxOnVHLoQ0yKgsFR",
 															"_parent": {
 																"$ref": "PZONsVJGTo6cqKGq"
@@ -14910,17 +14457,6 @@
 															"name": "hiloUI",
 															"visibility": "private",
 															"type": "Executor",
-															"isReadOnly": true
-														},
-														{
-															"_type": "UMLAttribute",
-															"_id": "arjjKY3ST6ipVPJz",
-															"_parent": {
-																"$ref": "PZONsVJGTo6cqKGq"
-															},
-															"name": "intervaloSincronizacionMs",
-															"visibility": "private",
-															"type": "long",
 															"isReadOnly": true
 														},
 														{
@@ -14944,36 +14480,6 @@
 															"type": "SortedMap<Long, String>",
 															"multiplicity": "*",
 															"isReadOnly": true
-														},
-														{
-															"_type": "UMLAttribute",
-															"_id": "2KdhoAlVQ+ejAvES",
-															"_parent": {
-																"$ref": "PZONsVJGTo6cqKGq"
-															},
-															"name": "ultimoPedido",
-															"visibility": "private",
-															"type": "long"
-														},
-														{
-															"_type": "UMLAttribute",
-															"_id": "bjgWQtYBQz6Zy7ZY",
-															"_parent": {
-																"$ref": "PZONsVJGTo6cqKGq"
-															},
-															"name": "aplicando",
-															"visibility": "private",
-															"type": "boolean"
-														},
-														{
-															"_type": "UMLAttribute",
-															"_id": "jiVFDpuERCumRRY9",
-															"_parent": {
-																"$ref": "PZONsVJGTo6cqKGq"
-															},
-															"name": "reloj",
-															"visibility": "private",
-															"type": "ScheduledExecutorService"
 														}
 													],
 													"operations": [
@@ -14984,7 +14490,6 @@
 																"$ref": "PZONsVJGTo6cqKGq"
 															},
 															"name": "Aplicador",
-															"stereotype": "create",
 															"parameters": [
 																{
 																	"_type": "UMLParameter",
@@ -15060,14 +14565,6 @@
 														},
 														{
 															"_type": "UMLOperation",
-															"_id": "YsqcCSPARDyv/lPq",
-															"_parent": {
-																"$ref": "PZONsVJGTo6cqKGq"
-															},
-															"name": "detener"
-														},
-														{
-															"_type": "UMLOperation",
 															"_id": "qHdU3W9YRSCLd1zs",
 															"_parent": {
 																"$ref": "PZONsVJGTo6cqKGq"
@@ -15120,25 +14617,6 @@
 																	},
 																	"name": "evento",
 																	"type": "String"
-																}
-															]
-														},
-														{
-															"_type": "UMLOperation",
-															"_id": "HpsxWv/FTuWbVUY1",
-															"_parent": {
-																"$ref": "PZONsVJGTo6cqKGq"
-															},
-															"name": "getEsperado",
-															"parameters": [
-																{
-																	"_type": "UMLParameter",
-																	"_id": "QMnw94ziQmSZBG6h",
-																	"_parent": {
-																		"$ref": "HpsxWv/FTuWbVUY1"
-																	},
-																	"type": "long",
-																	"direction": "return"
 																}
 															]
 														}
@@ -15285,7 +14763,7 @@
 															}
 														}
 													],
-													"documentation": "Conecta el nodo jugador con el Broker. No es un broker, solo reparte lo que llega:\n- iniciar() se suscribe a EVENTOS y ERRORES.\n- recibirMensaje() manda EVENTOS al Aplicador y ERRORES a ReceptorRechazos.\n- publicar() manda los comandos al buzón del Broker.\n- buzonRegistrado() vuelve a suscribirse cuando el Directorio avisa que el Broker arrancó o se\n  reinició. Así no importa si la primera suscripción se perdió.",
+													"documentation": "Conecta el nodo jugador con el Broker. No es un broker, solo reparte lo que llega.",
 													"attributes": [
 														{
 															"_type": "UMLAttribute",
@@ -15319,7 +14797,6 @@
 																"$ref": "A9p3k+eBSlGTcM45"
 															},
 															"name": "ConectorJugador",
-															"stereotype": "create",
 															"parameters": [
 																{
 																	"_type": "UMLParameter",
@@ -15593,7 +15070,7 @@
 															}
 														}
 													],
-													"documentation": "Productor del nodo jugador. Implementa las mismas interfaces de acciones que la Partida, así\nque los modelos lo usan igual, pero en vez de ejecutar la acción la publica como comando. El\nBroker se la entrega a la Partida central.\n\nNo espera respuesta. Si el comando se acepta, el evento llega por el Aplicador y se aplica en\nla réplica; si se rechaza, el rechazo les llega a los modelos. Los modelos ya saben manejar\nlos dos casos.",
+													"documentation": "Productor del nodo jugador.",
 													"operations": [
 														{
 															"_type": "UMLOperation",
@@ -15602,7 +15079,6 @@
 																"$ref": "imVChFaXRue41IlV"
 															},
 															"name": "Emisor",
-															"stereotype": "create",
 															"parameters": [
 																{
 																	"_type": "UMLParameter",
@@ -15886,7 +15362,7 @@
 															}
 														}
 													],
-													"documentation": "Consumidor de ERRORES del nodo jugador. Cuando la Partida central rechaza un comando de este\njugador, el rechazo se convierte en su Event (por ejemplo NO_ES_TU_TURNO) y se les avisa a los\nmodelos por ObserverJuego, como si lo hubiera mandado la Partida local.\n\nLa réplica no cambia, porque un rechazo no modifica el juego.\n\nUsa el mismo hiloUI que el Aplicador para que rechazos y eventos lleguen en orden. Los modelos\nse suscriben aquí en el mismo orden que a la réplica (ModeloRegistro primero).",
+													"documentation": "Consumidor de ERRORES del nodo jugador.",
 													"attributes": [
 														{
 															"_type": "UMLAttribute",
@@ -15920,7 +15396,6 @@
 																"$ref": "e3llXUlTTWigYwsJ"
 															},
 															"name": "ReceptorRechazos",
-															"stereotype": "create",
 															"parameters": [
 																{
 																	"_type": "UMLParameter",
@@ -16141,25 +15616,6 @@
 																		},
 																		{
 																			"_type": "UMLAttributeView",
-																			"_id": "AAAAAAGiWNogw0zy3Yg=",
-																			"_parent": {
-																				"$ref": "AAAAAAGiWNogwkzP3V0="
-																			},
-																			"model": {
-																				"$ref": "n4oY8fzVRsqgbbQX"
-																			},
-																			"font": "Arial;13;0",
-																			"parentStyle": true,
-																			"left": 45,
-																			"top": 1358,
-																			"width": 621.34375,
-																			"height": 13,
-																			"underline": true,
-																			"text": "-ESPERA_ENTRE_PEDIDOS_MS: long {readOnly}",
-																			"horizontalAlignment": 0
-																		},
-																		{
-																			"_type": "UMLAttributeView",
 																			"_id": "AAAAAAGiWNogxEz13/0=",
 																			"_parent": {
 																				"$ref": "AAAAAAGiWNogwkzP3V0="
@@ -16174,24 +15630,6 @@
 																			"width": 621.34375,
 																			"height": 13,
 																			"text": "-hiloUI: Executor {readOnly}",
-																			"horizontalAlignment": 0
-																		},
-																		{
-																			"_type": "UMLAttributeView",
-																			"_id": "AAAAAAGiWNogxEz4pTs=",
-																			"_parent": {
-																				"$ref": "AAAAAAGiWNogwkzP3V0="
-																			},
-																			"model": {
-																				"$ref": "arjjKY3ST6ipVPJz"
-																			},
-																			"font": "Arial;13;0",
-																			"parentStyle": true,
-																			"left": 45,
-																			"top": 1388,
-																			"width": 621.34375,
-																			"height": 13,
-																			"text": "-intervaloSincronizacionMs: long {readOnly}",
 																			"horizontalAlignment": 0
 																		},
 																		{
@@ -16228,60 +15666,6 @@
 																			"width": 621.34375,
 																			"height": 13,
 																			"text": "-adelantados: SortedMap<Long, String>[*] {readOnly}",
-																			"horizontalAlignment": 0
-																		},
-																		{
-																			"_type": "UMLAttributeView",
-																			"_id": "AAAAAAGiWNogxE0BZFY=",
-																			"_parent": {
-																				"$ref": "AAAAAAGiWNogwkzP3V0="
-																			},
-																			"model": {
-																				"$ref": "2KdhoAlVQ+ejAvES"
-																			},
-																			"font": "Arial;13;0",
-																			"parentStyle": true,
-																			"left": 45,
-																			"top": 1433,
-																			"width": 621.34375,
-																			"height": 13,
-																			"text": "-ultimoPedido: long",
-																			"horizontalAlignment": 0
-																		},
-																		{
-																			"_type": "UMLAttributeView",
-																			"_id": "AAAAAAGiWNogxE0EdlA=",
-																			"_parent": {
-																				"$ref": "AAAAAAGiWNogwkzP3V0="
-																			},
-																			"model": {
-																				"$ref": "bjgWQtYBQz6Zy7ZY"
-																			},
-																			"font": "Arial;13;0",
-																			"parentStyle": true,
-																			"left": 45,
-																			"top": 1448,
-																			"width": 621.34375,
-																			"height": 13,
-																			"text": "-aplicando: boolean",
-																			"horizontalAlignment": 0
-																		},
-																		{
-																			"_type": "UMLAttributeView",
-																			"_id": "AAAAAAGiWNogxE0HwZc=",
-																			"_parent": {
-																				"$ref": "AAAAAAGiWNogwkzP3V0="
-																			},
-																			"model": {
-																				"$ref": "jiVFDpuERCumRRY9"
-																			},
-																			"font": "Arial;13;0",
-																			"parentStyle": true,
-																			"left": 45,
-																			"top": 1463,
-																			"width": 621.34375,
-																			"height": 13,
-																			"text": "-reloj: ScheduledExecutorService",
 																			"horizontalAlignment": 0
 																		}
 																	],
@@ -16336,24 +15720,6 @@
 																			"width": 621.34375,
 																			"height": 13,
 																			"text": "+recibir(topico: Topicos, mensaje: String)",
-																			"horizontalAlignment": 0
-																		},
-																		{
-																			"_type": "UMLOperationView",
-																			"_id": "AAAAAAGiWNogxE0QGQY=",
-																			"_parent": {
-																				"$ref": "AAAAAAGiWNogwkzQ4yM="
-																			},
-																			"model": {
-																				"$ref": "YsqcCSPARDyv/lPq"
-																			},
-																			"font": "Arial;13;0",
-																			"parentStyle": true,
-																			"left": 45,
-																			"top": 1516,
-																			"width": 621.34375,
-																			"height": 13,
-																			"text": "+detener()",
 																			"horizontalAlignment": 0
 																		},
 																		{
@@ -16426,24 +15792,6 @@
 																			"width": 621.34375,
 																			"height": 13,
 																			"text": "-aplicar(evento: String)",
-																			"horizontalAlignment": 0
-																		},
-																		{
-																			"_type": "UMLOperationView",
-																			"_id": "AAAAAAGiWNogxE0fag8=",
-																			"_parent": {
-																				"$ref": "AAAAAAGiWNogwkzQ4yM="
-																			},
-																			"model": {
-																				"$ref": "HpsxWv/FTuWbVUY1"
-																			},
-																			"font": "Arial;13;0",
-																			"parentStyle": true,
-																			"left": 45,
-																			"top": 1591,
-																			"width": 621.34375,
-																			"height": 13,
-																			"text": "+getEsperado(): long",
 																			"horizontalAlignment": 0
 																		}
 																	],
@@ -18977,24 +18325,6 @@
 																		},
 																		{
 																			"_type": "UMLOperationView",
-																			"_id": "AAAAAAGiWNog2U8WYvU=",
-																			"_parent": {
-																				"$ref": "AAAAAAGiWNog1U6J3bU="
-																			},
-																			"model": {
-																				"$ref": "AuXMHFhYQ/+3nLGp"
-																			},
-																			"font": "Arial;13;0",
-																			"parentStyle": true,
-																			"left": 1274.6994140624997,
-																			"top": 940,
-																			"width": 285.0830078125,
-																			"height": 13,
-																			"text": "+desuscribir(observador: ObserverJuego)",
-																			"horizontalAlignment": 0
-																		},
-																		{
-																			"_type": "UMLOperationView",
 																			"_id": "AAAAAAGiWNog2k8ZNXQ=",
 																			"_parent": {
 																				"$ref": "AAAAAAGiWNog1U6J3bU="
@@ -19027,25 +18357,6 @@
 																			"width": 285.0830078125,
 																			"height": 13,
 																			"text": "+calcularDimension(): int",
-																			"horizontalAlignment": 0
-																		},
-																		{
-																			"_type": "UMLOperationView",
-																			"_id": "AAAAAAGiWNog2k8f3BA=",
-																			"_parent": {
-																				"$ref": "AAAAAAGiWNog1U6J3bU="
-																			},
-																			"model": {
-																				"$ref": "da5RqkilS7O03iOk"
-																			},
-																			"font": "Arial;13;0",
-																			"parentStyle": true,
-																			"left": 1274.6994140624997,
-																			"top": 985,
-																			"width": 285.0830078125,
-																			"height": 13,
-																			"underline": true,
-																			"text": "-mezclar(semilla: long): long",
 																			"horizontalAlignment": 0
 																		},
 																		{
@@ -23697,7 +23008,7 @@
 												"$ref": "/N3KNcLESj+FOVX1"
 											},
 											"name": "IConsumer",
-											"documentation": "Recibe los mensajes de un tópico. Se los entrega el conector de su nodo, que es el que está\nsuscrito en el Broker. En el jugador, EVENTOS va al Aplicador y ERRORES a ReceptorRechazos;\nen la Partida, COMANDOS va al Ejecutor.",
+											"documentation": "Recibe los mensajes de un tópico. Se los entrega el conector de su nodo, que es el que está suscrito en el Broker.",
 											"operations": [
 												{
 													"_type": "UMLOperation",
@@ -23738,7 +23049,7 @@
 												"$ref": "/N3KNcLESj+FOVX1"
 											},
 											"name": "IPublisher",
-											"documentation": "Publica un mensaje en un tópico. Quien publica no sabe quién lo va a recibir: el conector\nlo manda al Broker y el Broker lo reenvía a los suscritos.",
+											"documentation": "Publica un mensaje en un tópico.",
 											"operations": [
 												{
 													"_type": "UMLOperation",
@@ -23779,193 +23090,8 @@
 												"$ref": "/N3KNcLESj+FOVX1"
 											},
 											"name": "Json",
-											"documentation": "Funciones sencillas para los mensajes JSON. Solo maneja objetos planos (sin objetos ni\narreglos anidados) con valores de texto o numéricos.\n\nagregar pone el campo al principio y extraer lee la primera vez que\naparece. Por eso, si se agrega un campo que ya existía, se lee el último que se agregó.\nEsto sirve para \"remitente\": aunque un jugador lo ponga en su comando, se lee el que\nagrega el Broker.",
+											"documentation": "Funciones para armar y leer los mensajes JSON (usa Gson).",
 											"operations": [
-												{
-													"_type": "UMLOperation",
-													"_id": "oUXi2fuMQGybyRuT",
-													"_parent": {
-														"$ref": "hFCEuWs6SVakteKP"
-													},
-													"name": "escapar",
-													"isStatic": true,
-													"parameters": [
-														{
-															"_type": "UMLParameter",
-															"_id": "fzwAADKCSdmRso+o",
-															"_parent": {
-																"$ref": "oUXi2fuMQGybyRuT"
-															},
-															"name": "texto",
-															"type": "String"
-														},
-														{
-															"_type": "UMLParameter",
-															"_id": "TjUmTFsLSqa3Jn3v",
-															"_parent": {
-																"$ref": "oUXi2fuMQGybyRuT"
-															},
-															"type": "String",
-															"direction": "return"
-														}
-													]
-												},
-												{
-													"_type": "UMLOperation",
-													"_id": "/6sEDen+R9+9hokN",
-													"_parent": {
-														"$ref": "hFCEuWs6SVakteKP"
-													},
-													"name": "insertar",
-													"visibility": "private",
-													"isStatic": true,
-													"parameters": [
-														{
-															"_type": "UMLParameter",
-															"_id": "7Df6rhr3SRurloHl",
-															"_parent": {
-																"$ref": "/6sEDen+R9+9hokN"
-															},
-															"name": "json",
-															"type": "String"
-														},
-														{
-															"_type": "UMLParameter",
-															"_id": "6AYtbWOfRsqhlNVd",
-															"_parent": {
-																"$ref": "/6sEDen+R9+9hokN"
-															},
-															"name": "par",
-															"type": "String"
-														},
-														{
-															"_type": "UMLParameter",
-															"_id": "JGlncKvmQ7q4BZJ1",
-															"_parent": {
-																"$ref": "/6sEDen+R9+9hokN"
-															},
-															"type": "String",
-															"direction": "return"
-														}
-													]
-												},
-												{
-													"_type": "UMLOperation",
-													"_id": "pYtuk2+iQsmZPzBb",
-													"_parent": {
-														"$ref": "hFCEuWs6SVakteKP"
-													},
-													"name": "inicioValor",
-													"visibility": "private",
-													"isStatic": true,
-													"parameters": [
-														{
-															"_type": "UMLParameter",
-															"_id": "J7FjRbwzQEO31ns/",
-															"_parent": {
-																"$ref": "pYtuk2+iQsmZPzBb"
-															},
-															"name": "json",
-															"type": "String"
-														},
-														{
-															"_type": "UMLParameter",
-															"_id": "KhY9rYmPTLOnm+Pm",
-															"_parent": {
-																"$ref": "pYtuk2+iQsmZPzBb"
-															},
-															"name": "campo",
-															"type": "String"
-														},
-														{
-															"_type": "UMLParameter",
-															"_id": "B0ki81u3Rh6ymiK3",
-															"_parent": {
-																"$ref": "pYtuk2+iQsmZPzBb"
-															},
-															"type": "int",
-															"direction": "return"
-														}
-													]
-												},
-												{
-													"_type": "UMLOperation",
-													"_id": "0DqHJ18RTVmG1u9p",
-													"_parent": {
-														"$ref": "hFCEuWs6SVakteKP"
-													},
-													"name": "leerTexto",
-													"visibility": "private",
-													"isStatic": true,
-													"parameters": [
-														{
-															"_type": "UMLParameter",
-															"_id": "QMIVuvQiTkWJkhIQ",
-															"_parent": {
-																"$ref": "0DqHJ18RTVmG1u9p"
-															},
-															"name": "json",
-															"type": "String"
-														},
-														{
-															"_type": "UMLParameter",
-															"_id": "p9tAQSyPRcSUQ9xF",
-															"_parent": {
-																"$ref": "0DqHJ18RTVmG1u9p"
-															},
-															"name": "i",
-															"type": "int"
-														},
-														{
-															"_type": "UMLParameter",
-															"_id": "FZYBt7jeQ4G6KtA8",
-															"_parent": {
-																"$ref": "0DqHJ18RTVmG1u9p"
-															},
-															"type": "String",
-															"direction": "return"
-														}
-													]
-												},
-												{
-													"_type": "UMLOperation",
-													"_id": "KZ8F9cNDQJOXIP9a",
-													"_parent": {
-														"$ref": "hFCEuWs6SVakteKP"
-													},
-													"name": "finValor",
-													"visibility": "private",
-													"isStatic": true,
-													"parameters": [
-														{
-															"_type": "UMLParameter",
-															"_id": "rb3qmnzIQf2PlzU7",
-															"_parent": {
-																"$ref": "KZ8F9cNDQJOXIP9a"
-															},
-															"name": "json",
-															"type": "String"
-														},
-														{
-															"_type": "UMLParameter",
-															"_id": "teVzuhoxSa2zjVI6",
-															"_parent": {
-																"$ref": "KZ8F9cNDQJOXIP9a"
-															},
-															"name": "i",
-															"type": "int"
-														},
-														{
-															"_type": "UMLParameter",
-															"_id": "2/Xg2jrvTLqr6/eP",
-															"_parent": {
-																"$ref": "KZ8F9cNDQJOXIP9a"
-															},
-															"type": "int",
-															"direction": "return"
-														}
-													]
-												},
 												{
 													"_type": "UMLOperation",
 													"_id": "8EhFG3yJRbKltGSL",
@@ -24000,84 +23126,6 @@
 																"$ref": "8EhFG3yJRbKltGSL"
 															},
 															"type": "String",
-															"direction": "return"
-														}
-													]
-												},
-												{
-													"_type": "UMLOperation",
-													"_id": "0EApTh2WR+ivDvNu",
-													"_parent": {
-														"$ref": "hFCEuWs6SVakteKP"
-													},
-													"name": "saltarEspacios",
-													"visibility": "private",
-													"isStatic": true,
-													"parameters": [
-														{
-															"_type": "UMLParameter",
-															"_id": "WzCt3SPBT1SO1mPO",
-															"_parent": {
-																"$ref": "0EApTh2WR+ivDvNu"
-															},
-															"name": "json",
-															"type": "String"
-														},
-														{
-															"_type": "UMLParameter",
-															"_id": "H+tmMQqHROG0jNN+",
-															"_parent": {
-																"$ref": "0EApTh2WR+ivDvNu"
-															},
-															"name": "i",
-															"type": "int"
-														},
-														{
-															"_type": "UMLParameter",
-															"_id": "9ZzKmsALSk6HzNw5",
-															"_parent": {
-																"$ref": "0EApTh2WR+ivDvNu"
-															},
-															"type": "int",
-															"direction": "return"
-														}
-													]
-												},
-												{
-													"_type": "UMLOperation",
-													"_id": "IO1eKZKtRdKCdEHY",
-													"_parent": {
-														"$ref": "hFCEuWs6SVakteKP"
-													},
-													"name": "finTexto",
-													"visibility": "private",
-													"isStatic": true,
-													"parameters": [
-														{
-															"_type": "UMLParameter",
-															"_id": "45kKByj2Q7SoCXkY",
-															"_parent": {
-																"$ref": "IO1eKZKtRdKCdEHY"
-															},
-															"name": "json",
-															"type": "String"
-														},
-														{
-															"_type": "UMLParameter",
-															"_id": "98jTzrzXSAaYF9V+",
-															"_parent": {
-																"$ref": "IO1eKZKtRdKCdEHY"
-															},
-															"name": "i",
-															"type": "int"
-														},
-														{
-															"_type": "UMLParameter",
-															"_id": "SqgKlDhkSUmOZO05",
-															"_parent": {
-																"$ref": "IO1eKZKtRdKCdEHY"
-															},
-															"type": "int",
 															"direction": "return"
 														}
 													]
@@ -24198,44 +23246,6 @@
 												},
 												{
 													"_type": "UMLOperation",
-													"_id": "pNXLVylrSxix2hOX",
-													"_parent": {
-														"$ref": "hFCEuWs6SVakteKP"
-													},
-													"name": "tiene",
-													"isStatic": true,
-													"parameters": [
-														{
-															"_type": "UMLParameter",
-															"_id": "A4F1KtStTYW9kDvd",
-															"_parent": {
-																"$ref": "pNXLVylrSxix2hOX"
-															},
-															"name": "json",
-															"type": "String"
-														},
-														{
-															"_type": "UMLParameter",
-															"_id": "86bH2trGS72ogDyd",
-															"_parent": {
-																"$ref": "pNXLVylrSxix2hOX"
-															},
-															"name": "campo",
-															"type": "String"
-														},
-														{
-															"_type": "UMLParameter",
-															"_id": "5XskCanqQ5KB8fNx",
-															"_parent": {
-																"$ref": "pNXLVylrSxix2hOX"
-															},
-															"type": "boolean",
-															"direction": "return"
-														}
-													]
-												},
-												{
-													"_type": "UMLOperation",
 													"_id": "7BRUYreZRguo386h",
 													"_parent": {
 														"$ref": "hFCEuWs6SVakteKP"
@@ -24281,7 +23291,7 @@
 												"$ref": "/N3KNcLESj+FOVX1"
 											},
 											"name": "TipoEvento",
-											"documentation": "Valores del campo \"tipoEvento\". Los usan los dos nodos: el Emisor arma los comandos, el\nservidor los ejecuta y el Aplicador repite en la réplica los que se aceptaron.\n\nUn comando y su evento usan el mismo tipo. La diferencia es que el evento trae \"secuencia\",\nporque ya se aceptó y tiene su lugar en el historial.",
+											"documentation": "Valores del campo \"tipoEvento\".",
 											"literals": [
 												{
 													"_type": "UMLEnumerationLiteral",
@@ -24364,7 +23374,7 @@
 												"$ref": "/N3KNcLESj+FOVX1"
 											},
 											"name": "Topicos",
-											"documentation": "Tópicos que conocen el Jugador y la Partida. Tienen que coincidir con\nEnsambladorBroker.TOPICOS, que es donde se crean. Los conectores mandan topico.name()\nen el campo \"topico\".",
+											"documentation": "Tópicos que conocen el Jugador y la Partida. Tienen que coincidir con EnsambladorBroker.TOPICOS, que es donde se crean.",
 											"literals": [
 												{
 													"_type": "UMLEnumerationLiteral",
@@ -25360,101 +24370,6 @@
 															"subViews": [
 																{
 																	"_type": "UMLOperationView",
-																	"_id": "AAAAAAGiWNofxke7Exs=",
-																	"_parent": {
-																		"$ref": "AAAAAAGiWNofxUectJ4="
-																	},
-																	"model": {
-																		"$ref": "oUXi2fuMQGybyRuT"
-																	},
-																	"font": "Arial;13;0",
-																	"parentStyle": true,
-																	"left": 978.0521484374999,
-																	"top": 80,
-																	"width": 332.2841796875,
-																	"height": 13,
-																	"underline": true,
-																	"text": "+escapar(texto: String): String",
-																	"horizontalAlignment": 0
-																},
-																{
-																	"_type": "UMLOperationView",
-																	"_id": "AAAAAAGiWNofxke+ZdY=",
-																	"_parent": {
-																		"$ref": "AAAAAAGiWNofxUectJ4="
-																	},
-																	"model": {
-																		"$ref": "/6sEDen+R9+9hokN"
-																	},
-																	"font": "Arial;13;0",
-																	"parentStyle": true,
-																	"left": 978.0521484374999,
-																	"top": 95,
-																	"width": 332.2841796875,
-																	"height": 13,
-																	"underline": true,
-																	"text": "-insertar(json: String, par: String): String",
-																	"horizontalAlignment": 0
-																},
-																{
-																	"_type": "UMLOperationView",
-																	"_id": "AAAAAAGiWNofx0fB3GI=",
-																	"_parent": {
-																		"$ref": "AAAAAAGiWNofxUectJ4="
-																	},
-																	"model": {
-																		"$ref": "pYtuk2+iQsmZPzBb"
-																	},
-																	"font": "Arial;13;0",
-																	"parentStyle": true,
-																	"left": 978.0521484374999,
-																	"top": 110,
-																	"width": 332.2841796875,
-																	"height": 13,
-																	"underline": true,
-																	"text": "-inicioValor(json: String, campo: String): int",
-																	"horizontalAlignment": 0
-																},
-																{
-																	"_type": "UMLOperationView",
-																	"_id": "AAAAAAGiWNofx0fEcgI=",
-																	"_parent": {
-																		"$ref": "AAAAAAGiWNofxUectJ4="
-																	},
-																	"model": {
-																		"$ref": "0DqHJ18RTVmG1u9p"
-																	},
-																	"font": "Arial;13;0",
-																	"parentStyle": true,
-																	"left": 978.0521484374999,
-																	"top": 125,
-																	"width": 332.2841796875,
-																	"height": 13,
-																	"underline": true,
-																	"text": "-leerTexto(json: String, i: int): String",
-																	"horizontalAlignment": 0
-																},
-																{
-																	"_type": "UMLOperationView",
-																	"_id": "AAAAAAGiWNofx0fHIjk=",
-																	"_parent": {
-																		"$ref": "AAAAAAGiWNofxUectJ4="
-																	},
-																	"model": {
-																		"$ref": "KZ8F9cNDQJOXIP9a"
-																	},
-																	"font": "Arial;13;0",
-																	"parentStyle": true,
-																	"left": 978.0521484374999,
-																	"top": 140,
-																	"width": 332.2841796875,
-																	"height": 13,
-																	"underline": true,
-																	"text": "-finValor(json: String, i: int): int",
-																	"horizontalAlignment": 0
-																},
-																{
-																	"_type": "UMLOperationView",
 																	"_id": "AAAAAAGiWNofx0fKTAE=",
 																	"_parent": {
 																		"$ref": "AAAAAAGiWNofxUectJ4="
@@ -25470,44 +24385,6 @@
 																	"height": 13,
 																	"underline": true,
 																	"text": "+extraer(json: String, campo: String): String",
-																	"horizontalAlignment": 0
-																},
-																{
-																	"_type": "UMLOperationView",
-																	"_id": "AAAAAAGiWNofx0fN4uk=",
-																	"_parent": {
-																		"$ref": "AAAAAAGiWNofxUectJ4="
-																	},
-																	"model": {
-																		"$ref": "0EApTh2WR+ivDvNu"
-																	},
-																	"font": "Arial;13;0",
-																	"parentStyle": true,
-																	"left": 978.0521484374999,
-																	"top": 170,
-																	"width": 332.2841796875,
-																	"height": 13,
-																	"underline": true,
-																	"text": "-saltarEspacios(json: String, i: int): int",
-																	"horizontalAlignment": 0
-																},
-																{
-																	"_type": "UMLOperationView",
-																	"_id": "AAAAAAGiWNofx0fQfUw=",
-																	"_parent": {
-																		"$ref": "AAAAAAGiWNofxUectJ4="
-																	},
-																	"model": {
-																		"$ref": "IO1eKZKtRdKCdEHY"
-																	},
-																	"font": "Arial;13;0",
-																	"parentStyle": true,
-																	"left": 978.0521484374999,
-																	"top": 185,
-																	"width": 332.2841796875,
-																	"height": 13,
-																	"underline": true,
-																	"text": "-finTexto(json: String, i: int): int",
 																	"horizontalAlignment": 0
 																},
 																{
@@ -25565,25 +24442,6 @@
 																	"height": 13,
 																	"underline": true,
 																	"text": "+agregar(json: String, campo: String, valor: long): String",
-																	"horizontalAlignment": 0
-																},
-																{
-																	"_type": "UMLOperationView",
-																	"_id": "AAAAAAGiWNofx0fcGow=",
-																	"_parent": {
-																		"$ref": "AAAAAAGiWNofxUectJ4="
-																	},
-																	"model": {
-																		"$ref": "pNXLVylrSxix2hOX"
-																	},
-																	"font": "Arial;13;0",
-																	"parentStyle": true,
-																	"left": 978.0521484374999,
-																	"top": 245,
-																	"width": 332.2841796875,
-																	"height": 13,
-																	"underline": true,
-																	"text": "+tiene(json: String, campo: String): boolean",
 																	"horizontalAlignment": 0
 																},
 																{
@@ -26420,7 +25278,7 @@
 										"$ref": "236AKej7QgSSPj3d"
 									},
 									"name": "Event",
-									"documentation": "Eventos que se mandan a los observadores. Solo indican qué pasó; quien los recibe\npide los detalles con los get.",
+									"documentation": "Eventos que se mandan a los observadores. Solo indican qué pasó; quien los recibe pide los detalles con los get.",
 									"attributes": [
 										{
 											"_type": "UMLAttribute",
@@ -26813,7 +25671,7 @@
 											}
 										}
 									],
-									"documentation": "Fachada de ModeloJuego. Es la única que implementa las interfaces que usan los modelos del MVC;\nPartida solo tiene métodos normales. Le pasa cada llamada a la Partida, sin agregar lógica.\n\nLa usan los dos ensambladores de MVC: Ensamblador (modo local) y EnsambladorJugador (réplica).\nEl EDA (Aplicador, Ejecutor) está dentro de ModeloJuego y llama los métodos de Partida.",
+									"documentation": "Fachada de ModeloJuego.",
 									"operations": [
 										{
 											"_type": "UMLOperation",
@@ -26822,7 +25680,6 @@
 												"$ref": "Q+tAcsTFRSWvjJ/5"
 											},
 											"name": "FachadaPartida",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -27879,8 +26736,7 @@
 											"_parent": {
 												"$ref": "vqaBQd6wTJ29EfaN"
 											},
-											"name": "Jugada",
-											"stereotype": "create"
+											"name": "Jugada"
 										},
 										{
 											"_type": "UMLOperation",
@@ -27889,7 +26745,6 @@
 												"$ref": "vqaBQd6wTJ29EfaN"
 											},
 											"name": "Jugada",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -28048,7 +26903,6 @@
 												"$ref": "UYZ/h85dS2y2e8uI"
 											},
 											"name": "Jugador",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -28356,8 +27210,7 @@
 											"_parent": {
 												"$ref": "4RqmT3uoSxy+3Oy9"
 											},
-											"name": "Linea",
-											"stereotype": "create"
+											"name": "Linea"
 										},
 										{
 											"_type": "UMLOperation",
@@ -28366,7 +27219,6 @@
 												"$ref": "4RqmT3uoSxy+3Oy9"
 											},
 											"name": "Linea",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -28593,7 +27445,7 @@
 										"$ref": "236AKej7QgSSPj3d"
 									},
 									"name": "ObserverJuego",
-									"documentation": "Lo implementan los modelos de presentación para enterarse de los eventos de la Partida.\nEstá en ModeloJuego para que el dominio no dependa de la presentación.",
+									"documentation": "Lo implementan los modelos de presentación para enterarse de los eventos de la Partida.",
 									"operations": [
 										{
 											"_type": "UMLOperation",
@@ -28870,7 +27722,7 @@
 											}
 										}
 									],
-									"documentation": "Estado y reglas de una partida. No implementa las interfaces de ModeloJuego: esas las implementa\nFachadaPartida, que es por donde entran los modelos del MVC. Aquí son métodos normales.",
+									"documentation": "Estado y reglas de una partida.",
 									"attributes": [
 										{
 											"_type": "UMLAttribute",
@@ -28914,8 +27766,7 @@
 											"_parent": {
 												"$ref": "9qgPVIekTeGId76G"
 											},
-											"name": "Partida",
-											"stereotype": "create"
+											"name": "Partida"
 										},
 										{
 											"_type": "UMLOperation",
@@ -28924,7 +27775,6 @@
 												"$ref": "9qgPVIekTeGId76G"
 											},
 											"name": "Partida",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -29333,27 +28183,6 @@
 										},
 										{
 											"_type": "UMLOperation",
-											"_id": "AuXMHFhYQ/+3nLGp",
-											"_parent": {
-												"$ref": "9qgPVIekTeGId76G"
-											},
-											"name": "desuscribir",
-											"parameters": [
-												{
-													"_type": "UMLParameter",
-													"_id": "oAmuOhk6RdiWkWqM",
-													"_parent": {
-														"$ref": "AuXMHFhYQ/+3nLGp"
-													},
-													"name": "observador",
-													"type": {
-														"$ref": "AakP2egTSia1yxIK"
-													}
-												}
-											]
-										},
-										{
-											"_type": "UMLOperation",
 											"_id": "PrEnBxpURyOCamOw",
 											"_parent": {
 												"$ref": "9qgPVIekTeGId76G"
@@ -29389,36 +28218,6 @@
 														"$ref": "S8qkof1YQvmDEhh9"
 													},
 													"type": "int",
-													"direction": "return"
-												}
-											]
-										},
-										{
-											"_type": "UMLOperation",
-											"_id": "da5RqkilS7O03iOk",
-											"_parent": {
-												"$ref": "9qgPVIekTeGId76G"
-											},
-											"name": "mezclar",
-											"visibility": "private",
-											"isStatic": true,
-											"parameters": [
-												{
-													"_type": "UMLParameter",
-													"_id": "cE/tjFFtTwm6Q322",
-													"_parent": {
-														"$ref": "da5RqkilS7O03iOk"
-													},
-													"name": "semilla",
-													"type": "long"
-												},
-												{
-													"_type": "UMLParameter",
-													"_id": "xxp8apSkSFqqCHeZ",
-													"_parent": {
-														"$ref": "da5RqkilS7O03iOk"
-													},
-													"type": "long",
 													"direction": "return"
 												}
 											]
@@ -29789,8 +28588,7 @@
 											"_parent": {
 												"$ref": "SWCGNcX1TquyU0sQ"
 											},
-											"name": "Punto",
-											"stereotype": "create"
+											"name": "Punto"
 										},
 										{
 											"_type": "UMLOperation",
@@ -29799,7 +28597,6 @@
 												"$ref": "SWCGNcX1TquyU0sQ"
 											},
 											"name": "Punto",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -29939,8 +28736,7 @@
 											"_parent": {
 												"$ref": "F79BMMwYR0uB4vwM"
 											},
-											"name": "PuntoSeleccionado",
-											"stereotype": "create"
+											"name": "PuntoSeleccionado"
 										},
 										{
 											"_type": "UMLOperation",
@@ -29949,7 +28745,6 @@
 												"$ref": "F79BMMwYR0uB4vwM"
 											},
 											"name": "PuntoSeleccionado",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -30208,8 +29003,7 @@
 											"_parent": {
 												"$ref": "5Xllu2SZSOOLBGBL"
 											},
-											"name": "Recuadro",
-											"stereotype": "create"
+											"name": "Recuadro"
 										},
 										{
 											"_type": "UMLOperation",
@@ -30218,7 +29012,6 @@
 												"$ref": "5Xllu2SZSOOLBGBL"
 											},
 											"name": "Recuadro",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -30454,14 +29247,6 @@
 										},
 										{
 											"_type": "UMLEnumerationLiteral",
-											"_id": "9DmVIpMdTyuNvQxX",
-											"_parent": {
-												"$ref": "mJHMElI4T6WpsJ+W"
-											},
-											"name": "SIN_JUGADORES"
-										},
-										{
-											"_type": "UMLEnumerationLiteral",
 											"_id": "L1yYI09LTv6i8bWI",
 											"_parent": {
 												"$ref": "mJHMElI4T6WpsJ+W"
@@ -30624,7 +29409,6 @@
 												"$ref": "nBQ8vPkUSfC2049F"
 											},
 											"name": "Tablero",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -31134,8 +29918,7 @@
 											"_parent": {
 												"$ref": "MQ7NEV2wRci1yzNC"
 											},
-											"name": "Votacion",
-											"stereotype": "create"
+											"name": "Votacion"
 										},
 										{
 											"_type": "UMLOperation",
@@ -31316,36 +30099,6 @@
 														"$ref": "7Ie/TCMjREOIIXeg"
 													},
 													"type": "int",
-													"direction": "return"
-												}
-											]
-										},
-										{
-											"_type": "UMLOperation",
-											"_id": "+6iCv3UVS7SOiv/P",
-											"_parent": {
-												"$ref": "MQ7NEV2wRci1yzNC"
-											},
-											"name": "analizarVotosAFavorYEnContra",
-											"parameters": [
-												{
-													"_type": "UMLParameter",
-													"_id": "kXTn0QJRToiPkR5n",
-													"_parent": {
-														"$ref": "+6iCv3UVS7SOiv/P"
-													},
-													"name": "cantidadJugadores",
-													"type": "int"
-												},
-												{
-													"_type": "UMLParameter",
-													"_id": "Y5CBBA16Q9SQ3Ye9",
-													"_parent": {
-														"$ref": "+6iCv3UVS7SOiv/P"
-													},
-													"type": {
-														"$ref": "mJHMElI4T6WpsJ+W"
-													},
 													"direction": "return"
 												}
 											]
@@ -38781,24 +37534,6 @@
 														},
 														{
 															"_type": "UMLOperationView",
-															"_id": "AAAAAAGiWNoeXDkznOM=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNoeUjfKgBI="
-															},
-															"model": {
-																"$ref": "AuXMHFhYQ/+3nLGp"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 1133,
-															"top": 1895,
-															"width": 285.0830078125,
-															"height": 13,
-															"text": "+desuscribir(observador: ObserverJuego)",
-															"horizontalAlignment": 0
-														},
-														{
-															"_type": "UMLOperationView",
 															"_id": "AAAAAAGiWNoeXDk21LQ=",
 															"_parent": {
 																"$ref": "AAAAAAGiWNoeUjfKgBI="
@@ -38831,25 +37566,6 @@
 															"width": 285.0830078125,
 															"height": 13,
 															"text": "+calcularDimension(): int",
-															"horizontalAlignment": 0
-														},
-														{
-															"_type": "UMLOperationView",
-															"_id": "AAAAAAGiWNoeXDk8GKA=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNoeUjfKgBI="
-															},
-															"model": {
-																"$ref": "da5RqkilS7O03iOk"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 1133,
-															"top": 1940,
-															"width": 285.0830078125,
-															"height": 13,
-															"underline": true,
-															"text": "-mezclar(semilla: long): long",
 															"horizontalAlignment": 0
 														},
 														{
@@ -45162,24 +43878,6 @@
 														},
 														{
 															"_type": "UMLEnumerationLiteralView",
-															"_id": "AAAAAAGiWNoejT1hYy4=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNoegzz5u1c="
-															},
-															"model": {
-																"$ref": "9DmVIpMdTyuNvQxX"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 901,
-															"top": 3007,
-															"width": 126.68994140625,
-															"height": 13,
-															"text": "SIN_JUGADORES",
-															"horizontalAlignment": 0
-														},
-														{
-															"_type": "UMLEnumerationLiteralView",
 															"_id": "AAAAAAGiWNoejT1kSbU=",
 															"_parent": {
 																"$ref": "AAAAAAGiWNoegzz5u1c="
@@ -47368,24 +46066,6 @@
 															"height": 13,
 															"text": "+contarVotos(voto: Voto): int",
 															"horizontalAlignment": 0
-														},
-														{
-															"_type": "UMLOperationView",
-															"_id": "AAAAAAGiWNoeqT+tJVA=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNoenT7lxbI="
-															},
-															"model": {
-																"$ref": "+6iCv3UVS7SOiv/P"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 1168.0931640625,
-															"top": 1384,
-															"width": 447.240234375,
-															"height": 13,
-															"text": "+analizarVotosAFavorYEnContra(cantidadJugadores: int): ResultadoVotacion",
-															"horizontalAlignment": 0
 														}
 													],
 													"font": "Arial;13;0",
@@ -48290,7 +46970,7 @@
 												"$ref": "YEStkaLuQMqy8YJR"
 											},
 											"name": "AvatarDTO",
-											"documentation": "Avatar que el jugador elige al registrarse y que se muestra en la Vista.\nEs igual a ModeloJuego.Avatar; existe para que la Vista y el Control no dependan del dominio.\nDTOMapper hace la conversión.",
+											"documentation": "Avatar que el jugador elige al registrarse y que se muestra en la Vista.",
 											"literals": [
 												{
 													"_type": "UMLEnumerationLiteral",
@@ -48333,7 +47013,7 @@
 												"$ref": "YEStkaLuQMqy8YJR"
 											},
 											"name": "EventoDTO",
-											"documentation": "Lo que los modelos de presentación les avisan a las vistas. Tiene los mismos valores que\nModeloJuego.Event; existe para que la Vista no dependa del dominio. DTOMapper hace la conversión.",
+											"documentation": "Lo que los modelos de presentación les avisan a las vistas.",
 											"attributes": [
 												{
 													"_type": "UMLAttribute",
@@ -48696,7 +47376,6 @@
 														"$ref": "fqf0f9p0QzuCsuY5"
 													},
 													"name": "JugadaDTO",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -48908,7 +47587,6 @@
 														"$ref": "XoSgoOKqTN2Ptt/Y"
 													},
 													"name": "JugadorFinalDTO",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -49183,7 +47861,6 @@
 														"$ref": "aNQSLg3YQZKhFcv1"
 													},
 													"name": "JugadorLobbyDTO",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -49412,7 +48089,6 @@
 														"$ref": "CNLD5bfkSfSwynHX"
 													},
 													"name": "JugadorPanelDTO",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -49627,7 +48303,6 @@
 														"$ref": "ljDNZnDaTh2CuGzx"
 													},
 													"name": "JugadorTableroDTO",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -49768,7 +48443,6 @@
 														"$ref": "f/3YS5SCSfO6WdPU"
 													},
 													"name": "LineaDTO",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -49875,7 +48549,6 @@
 														"$ref": "vIyMYuqhS4WmLL8a"
 													},
 													"name": "PuntoDTO",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -49974,7 +48647,6 @@
 														"$ref": "/mRtEOGpSOmMrQ3e"
 													},
 													"name": "RecuadroDTO",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -50043,7 +48715,7 @@
 												"$ref": "YEStkaLuQMqy8YJR"
 											},
 											"name": "ResultadoVotacionDTO",
-											"documentation": "Estado de la votación para terminar la partida, como lo muestra la Vista.\nEs igual a ModeloJuego.ResultadoVotacion; existe para que la Vista no dependa del dominio.\nDTOMapper hace la conversión.",
+											"documentation": "Estado de la votación para terminar la partida, como lo muestra la Vista.",
 											"literals": [
 												{
 													"_type": "UMLEnumerationLiteral",
@@ -50076,14 +48748,6 @@
 														"$ref": "gm+zSDmcQmShuHoS"
 													},
 													"name": "EN_PROCESO"
-												},
-												{
-													"_type": "UMLEnumerationLiteral",
-													"_id": "lrdVRd+eTn+9YVcv",
-													"_parent": {
-														"$ref": "gm+zSDmcQmShuHoS"
-													},
-													"name": "SIN_JUGADORES"
 												},
 												{
 													"_type": "UMLEnumerationLiteral",
@@ -50186,7 +48850,6 @@
 														"$ref": "lv4/gomIRX+m+NJd"
 													},
 													"name": "SeleccionDTO",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -50287,7 +48950,7 @@
 												"$ref": "YEStkaLuQMqy8YJR"
 											},
 											"name": "VotacionDTO",
-											"documentation": "Estado de la votación para terminar la partida, tal como lo ve el jugador local.\nLos votos son anónimos: solo se informa cuántos hay de cada tipo.",
+											"documentation": "Estado de la votación para terminar la partida, tal como lo ve el jugador local.",
 											"attributes": [
 												{
 													"_type": "UMLAttribute",
@@ -50340,7 +49003,6 @@
 														"$ref": "z91q0B7yQBqCKrb1"
 													},
 													"name": "VotacionDTO",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -50469,7 +49131,7 @@
 												"$ref": "YEStkaLuQMqy8YJR"
 											},
 											"name": "VotoDTO",
-											"documentation": "Voto que el jugador manda desde la Vista (terminar o seguir con la partida).\nEs igual a ModeloJuego.Voto; existe para que la Vista y el Control no dependan del dominio.\nDTOMapper hace la conversión.",
+											"documentation": "Voto que el jugador manda desde la Vista (terminar o seguir con la partida).",
 											"literals": [
 												{
 													"_type": "UMLEnumerationLiteral",
@@ -55473,24 +54135,6 @@
 																},
 																{
 																	"_type": "UMLEnumerationLiteralView",
-																	"_id": "AAAAAAGiWNoj+2vCvbg=",
-																	"_parent": {
-																		"$ref": "AAAAAAGiWNoj9muKezQ="
-																	},
-																	"model": {
-																		"$ref": "lrdVRd+eTn+9YVcv"
-																	},
-																	"font": "Arial;13;0",
-																	"parentStyle": true,
-																	"left": 1303.3771484375,
-																	"top": 1482,
-																	"width": 144.9775390625,
-																	"height": 13,
-																	"text": "SIN_JUGADORES",
-																	"horizontalAlignment": 0
-																},
-																{
-																	"_type": "UMLEnumerationLiteralView",
 																	"_id": "AAAAAAGiWNoj+2vFzcc=",
 																	"_parent": {
 																		"$ref": "AAAAAAGiWNoj9muKezQ="
@@ -56970,7 +55614,7 @@
 										"$ref": "JKrIj3IXSgmGXxZR"
 									},
 									"name": "DTOMapper",
-									"documentation": "Convierte los objetos del dominio (ModeloJuego) en los DTOs que usa la Vista. Solo lo usan\nlas clases de ModeloPresentacion.",
+									"documentation": "Convierte los objetos del dominio (ModeloJuego) en los DTOs que usa la Vista.",
 									"visibility": "package",
 									"operations": [
 										{
@@ -57876,7 +56520,7 @@
 											}
 										}
 									],
-									"documentation": "Lo que VistaJuego puede consultar de ModeloPresentacionJuego: los datos de sus tres paneles\ny si el jugador sigue en la partida. No tiene comandos.",
+									"documentation": "Lo que VistaJuego puede consultar de ModeloPresentacionJuego: los datos de sus tres paneles y si el jugador sigue en.",
 									"operations": [
 										{
 											"_type": "UMLOperation",
@@ -58348,7 +56992,7 @@
 											}
 										}
 									],
-									"documentation": "Modelo de la pantalla de resultados de un jugador.\n\nNo escucha a la Partida sino a ModeloPresentacionJuego, que sabe si el jugador sigue en la\npartida y cuándo le toca ver los resultados (RESULTADOS_SOLICITADOS). En ese momento arma\nlos DTOs y avisa a su Vista.",
+									"documentation": "Modelo de la pantalla de resultados de un jugador.",
 									"operations": [
 										{
 											"_type": "UMLOperation",
@@ -58357,7 +57001,6 @@
 												"$ref": "pTOL44OsS8qGExyn"
 											},
 											"name": "ModeloFinal",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -58666,7 +57309,7 @@
 											}
 										}
 									],
-									"documentation": "Modelo de la sala de espera de un jugador.\n\nGuarda la lista de jugadores del lobby como DTOs. Le interesan JUGADOR_REGISTRADO,\nJUGADOR_ABANDONO, VOTO_REGISTRADO y JUEGO_INICIADO, y solo le pasa a su Vista los que tienen\nque ver con este jugador.",
+									"documentation": "Modelo de la sala de espera de un jugador.",
 									"attributes": [
 										{
 											"_type": "UMLAttribute",
@@ -58711,7 +57354,6 @@
 												"$ref": "12EQ0ybJQvOjACYY"
 											},
 											"name": "ModeloLobby",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -59288,7 +57930,7 @@
 											}
 										}
 									],
-									"documentation": "Modelo de la pantalla de partida de un jugador.\n\nCuando la Partida avisa un evento, este modelo vuelve a leer lo que cambió, actualiza sus DTOs\ny les avisa a sus vistas. Las vistas luego piden los datos con los get, que solo regresan lo\nque ya está guardado.",
+									"documentation": "Modelo de la pantalla de partida de un jugador.",
 									"attributes": [
 										{
 											"_type": "UMLAttribute",
@@ -59353,7 +57995,6 @@
 												"$ref": "A2KGcdR4T1u/Vf+B"
 											},
 											"name": "ModeloPresentacionJuego",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -60054,7 +58695,7 @@
 											}
 										}
 									],
-									"documentation": "Modelo de la pantalla de registro de un jugador.\n\nGuarda los avatares libres y es el único que escribe en la Session cuando el jugador entra o\nsale. Le interesan JUGADOR_REGISTRADO, JUGADOR_ABANDONO y los errores de registro. La Vista se\nmuestra o no según estoyRegistrado().\n\nOjo: tiene que suscribirse a la Partida antes que ModeloLobby y ModeloPresentacionJuego, para\nque la Session ya esté actualizada cuando ellos reciban el mismo evento.",
+									"documentation": "Modelo de la pantalla de registro de un jugador.",
 									"attributes": [
 										{
 											"_type": "UMLAttribute",
@@ -60099,7 +58740,6 @@
 												"$ref": "27eKAj6vR4mSANU9"
 											},
 											"name": "ModeloRegistro",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -60321,27 +58961,6 @@
 										},
 										{
 											"_type": "UMLOperation",
-											"_id": "LJ2Wf27MREql+v/A",
-											"_parent": {
-												"$ref": "27eKAj6vR4mSANU9"
-											},
-											"name": "desuscribir",
-											"parameters": [
-												{
-													"_type": "UMLParameter",
-													"_id": "ztTy1vs7QBGGCEa9",
-													"_parent": {
-														"$ref": "LJ2Wf27MREql+v/A"
-													},
-													"name": "o",
-													"type": {
-														"$ref": "LtyJ9NjuTLmDS4e7"
-													}
-												}
-											]
-										},
-										{
-											"_type": "UMLOperation",
 											"_id": "tp0m57YeR1CRPugO",
 											"_parent": {
 												"$ref": "27eKAj6vR4mSANU9"
@@ -60368,7 +58987,7 @@
 										"$ref": "JKrIj3IXSgmGXxZR"
 									},
 									"name": "ObserverModelo",
-									"documentation": "Lo implementan las vistas (y ModeloFinal) para enterarse de lo que pasa en un modelo.\nEl evento solo dice qué pasó; los datos se piden con los get del modelo.",
+									"documentation": "Lo implementan las vistas (y ModeloFinal) para enterarse de lo que pasa en un modelo.",
 									"operations": [
 										{
 											"_type": "UMLOperation",
@@ -60415,7 +59034,7 @@
 											}
 										}
 									],
-									"documentation": "Datos del jugador local que la Partida no conoce: su nombre, el esquema de colores que eligió\ny si ya se confirmó su registro. Solo ModeloRegistro la modifica; los demás modelos solo la leen.",
+									"documentation": "Datos del jugador local que la Partida no conoce: su nombre.",
 									"attributes": [
 										{
 											"_type": "UMLAttribute",
@@ -60458,7 +59077,6 @@
 												"$ref": "JQ5d6lCdQtqTau60"
 											},
 											"name": "Session",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -60686,7 +59304,7 @@
 										"$ref": "JKrIj3IXSgmGXxZR"
 									},
 									"name": "Solicitud",
-									"documentation": "Solicitud que un modelo mandó y que todavía no tiene respuesta.\nSirve para saber si un rechazo es para mí (los rechazos les llegan a todos los observadores) y\npara darse cuenta, por el estado del dominio, de cuándo se aceptó.",
+									"documentation": "Solicitud que un modelo mandó y que todavía no tiene respuesta.",
 									"literals": [
 										{
 											"_type": "UMLEnumerationLiteral",
@@ -65618,24 +64236,6 @@
 															"width": 593.15380859375,
 															"height": 13,
 															"text": "+getAvataresDisponibles(): List<AvatarDTO>",
-															"horizontalAlignment": 0
-														},
-														{
-															"_type": "UMLOperationView",
-															"_id": "AAAAAAGiWNoh01hS2/s=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNohzVgEbYU="
-															},
-															"model": {
-																"$ref": "LJ2Wf27MREql+v/A"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 1244.1812499999999,
-															"top": 1733,
-															"width": 593.15380859375,
-															"height": 13,
-															"text": "+desuscribir(o: ObserverModelo)",
 															"horizontalAlignment": 0
 														},
 														{
@@ -77433,7 +76033,7 @@
 										"$ref": "ZCMpoKbUQD6yezPg"
 									},
 									"name": "AvatarCirculo",
-									"documentation": "Imagen del avatar dentro de un círculo con el color del jugador.\nOpcionalmente muestra una estrella en la esquina, para marcar a los ganadores.\n\nHereda de JPanel.",
+									"documentation": "Imagen del avatar dentro de un círculo con el color del jugador.",
 									"attributes": [
 										{
 											"_type": "UMLAttribute",
@@ -77488,7 +76088,6 @@
 												"$ref": "RBMtc56JQWKR0Nsr"
 											},
 											"name": "AvatarCirculo",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -77537,7 +76136,6 @@
 												"$ref": "RBMtc56JQWKR0Nsr"
 											},
 											"name": "AvatarCirculo",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -77622,7 +76220,6 @@
 												"$ref": "oUsqqJwxT6a/guf2"
 											},
 											"name": "CirculoColorPanel",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -77664,7 +76261,7 @@
 										"$ref": "ZCMpoKbUQD6yezPg"
 									},
 									"name": "MensajesError",
-									"documentation": "Convierte un evento de rechazo en el mensaje que ve el usuario. El dominio solo indica qué\nfalló; el texto lo decide la Vista.",
+									"documentation": "Convierte un evento de rechazo en el mensaje que ve el usuario.",
 									"operations": [
 										{
 											"_type": "UMLOperation",
@@ -77774,7 +76371,6 @@
 												"$ref": "wPRyHX/TQpGKlLLN"
 											},
 											"name": "PanelAbandono",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -77870,7 +76466,6 @@
 												"$ref": "6pdyKBEhTJ2OjNJU"
 											},
 											"name": "PanelJugadores",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -77972,7 +76567,7 @@
 										"$ref": "ZCMpoKbUQD6yezPg"
 									},
 									"name": "PanelMensaje",
-									"documentation": "Base de las pantallas de aviso que ocupan toda la ventana de juego:\nencabezado con el logo y un bloque de contenido centrado.\n\nHereda de JPanel.",
+									"documentation": "Base de las pantallas de aviso que ocupan toda la ventana de juego:",
 									"attributes": [
 										{
 											"_type": "UMLAttribute",
@@ -78054,7 +76649,6 @@
 												"$ref": "oVZj2591TaCaGv3d"
 											},
 											"name": "PanelMensaje",
-											"stereotype": "create",
 											"visibility": "protected"
 										},
 										{
@@ -78385,7 +76979,7 @@
 											}
 										}
 									],
-									"documentation": "Pantallas de la votación para terminar la partida: votación en curso,\npartida terminada por acuerdo y partida que continúa.",
+									"documentation": "Pantallas de la votación para terminar la partida: votación en curso.",
 									"attributes": [
 										{
 											"_type": "UMLAttribute",
@@ -78461,7 +77055,6 @@
 												"$ref": "wXJNSvF8S6+QbBwf"
 											},
 											"name": "PanelVotacion",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -78723,80 +77316,8 @@
 										"$ref": "ZCMpoKbUQD6yezPg"
 									},
 									"name": "RecursosAvatar",
-									"ownedElements": [
-										{
-											"_type": "UMLClass",
-											"_id": "IVTmo4DSTjqt+smy",
-											"_parent": {
-												"$ref": "fQ01DewgTn6ddiWS"
-											},
-											"name": "Clave",
-											"stereotype": "record",
-											"visibility": "private",
-											"attributes": [
-												{
-													"_type": "UMLAttribute",
-													"_id": "IE7hurO3TJu4OG2K",
-													"_parent": {
-														"$ref": "IVTmo4DSTjqt+smy"
-													},
-													"name": "avatar",
-													"type": {
-														"$ref": "HsrlpmhcT5KdUv/t"
-													},
-													"isReadOnly": true
-												},
-												{
-													"_type": "UMLAttribute",
-													"_id": "qr5N7O3vSqeTAUAR",
-													"_parent": {
-														"$ref": "IVTmo4DSTjqt+smy"
-													},
-													"name": "tamano",
-													"type": "int",
-													"isReadOnly": true
-												}
-											]
-										}
-									],
+									"ownedElements": [],
 									"attributes": [
-										{
-											"_type": "UMLAttribute",
-											"_id": "pbjUlwpVS8WlwU4i",
-											"_parent": {
-												"$ref": "fQ01DewgTn6ddiWS"
-											},
-											"name": "CARPETA",
-											"visibility": "private",
-											"isStatic": true,
-											"type": "String",
-											"isReadOnly": true
-										},
-										{
-											"_type": "UMLAttribute",
-											"_id": "dh3WHOr1R/Oitl+D",
-											"_parent": {
-												"$ref": "fQ01DewgTn6ddiWS"
-											},
-											"name": "EXTENSION",
-											"visibility": "private",
-											"isStatic": true,
-											"type": "String",
-											"isReadOnly": true
-										},
-										{
-											"_type": "UMLAttribute",
-											"_id": "aZ59d653R5SeGwrz",
-											"_parent": {
-												"$ref": "fQ01DewgTn6ddiWS"
-											},
-											"name": "ORIGINALES",
-											"visibility": "private",
-											"isStatic": true,
-											"type": "Map<AvatarDTO, BufferedImage>",
-											"multiplicity": "*",
-											"isReadOnly": true
-										},
 										{
 											"_type": "UMLAttribute",
 											"_id": "Jv74ZVHyRzqCUT0X",
@@ -78806,44 +77327,12 @@
 											"name": "ICONOS",
 											"visibility": "private",
 											"isStatic": true,
-											"type": "Map<RecursosAvatar.Clave, ImageIcon>",
+											"type": "Map<String, ImageIcon>",
 											"multiplicity": "*",
 											"isReadOnly": true
 										}
 									],
 									"operations": [
-										{
-											"_type": "UMLOperation",
-											"_id": "vaFx/AgjRMOFWXl7",
-											"_parent": {
-												"$ref": "fQ01DewgTn6ddiWS"
-											},
-											"name": "original",
-											"visibility": "private",
-											"isStatic": true,
-											"parameters": [
-												{
-													"_type": "UMLParameter",
-													"_id": "x0AxTGzOTvKWCPv1",
-													"_parent": {
-														"$ref": "vaFx/AgjRMOFWXl7"
-													},
-													"name": "avatar",
-													"type": {
-														"$ref": "HsrlpmhcT5KdUv/t"
-													}
-												},
-												{
-													"_type": "UMLParameter",
-													"_id": "U0jJ/5TQT0+itNuO",
-													"_parent": {
-														"$ref": "vaFx/AgjRMOFWXl7"
-													},
-													"type": "BufferedImage",
-													"direction": "return"
-												}
-											]
-										},
 										{
 											"_type": "UMLOperation",
 											"_id": "WRUn4XyjQni+fCYh",
@@ -78883,192 +77372,9 @@
 													"direction": "return"
 												}
 											]
-										},
-										{
-											"_type": "UMLOperation",
-											"_id": "A0s5fvtVTxehIZEp",
-											"_parent": {
-												"$ref": "fQ01DewgTn6ddiWS"
-											},
-											"name": "ruta",
-											"visibility": "package",
-											"isStatic": true,
-											"parameters": [
-												{
-													"_type": "UMLParameter",
-													"_id": "CbefIM3/RpyC0o4o",
-													"_parent": {
-														"$ref": "A0s5fvtVTxehIZEp"
-													},
-													"name": "avatar",
-													"type": {
-														"$ref": "HsrlpmhcT5KdUv/t"
-													}
-												},
-												{
-													"_type": "UMLParameter",
-													"_id": "jm0gsSW0QKKsTyS5",
-													"_parent": {
-														"$ref": "A0s5fvtVTxehIZEp"
-													},
-													"type": "String",
-													"direction": "return"
-												}
-											]
-										},
-										{
-											"_type": "UMLOperation",
-											"_id": "Pa2TgmTnQNC9FhFZ",
-											"_parent": {
-												"$ref": "fQ01DewgTn6ddiWS"
-											},
-											"name": "generarPorDefecto",
-											"visibility": "private",
-											"isStatic": true,
-											"parameters": [
-												{
-													"_type": "UMLParameter",
-													"_id": "59TuAvTcTtW72cDJ",
-													"_parent": {
-														"$ref": "Pa2TgmTnQNC9FhFZ"
-													},
-													"name": "avatar",
-													"type": {
-														"$ref": "HsrlpmhcT5KdUv/t"
-													}
-												},
-												{
-													"_type": "UMLParameter",
-													"_id": "VMkQv6ZPQKyK8dXB",
-													"_parent": {
-														"$ref": "Pa2TgmTnQNC9FhFZ"
-													},
-													"type": "BufferedImage",
-													"direction": "return"
-												}
-											]
-										},
-										{
-											"_type": "UMLOperation",
-											"_id": "mpTtMUctQhav2iZ2",
-											"_parent": {
-												"$ref": "fQ01DewgTn6ddiWS"
-											},
-											"name": "escalar",
-											"visibility": "private",
-											"isStatic": true,
-											"parameters": [
-												{
-													"_type": "UMLParameter",
-													"_id": "fUGG9wvAQDmId/rf",
-													"_parent": {
-														"$ref": "mpTtMUctQhav2iZ2"
-													},
-													"name": "origen",
-													"type": "BufferedImage"
-												},
-												{
-													"_type": "UMLParameter",
-													"_id": "ONYAtejTQ3S3vV4R",
-													"_parent": {
-														"$ref": "mpTtMUctQhav2iZ2"
-													},
-													"name": "tamano",
-													"type": "int"
-												},
-												{
-													"_type": "UMLParameter",
-													"_id": "v9UDIFOARS6HrVg/",
-													"_parent": {
-														"$ref": "mpTtMUctQhav2iZ2"
-													},
-													"type": "BufferedImage",
-													"direction": "return"
-												}
-											]
-										},
-										{
-											"_type": "UMLOperation",
-											"_id": "tAsgv6U2TQKJe2VW",
-											"_parent": {
-												"$ref": "fQ01DewgTn6ddiWS"
-											},
-											"name": "precargar",
-											"isStatic": true
-										},
-										{
-											"_type": "UMLOperation",
-											"_id": "H2fYZocsQIGK3dTK",
-											"_parent": {
-												"$ref": "fQ01DewgTn6ddiWS"
-											},
-											"name": "iconoDeshabilitado",
-											"isStatic": true,
-											"parameters": [
-												{
-													"_type": "UMLParameter",
-													"_id": "6IgnfOZuTruls69y",
-													"_parent": {
-														"$ref": "H2fYZocsQIGK3dTK"
-													},
-													"name": "avatar",
-													"type": {
-														"$ref": "HsrlpmhcT5KdUv/t"
-													}
-												},
-												{
-													"_type": "UMLParameter",
-													"_id": "DX9aZ9EoSbGZ05lj",
-													"_parent": {
-														"$ref": "H2fYZocsQIGK3dTK"
-													},
-													"name": "tamano",
-													"type": "int"
-												},
-												{
-													"_type": "UMLParameter",
-													"_id": "6qkp9a6iSOSc6IM8",
-													"_parent": {
-														"$ref": "H2fYZocsQIGK3dTK"
-													},
-													"type": "ImageIcon",
-													"direction": "return"
-												}
-											]
-										},
-										{
-											"_type": "UMLOperation",
-											"_id": "jONo5zCWS2OOhuxH",
-											"_parent": {
-												"$ref": "fQ01DewgTn6ddiWS"
-											},
-											"name": "cargar",
-											"visibility": "private",
-											"isStatic": true,
-											"parameters": [
-												{
-													"_type": "UMLParameter",
-													"_id": "4bscJnB2THKS2KLo",
-													"_parent": {
-														"$ref": "jONo5zCWS2OOhuxH"
-													},
-													"name": "avatar",
-													"type": {
-														"$ref": "HsrlpmhcT5KdUv/t"
-													}
-												},
-												{
-													"_type": "UMLParameter",
-													"_id": "XukfkmbOTBid3FNm",
-													"_parent": {
-														"$ref": "jONo5zCWS2OOhuxH"
-													},
-													"type": "BufferedImage",
-													"direction": "return"
-												}
-											]
 										}
-									]
+									],
+									"documentation": "Carga las imágenes de los avatares (resources/avatares) y las escala al tamaño que se pida."
 								},
 								{
 									"_type": "UMLClass",
@@ -79244,7 +77550,6 @@
 												"$ref": "2Y+y4URIQ4Sthimz"
 											},
 											"name": "TableroPanel",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -79416,7 +77721,6 @@
 												"$ref": "+P5P4AoiQYCKWoSx"
 											},
 											"name": "TarjetaJugadorPanel",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -79575,7 +77879,7 @@
 											}
 										}
 									],
-									"documentation": "Pantalla de resultados finales. Todos los jugadores empatados en el primer\npuesto se muestran con tarjeta grande; el resto aparece en tarjetas pequeñas.\n\nHereda de JFrame.",
+									"documentation": "Pantalla de resultados finales.",
 									"attributes": [
 										{
 											"_type": "UMLAttribute",
@@ -79634,7 +77938,6 @@
 												"$ref": "igSi9mlIQdSbHWdV"
 											},
 											"name": "VistaFinal",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -80137,7 +78440,6 @@
 												"$ref": "9wPGgZsNSYCXZFQB"
 											},
 											"name": "VistaJuego",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -80318,7 +78620,6 @@
 												"$ref": "kWiZKKb0QeKVOEh3"
 											},
 											"name": "VistaLobby",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -80664,7 +78965,6 @@
 												"$ref": "szBsHRIQTy+EklV1"
 											},
 											"name": "VistaRegistro",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -83456,63 +81756,6 @@
 													"subViews": [
 														{
 															"_type": "UMLAttributeView",
-															"_id": "AAAAAAGiWNoke3Bm7Vw=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNokeHBGtKs="
-															},
-															"model": {
-																"$ref": "pbjUlwpVS8WlwU4i"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 1285,
-															"top": 2446,
-															"width": 377.9365234375,
-															"height": 13,
-															"underline": true,
-															"text": "-CARPETA: String {readOnly}",
-															"horizontalAlignment": 0
-														},
-														{
-															"_type": "UMLAttributeView",
-															"_id": "AAAAAAGiWNoke3BpXQM=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNokeHBGtKs="
-															},
-															"model": {
-																"$ref": "dh3WHOr1R/Oitl+D"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 1285,
-															"top": 2461,
-															"width": 377.9365234375,
-															"height": 13,
-															"underline": true,
-															"text": "-EXTENSION: String {readOnly}",
-															"horizontalAlignment": 0
-														},
-														{
-															"_type": "UMLAttributeView",
-															"_id": "AAAAAAGiWNoke3BskT8=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNokeHBGtKs="
-															},
-															"model": {
-																"$ref": "aZ59d653R5SeGwrz"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 1285,
-															"top": 2476,
-															"width": 377.9365234375,
-															"height": 13,
-															"underline": true,
-															"text": "-ORIGINALES: Map<AvatarDTO, BufferedImage>[*] {readOnly}",
-															"horizontalAlignment": 0
-														},
-														{
-															"_type": "UMLAttributeView",
 															"_id": "AAAAAAGiWNoke3BvZpI=",
 															"_parent": {
 																"$ref": "AAAAAAGiWNokeHBGtKs="
@@ -83550,25 +81793,6 @@
 													"subViews": [
 														{
 															"_type": "UMLOperationView",
-															"_id": "AAAAAAGiWNoke3ByCuc=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNokeHBHau4="
-															},
-															"model": {
-																"$ref": "vaFx/AgjRMOFWXl7"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 1285,
-															"top": 2514,
-															"width": 377.9365234375,
-															"height": 13,
-															"underline": true,
-															"text": "-original(avatar: AvatarDTO): BufferedImage",
-															"horizontalAlignment": 0
-														},
-														{
-															"_type": "UMLOperationView",
 															"_id": "AAAAAAGiWNoke3B1BYM=",
 															"_parent": {
 																"$ref": "AAAAAAGiWNokeHBHau4="
@@ -83584,120 +81808,6 @@
 															"height": 13,
 															"underline": true,
 															"text": "+icono(avatar: AvatarDTO, tamano: int): ImageIcon",
-															"horizontalAlignment": 0
-														},
-														{
-															"_type": "UMLOperationView",
-															"_id": "AAAAAAGiWNokgHB4VUQ=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNokeHBHau4="
-															},
-															"model": {
-																"$ref": "A0s5fvtVTxehIZEp"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 1285,
-															"top": 2544,
-															"width": 377.9365234375,
-															"height": 13,
-															"underline": true,
-															"text": "~ruta(avatar: AvatarDTO): String",
-															"horizontalAlignment": 0
-														},
-														{
-															"_type": "UMLOperationView",
-															"_id": "AAAAAAGiWNokgHB7n2A=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNokeHBHau4="
-															},
-															"model": {
-																"$ref": "Pa2TgmTnQNC9FhFZ"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 1285,
-															"top": 2559,
-															"width": 377.9365234375,
-															"height": 13,
-															"underline": true,
-															"text": "-generarPorDefecto(avatar: AvatarDTO): BufferedImage",
-															"horizontalAlignment": 0
-														},
-														{
-															"_type": "UMLOperationView",
-															"_id": "AAAAAAGiWNokgHB+cKE=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNokeHBHau4="
-															},
-															"model": {
-																"$ref": "mpTtMUctQhav2iZ2"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 1285,
-															"top": 2574,
-															"width": 377.9365234375,
-															"height": 13,
-															"underline": true,
-															"text": "-escalar(origen: BufferedImage, tamano: int): BufferedImage",
-															"horizontalAlignment": 0
-														},
-														{
-															"_type": "UMLOperationView",
-															"_id": "AAAAAAGiWNokgHCBVFQ=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNokeHBHau4="
-															},
-															"model": {
-																"$ref": "tAsgv6U2TQKJe2VW"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 1285,
-															"top": 2589,
-															"width": 377.9365234375,
-															"height": 13,
-															"underline": true,
-															"text": "+precargar()",
-															"horizontalAlignment": 0
-														},
-														{
-															"_type": "UMLOperationView",
-															"_id": "AAAAAAGiWNokgHCEhU0=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNokeHBHau4="
-															},
-															"model": {
-																"$ref": "H2fYZocsQIGK3dTK"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 1285,
-															"top": 2604,
-															"width": 377.9365234375,
-															"height": 13,
-															"underline": true,
-															"text": "+iconoDeshabilitado(avatar: AvatarDTO, tamano: int): ImageIcon",
-															"horizontalAlignment": 0
-														},
-														{
-															"_type": "UMLOperationView",
-															"_id": "AAAAAAGiWNokgHCHo7M=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNokeHBHau4="
-															},
-															"model": {
-																"$ref": "jONo5zCWS2OOhuxH"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 1285,
-															"top": 2619,
-															"width": 377.9365234375,
-															"height": 13,
-															"underline": true,
-															"text": "-cargar(avatar: AvatarDTO): BufferedImage",
 															"horizontalAlignment": 0
 														}
 													],
@@ -83764,231 +81874,6 @@
 											},
 											"templateParameterCompartment": {
 												"$ref": "AAAAAAGiWNokeHBJ2OE="
-											}
-										},
-										{
-											"_type": "UMLClassView",
-											"_id": "AAAAAAGiWNokgXCLdCk=",
-											"_parent": {
-												"$ref": "mQ2aV8oVT6yof5Ty"
-											},
-											"model": {
-												"$ref": "IVTmo4DSTjqt+smy"
-											},
-											"subViews": [
-												{
-													"_type": "UMLNameCompartmentView",
-													"_id": "AAAAAAGiWNokgXCMWVc=",
-													"_parent": {
-														"$ref": "AAAAAAGiWNokgXCLdCk="
-													},
-													"model": {
-														"$ref": "IVTmo4DSTjqt+smy"
-													},
-													"subViews": [
-														{
-															"_type": "LabelView",
-															"_id": "AAAAAAGiWNokgXCN4cI=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNokgXCMWVc="
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 1781,
-															"top": 1941,
-															"width": 181.53369140625,
-															"height": 13,
-															"text": "«record»"
-														},
-														{
-															"_type": "LabelView",
-															"_id": "AAAAAAGiWNokgXCOxFA=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNokgXCMWVc="
-															},
-															"font": "Arial;13;1",
-															"parentStyle": true,
-															"left": 1781,
-															"top": 1956,
-															"width": 181.53369140625,
-															"height": 13,
-															"text": "Clave"
-														},
-														{
-															"_type": "LabelView",
-															"_id": "AAAAAAGiWNokgXCPDZ0=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNokgXCMWVc="
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 1781,
-															"top": 1971,
-															"width": 181.53369140625,
-															"height": 13,
-															"text": "(from RecursosAvatar)"
-														},
-														{
-															"_type": "LabelView",
-															"_id": "AAAAAAGiWNokgXCQ+zs=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNokgXCMWVc="
-															},
-															"visible": false,
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 150.69804687499936,
-															"top": -8,
-															"height": 13,
-															"horizontalAlignment": 1
-														}
-													],
-													"font": "Arial;13;0",
-													"parentStyle": true,
-													"left": 1776,
-													"top": 1936,
-													"width": 191.53369140625,
-													"height": 53,
-													"stereotypeLabel": {
-														"$ref": "AAAAAAGiWNokgXCN4cI="
-													},
-													"nameLabel": {
-														"$ref": "AAAAAAGiWNokgXCOxFA="
-													},
-													"namespaceLabel": {
-														"$ref": "AAAAAAGiWNokgXCPDZ0="
-													},
-													"propertyLabel": {
-														"$ref": "AAAAAAGiWNokgXCQ+zs="
-													}
-												},
-												{
-													"_type": "UMLAttributeCompartmentView",
-													"_id": "AAAAAAGiWNokgXCRhv0=",
-													"_parent": {
-														"$ref": "AAAAAAGiWNokgXCLdCk="
-													},
-													"model": {
-														"$ref": "IVTmo4DSTjqt+smy"
-													},
-													"subViews": [
-														{
-															"_type": "UMLAttributeView",
-															"_id": "AAAAAAGiWNokhXCxoXI=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNokgXCRhv0="
-															},
-															"model": {
-																"$ref": "IE7hurO3TJu4OG2K"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 1781,
-															"top": 1994,
-															"width": 181.53369140625,
-															"height": 13,
-															"text": "+avatar: AvatarDTO {readOnly}",
-															"horizontalAlignment": 0
-														},
-														{
-															"_type": "UMLAttributeView",
-															"_id": "AAAAAAGiWNokhXC0rIs=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNokgXCRhv0="
-															},
-															"model": {
-																"$ref": "qr5N7O3vSqeTAUAR"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 1781,
-															"top": 2009,
-															"width": 181.53369140625,
-															"height": 13,
-															"text": "+tamano: int {readOnly}",
-															"horizontalAlignment": 0
-														}
-													],
-													"font": "Arial;13;0",
-													"parentStyle": true,
-													"left": 1776,
-													"top": 1989,
-													"width": 191.53369140625,
-													"height": 38
-												},
-												{
-													"_type": "UMLOperationCompartmentView",
-													"_id": "AAAAAAGiWNokgXCSBrs=",
-													"_parent": {
-														"$ref": "AAAAAAGiWNokgXCLdCk="
-													},
-													"model": {
-														"$ref": "IVTmo4DSTjqt+smy"
-													},
-													"font": "Arial;13;0",
-													"parentStyle": true,
-													"left": 1776,
-													"top": 2027,
-													"width": 191.53369140625,
-													"height": 10
-												},
-												{
-													"_type": "UMLReceptionCompartmentView",
-													"_id": "AAAAAAGiWNokgXCTSkE=",
-													"_parent": {
-														"$ref": "AAAAAAGiWNokgXCLdCk="
-													},
-													"model": {
-														"$ref": "IVTmo4DSTjqt+smy"
-													},
-													"visible": false,
-													"font": "Arial;13;0",
-													"parentStyle": true,
-													"left": 75.34902343749968,
-													"top": -4,
-													"width": 10,
-													"height": 10
-												},
-												{
-													"_type": "UMLTemplateParameterCompartmentView",
-													"_id": "AAAAAAGiWNokgXCUFkc=",
-													"_parent": {
-														"$ref": "AAAAAAGiWNokgXCLdCk="
-													},
-													"model": {
-														"$ref": "IVTmo4DSTjqt+smy"
-													},
-													"visible": false,
-													"font": "Arial;13;0",
-													"parentStyle": true,
-													"left": 75.34902343749968,
-													"top": -4,
-													"width": 10,
-													"height": 10
-												}
-											],
-											"font": "Arial;13;0",
-											"parentStyle": false,
-											"containerChangeable": true,
-											"left": 1776,
-											"top": 1936,
-											"width": 190.53369140625,
-											"height": 101,
-											"showNamespace": true,
-											"nameCompartment": {
-												"$ref": "AAAAAAGiWNokgXCMWVc="
-											},
-											"attributeCompartment": {
-												"$ref": "AAAAAAGiWNokgXCRhv0="
-											},
-											"operationCompartment": {
-												"$ref": "AAAAAAGiWNokgXCSBrs="
-											},
-											"receptionCompartment": {
-												"$ref": "AAAAAAGiWNokgXCTSkE="
-											},
-											"templateParameterCompartment": {
-												"$ref": "AAAAAAGiWNokgXCUFkc="
 											}
 										},
 										{
@@ -96037,7 +93922,7 @@
 										"$ref": "xvlVqNPVQ+meBSNU"
 									},
 									"name": "MainJugador",
-									"documentation": "Inicia un jugador con su propia ventana. Se pueden abrir varios en la misma computadora.\nAntes hay que iniciar el Directorio Central y MainServidor.\n\nUso: MainJugador [archivo.config]\nSi no se indica, se usa config/jugador.config. Con nodo.puerto = 0 cada jugador toma un puerto libre.",
+									"documentation": "Inicia un jugador con su propia ventana. Se pueden abrir varios en la misma computadora.",
 									"operations": [
 										{
 											"_type": "UMLOperation",
@@ -96045,8 +93930,7 @@
 											"_parent": {
 												"$ref": "z/jQRz2GT+G1E25+"
 											},
-											"name": "MainJugador",
-											"stereotype": "create"
+											"name": "MainJugador"
 										},
 										{
 											"_type": "UMLOperation",
@@ -96077,7 +93961,7 @@
 										"$ref": "xvlVqNPVQ+meBSNU"
 									},
 									"name": "MainServidor",
-									"documentation": "Inicia el nodo de la Partida. Antes hay que iniciar el Directorio Central\n(directorio.DirectorioCentralMain) y el Broker (broker.MainBroker).\n\nUso: MainServidor [archivo.config]\nSi no se indica, se usa config/partida.config.",
+									"documentation": "Inicia el nodo de la Partida.",
 									"operations": [
 										{
 											"_type": "UMLOperation",
@@ -96085,8 +93969,7 @@
 											"_parent": {
 												"$ref": "z7Lnh6U+RG2gCv9I"
 											},
-											"name": "MainServidor",
-											"stereotype": "create"
+											"name": "MainServidor"
 										},
 										{
 											"_type": "UMLOperation",
@@ -96117,7 +94000,7 @@
 										"$ref": "xvlVqNPVQ+meBSNU"
 									},
 									"name": "Timbiriche_Arquisofts",
-									"documentation": "Versión local: una sola Partida compartida y un MVC para cada jugador.\nUso: Timbiriche_Arquisofts [numeroDeJugadores] (por defecto 3)",
+									"documentation": "Versión local: una sola Partida compartida y un MVC para cada jugador.",
 									"operations": [
 										{
 											"_type": "UMLOperation",
@@ -96125,8 +94008,7 @@
 											"_parent": {
 												"$ref": "Kf31J3AMT9mHdvOf"
 											},
-											"name": "Timbiriche_Arquisofts",
-											"stereotype": "create"
+											"name": "Timbiriche_Arquisofts"
 										},
 										{
 											"_type": "UMLOperation",
@@ -96878,7 +94760,7 @@
 										"$ref": "5ZYUPJaOSkOnin0F"
 									},
 									"name": "ConfiguracionRed",
-									"documentation": "Datos de red del nodo: dónde escucha y dónde está el Directorio Central. Se leen de un archivo\n.config (ver leer(String)). A los demás nodos (Broker, Partida y jugadores) se les\nbusca por nombre en el Directorio.\n\n@param ipLocal          IP de esta máquina como la ven los demás (127.0.0.1 si todo corre en una sola)\n@param puertoLocal      puerto TCP donde el nodo recibe mensajes\n@param ipDirectorio     IP del Directorio Central\n@param puertoDirectorio puerto del Directorio Central",
+									"documentation": "Datos de red del nodo: dónde escucha y dónde está el Directorio Central.",
 									"stereotype": "record",
 									"attributes": [
 										{
@@ -96952,7 +94834,6 @@
 												"$ref": "bMReg6IfRYSQJTNe"
 											},
 											"name": "ConfiguracionRed",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -96989,54 +94870,6 @@
 													},
 													"name": "puertoDirectorio",
 													"type": "int"
-												}
-											]
-										},
-										{
-											"_type": "UMLOperation",
-											"_id": "wW2nVZEiS8GtoWLs",
-											"_parent": {
-												"$ref": "bMReg6IfRYSQJTNe"
-											},
-											"name": "texto",
-											"visibility": "private",
-											"isStatic": true,
-											"parameters": [
-												{
-													"_type": "UMLParameter",
-													"_id": "c+eBC1gLRxym5C5U",
-													"_parent": {
-														"$ref": "wW2nVZEiS8GtoWLs"
-													},
-													"name": "p",
-													"type": "Properties"
-												},
-												{
-													"_type": "UMLParameter",
-													"_id": "fx4OcnlvSkqhU7Aw",
-													"_parent": {
-														"$ref": "wW2nVZEiS8GtoWLs"
-													},
-													"name": "ruta",
-													"type": "String"
-												},
-												{
-													"_type": "UMLParameter",
-													"_id": "7wRhe9cNRMC7Cl/J",
-													"_parent": {
-														"$ref": "wW2nVZEiS8GtoWLs"
-													},
-													"name": "clave",
-													"type": "String"
-												},
-												{
-													"_type": "UMLParameter",
-													"_id": "oseaRul0QG+9V6FH",
-													"_parent": {
-														"$ref": "wW2nVZEiS8GtoWLs"
-													},
-													"type": "String",
-													"direction": "return"
 												}
 											]
 										},
@@ -97104,54 +94937,6 @@
 										},
 										{
 											"_type": "UMLOperation",
-											"_id": "Q2QfEgoPTmumYgA2",
-											"_parent": {
-												"$ref": "bMReg6IfRYSQJTNe"
-											},
-											"name": "entero",
-											"visibility": "private",
-											"isStatic": true,
-											"parameters": [
-												{
-													"_type": "UMLParameter",
-													"_id": "M/3l6pUDS9OU0EBZ",
-													"_parent": {
-														"$ref": "Q2QfEgoPTmumYgA2"
-													},
-													"name": "p",
-													"type": "Properties"
-												},
-												{
-													"_type": "UMLParameter",
-													"_id": "Z3Y3t9XeRZGgJLNy",
-													"_parent": {
-														"$ref": "Q2QfEgoPTmumYgA2"
-													},
-													"name": "ruta",
-													"type": "String"
-												},
-												{
-													"_type": "UMLParameter",
-													"_id": "PvtkLBjqQSaq415G",
-													"_parent": {
-														"$ref": "Q2QfEgoPTmumYgA2"
-													},
-													"name": "clave",
-													"type": "String"
-												},
-												{
-													"_type": "UMLParameter",
-													"_id": "qTWuHHV0RqSu5h5G",
-													"_parent": {
-														"$ref": "Q2QfEgoPTmumYgA2"
-													},
-													"type": "int",
-													"direction": "return"
-												}
-											]
-										},
-										{
-											"_type": "UMLOperation",
 											"_id": "CeVlKIu4RziJ2syu",
 											"_parent": {
 												"$ref": "bMReg6IfRYSQJTNe"
@@ -97168,7 +94953,8 @@
 													"type": "int",
 													"direction": "return"
 												}
-											]
+											],
+											"visibility": "private"
 										}
 									]
 								},
@@ -97222,11 +95008,10 @@
 											},
 											"target": {
 												"$ref": "Q+tAcsTFRSWvjJ/5"
-											},
-											"stereotype": "create"
+											}
 										}
 									],
-									"documentation": "Crea y conecta todo al iniciar: Session, Modelos, Controles y Vistas de cada jugador. Después ya\nno interviene; cada Vista se muestra u oculta según los eventos que recibe.\n\nCada modelo recibe solo las interfaces que necesita, separadas en consulta y acciones:\nIRegistro*, ILobby*, IJuego* e IFinalConsulta (la pantalla final no tiene acciones).",
+									"documentation": "Crea y conecta todo al iniciar: Session, Modelos, Controles y Vistas de cada jugador.",
 									"operations": [
 										{
 											"_type": "UMLOperation",
@@ -97235,7 +95020,6 @@
 												"$ref": "lqaZej1lR+uy3q26"
 											},
 											"name": "Ensamblador",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -97344,51 +95128,21 @@
 											}
 										},
 										{
-											"_type": "UMLAssociation",
-											"_id": "bkUiJJZGR22gyZRT",
+											"_type": "UMLDependency",
+											"_id": "JnvE33XOmtGxyAoh",
 											"_parent": {
 												"$ref": "0WLm/FrmQ3OeaiFQ"
 											},
-											"end1": {
-												"_type": "UMLAssociationEnd",
-												"_id": "BlJ0gXbRTgal1clp",
-												"_parent": {
-													"$ref": "bkUiJJZGR22gyZRT"
-												},
-												"reference": {
-													"$ref": "0WLm/FrmQ3OeaiFQ"
-												}
+											"source": {
+												"$ref": "0WLm/FrmQ3OeaiFQ"
 											},
-											"end2": {
-												"_type": "UMLAssociationEnd",
-												"_id": "BRVgHwRwQzSX6DnC",
-												"_parent": {
-													"$ref": "bkUiJJZGR22gyZRT"
-												},
-												"name": "aplicador",
-												"reference": {
-													"$ref": "PZONsVJGTo6cqKGq"
-												},
-												"visibility": "private",
-												"navigable": "navigable",
-												"multiplicity": "1"
+											"target": {
+												"$ref": "PZONsVJGTo6cqKGq"
 											}
 										}
 									],
-									"documentation": "Arma el nodo de un jugador: un MVC completo que trabaja sobre una réplica de la Partida.\n\nLos modelos consultan la réplica a través de FachadaPartida y mandan sus acciones al Emisor,\nque las publica como comandos en el Broker. La réplica solo cambia cuando el Aplicador recibe\nun evento que la Partida central ya aceptó. Los rechazos llegan por ReceptorRechazos.",
-									"attributes": [
-										{
-											"_type": "UMLAttribute",
-											"_id": "SdJtW4n8S1ShPtDS",
-											"_parent": {
-												"$ref": "0WLm/FrmQ3OeaiFQ"
-											},
-											"name": "SINCRONIZACION_MS",
-											"isStatic": true,
-											"type": "long",
-											"isReadOnly": true
-										}
-									],
+									"documentation": "Arma el nodo de un jugador: un MVC completo que trabaja sobre una réplica de la Partida.",
+									"attributes": [],
 									"operations": [
 										{
 											"_type": "UMLOperation",
@@ -97397,7 +95151,6 @@
 												"$ref": "0WLm/FrmQ3OeaiFQ"
 											},
 											"name": "EnsambladorJugador",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -97514,7 +95267,7 @@
 											}
 										}
 									],
-									"documentation": "Arma el nodo de la Partida. No tiene MVC, solo la Partida real, el Ejecutor y la conexión\ncon el Broker. Los comandos llegan por ConectorPartida y se los pasa al Ejecutor; los eventos\ny errores salen por el mismo conector.",
+									"documentation": "Arma el nodo de la Partida. No tiene MVC, solo la Partida real, el Ejecutor y la conexión con el Broker.",
 									"attributes": [
 										{
 											"_type": "UMLAttribute",
@@ -97536,7 +95289,6 @@
 												"$ref": "EMAP2VMqQUOOO5eT"
 											},
 											"name": "EnsambladorPartida",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -97919,25 +95671,6 @@
 														},
 														{
 															"_type": "UMLOperationView",
-															"_id": "AAAAAAGiWNoo6pnxjWo=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNoo6Jm98sY="
-															},
-															"model": {
-																"$ref": "wW2nVZEiS8GtoWLs"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 1619.43935546875,
-															"top": 995.5,
-															"width": 585.212890625,
-															"height": 13,
-															"underline": true,
-															"text": "-texto(p: Properties, ruta: String, clave: String): String",
-															"horizontalAlignment": 0
-														},
-														{
-															"_type": "UMLOperationView",
 															"_id": "AAAAAAGiWNoo6pn0Lxk=",
 															"_parent": {
 																"$ref": "AAAAAAGiWNoo6Jm98sY="
@@ -97971,25 +95704,6 @@
 															"width": 585.212890625,
 															"height": 13,
 															"text": "~paraMensajeria(nombreBuzon: String): ConfiguracionMensajeria",
-															"horizontalAlignment": 0
-														},
-														{
-															"_type": "UMLOperationView",
-															"_id": "AAAAAAGiWNoo6pn6R4k=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNoo6Jm98sY="
-															},
-															"model": {
-																"$ref": "Q2QfEgoPTmumYgA2"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 1619.43935546875,
-															"top": 1040.5,
-															"width": 585.212890625,
-															"height": 13,
-															"underline": true,
-															"text": "-entero(p: Properties, ruta: String, clave: String): int",
 															"horizontalAlignment": 0
 														},
 														{
@@ -98392,27 +96106,7 @@
 													"model": {
 														"$ref": "0WLm/FrmQ3OeaiFQ"
 													},
-													"subViews": [
-														{
-															"_type": "UMLAttributeView",
-															"_id": "AAAAAAGiWNoo75p3Cqg=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNoo7Zo0Yvk="
-															},
-															"model": {
-																"$ref": "SdJtW4n8S1ShPtDS"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 717,
-															"top": 1206,
-															"width": 321.4931640625,
-															"height": 13,
-															"underline": true,
-															"text": "+SINCRONIZACION_MS: long {readOnly}",
-															"horizontalAlignment": 0
-														}
-													],
+													"subViews": [],
 													"font": "Arial;13;0",
 													"parentStyle": true,
 													"left": 712,
@@ -99904,24 +97598,6 @@
 														},
 														{
 															"_type": "UMLOperationView",
-															"_id": "AAAAAAGiWNoo9puHyNw=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNoo85r6668="
-															},
-															"model": {
-																"$ref": "AuXMHFhYQ/+3nLGp"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 470.6915527343749,
-															"top": 438,
-															"width": 285.0830078125,
-															"height": 13,
-															"text": "+desuscribir(observador: ObserverJuego)",
-															"horizontalAlignment": 0
-														},
-														{
-															"_type": "UMLOperationView",
 															"_id": "AAAAAAGiWNoo9puK/FY=",
 															"_parent": {
 																"$ref": "AAAAAAGiWNoo85r6668="
@@ -99954,25 +97630,6 @@
 															"width": 285.0830078125,
 															"height": 13,
 															"text": "+calcularDimension(): int",
-															"horizontalAlignment": 0
-														},
-														{
-															"_type": "UMLOperationView",
-															"_id": "AAAAAAGiWNoo9puQdkI=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNoo85r6668="
-															},
-															"model": {
-																"$ref": "da5RqkilS7O03iOk"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 470.6915527343749,
-															"top": 483,
-															"width": 285.0830078125,
-															"height": 13,
-															"underline": true,
-															"text": "-mezclar(semilla: long): long",
 															"horizontalAlignment": 0
 														},
 														{
@@ -101632,25 +99289,6 @@
 														},
 														{
 															"_type": "UMLAttributeView",
-															"_id": "AAAAAAGiWNopA5zx/Po=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNoo/px5ViY="
-															},
-															"model": {
-																"$ref": "n4oY8fzVRsqgbbQX"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 45,
-															"top": 861,
-															"width": 621.34375,
-															"height": 13,
-															"underline": true,
-															"text": "-ESPERA_ENTRE_PEDIDOS_MS: long {readOnly}",
-															"horizontalAlignment": 0
-														},
-														{
-															"_type": "UMLAttributeView",
 															"_id": "AAAAAAGiWNopA5z07AI=",
 															"_parent": {
 																"$ref": "AAAAAAGiWNoo/px5ViY="
@@ -101665,24 +99303,6 @@
 															"width": 621.34375,
 															"height": 13,
 															"text": "-hiloUI: Executor {readOnly}",
-															"horizontalAlignment": 0
-														},
-														{
-															"_type": "UMLAttributeView",
-															"_id": "AAAAAAGiWNopA5z3KCU=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNoo/px5ViY="
-															},
-															"model": {
-																"$ref": "arjjKY3ST6ipVPJz"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 45,
-															"top": 891,
-															"width": 621.34375,
-															"height": 13,
-															"text": "-intervaloSincronizacionMs: long {readOnly}",
 															"horizontalAlignment": 0
 														},
 														{
@@ -101719,60 +99339,6 @@
 															"width": 621.34375,
 															"height": 13,
 															"text": "-adelantados: SortedMap<Long, String>[*] {readOnly}",
-															"horizontalAlignment": 0
-														},
-														{
-															"_type": "UMLAttributeView",
-															"_id": "AAAAAAGiWNopA50AtDg=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNoo/px5ViY="
-															},
-															"model": {
-																"$ref": "2KdhoAlVQ+ejAvES"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 45,
-															"top": 936,
-															"width": 621.34375,
-															"height": 13,
-															"text": "-ultimoPedido: long",
-															"horizontalAlignment": 0
-														},
-														{
-															"_type": "UMLAttributeView",
-															"_id": "AAAAAAGiWNopA50DHc8=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNoo/px5ViY="
-															},
-															"model": {
-																"$ref": "bjgWQtYBQz6Zy7ZY"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 45,
-															"top": 951,
-															"width": 621.34375,
-															"height": 13,
-															"text": "-aplicando: boolean",
-															"horizontalAlignment": 0
-														},
-														{
-															"_type": "UMLAttributeView",
-															"_id": "AAAAAAGiWNopA50GG9I=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNoo/px5ViY="
-															},
-															"model": {
-																"$ref": "jiVFDpuERCumRRY9"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 45,
-															"top": 966,
-															"width": 621.34375,
-															"height": 13,
-															"text": "-reloj: ScheduledExecutorService",
 															"horizontalAlignment": 0
 														}
 													],
@@ -101827,24 +99393,6 @@
 															"width": 621.34375,
 															"height": 13,
 															"text": "+recibir(topico: Topicos, mensaje: String)",
-															"horizontalAlignment": 0
-														},
-														{
-															"_type": "UMLOperationView",
-															"_id": "AAAAAAGiWNopA50PlN0=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNoo/px6idA="
-															},
-															"model": {
-																"$ref": "YsqcCSPARDyv/lPq"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 45,
-															"top": 1019,
-															"width": 621.34375,
-															"height": 13,
-															"text": "+detener()",
 															"horizontalAlignment": 0
 														},
 														{
@@ -101917,24 +99465,6 @@
 															"width": 621.34375,
 															"height": 13,
 															"text": "-aplicar(evento: String)",
-															"horizontalAlignment": 0
-														},
-														{
-															"_type": "UMLOperationView",
-															"_id": "AAAAAAGiWNopA50ecek=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNoo/px6idA="
-															},
-															"model": {
-																"$ref": "HpsxWv/FTuWbVUY1"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 45,
-															"top": 1094,
-															"width": 621.34375,
-															"height": 13,
-															"text": "+getEsperado(): long",
 															"horizontalAlignment": 0
 														}
 													],
@@ -102281,289 +99811,6 @@
 											},
 											"headQualifiersCompartment": {
 												"$ref": "AAAAAAGiWNoo/pyIPpQ="
-											}
-										},
-										{
-											"_type": "UMLAssociationView",
-											"_id": "AAAAAAGiWNoo/pyJLzQ=",
-											"_parent": {
-												"$ref": "wOWevAhWRv+DYz4o"
-											},
-											"model": {
-												"$ref": "bkUiJJZGR22gyZRT"
-											},
-											"subViews": [
-												{
-													"_type": "EdgeLabelView",
-													"_id": "AAAAAAGiWNoo/pyKdJI=",
-													"_parent": {
-														"$ref": "AAAAAAGiWNoo/pyJLzQ="
-													},
-													"model": {
-														"$ref": "bkUiJJZGR22gyZRT"
-													},
-													"visible": false,
-													"font": "Arial;13;0",
-													"parentStyle": false,
-													"left": 351,
-													"top": 1195,
-													"height": 13,
-													"alpha": 1.5707963267948966,
-													"distance": 15,
-													"hostEdge": {
-														"$ref": "AAAAAAGiWNoo/pyJLzQ="
-													},
-													"edgePosition": 1
-												},
-												{
-													"_type": "EdgeLabelView",
-													"_id": "AAAAAAGiWNoo/pyLdHY=",
-													"_parent": {
-														"$ref": "AAAAAAGiWNoo/pyJLzQ="
-													},
-													"model": {
-														"$ref": "bkUiJJZGR22gyZRT"
-													},
-													"visible": null,
-													"font": "Arial;13;0",
-													"parentStyle": false,
-													"left": 336,
-													"top": 1195,
-													"height": 13,
-													"alpha": 1.5707963267948966,
-													"distance": 30,
-													"hostEdge": {
-														"$ref": "AAAAAAGiWNoo/pyJLzQ="
-													},
-													"edgePosition": 1
-												},
-												{
-													"_type": "EdgeLabelView",
-													"_id": "AAAAAAGiWNoo/pyMHf8=",
-													"_parent": {
-														"$ref": "AAAAAAGiWNoo/pyJLzQ="
-													},
-													"model": {
-														"$ref": "bkUiJJZGR22gyZRT"
-													},
-													"visible": false,
-													"font": "Arial;13;0",
-													"parentStyle": false,
-													"left": 380,
-													"top": 1196,
-													"height": 13,
-													"alpha": -1.5707963267948966,
-													"distance": 15,
-													"hostEdge": {
-														"$ref": "AAAAAAGiWNoo/pyJLzQ="
-													},
-													"edgePosition": 1
-												},
-												{
-													"_type": "EdgeLabelView",
-													"_id": "AAAAAAGiWNoo/pyNf0k=",
-													"_parent": {
-														"$ref": "AAAAAAGiWNoo/pyJLzQ="
-													},
-													"model": {
-														"$ref": "BlJ0gXbRTgal1clp"
-													},
-													"visible": false,
-													"font": "Arial;13;0",
-													"parentStyle": false,
-													"left": 686,
-													"top": 1210,
-													"height": 13,
-													"alpha": 0.5235987755982988,
-													"distance": 30,
-													"hostEdge": {
-														"$ref": "AAAAAAGiWNoo/pyJLzQ="
-													},
-													"edgePosition": 2
-												},
-												{
-													"_type": "EdgeLabelView",
-													"_id": "AAAAAAGiWNoo/pyODew=",
-													"_parent": {
-														"$ref": "AAAAAAGiWNoo/pyJLzQ="
-													},
-													"model": {
-														"$ref": "BlJ0gXbRTgal1clp"
-													},
-													"visible": false,
-													"font": "Arial;13;0",
-													"parentStyle": false,
-													"left": 683,
-													"top": 1224,
-													"height": 13,
-													"alpha": 0.7853981633974483,
-													"distance": 40,
-													"hostEdge": {
-														"$ref": "AAAAAAGiWNoo/pyJLzQ="
-													},
-													"edgePosition": 2
-												},
-												{
-													"_type": "EdgeLabelView",
-													"_id": "AAAAAAGiWNoo/pyP0mE=",
-													"_parent": {
-														"$ref": "AAAAAAGiWNoo/pyJLzQ="
-													},
-													"model": {
-														"$ref": "BlJ0gXbRTgal1clp"
-													},
-													"visible": false,
-													"font": "Arial;13;0",
-													"parentStyle": false,
-													"left": 690,
-													"top": 1183,
-													"height": 13,
-													"alpha": -0.5235987755982988,
-													"distance": 25,
-													"hostEdge": {
-														"$ref": "AAAAAAGiWNoo/pyJLzQ="
-													},
-													"edgePosition": 2
-												},
-												{
-													"_type": "EdgeLabelView",
-													"_id": "AAAAAAGiWNoo/pyQbBs=",
-													"_parent": {
-														"$ref": "AAAAAAGiWNoo/pyJLzQ="
-													},
-													"model": {
-														"$ref": "BRVgHwRwQzSX6DnC"
-													},
-													"font": "Arial;13;0",
-													"parentStyle": false,
-													"left": 323,
-													"top": 1131,
-													"width": 57.08447265625,
-													"height": 13,
-													"alpha": -0.5235987755982988,
-													"distance": 30,
-													"hostEdge": {
-														"$ref": "AAAAAAGiWNoo/pyJLzQ="
-													},
-													"text": "-aplicador"
-												},
-												{
-													"_type": "EdgeLabelView",
-													"_id": "AAAAAAGiWNoo/pyRiVU=",
-													"_parent": {
-														"$ref": "AAAAAAGiWNoo/pyJLzQ="
-													},
-													"model": {
-														"$ref": "BRVgHwRwQzSX6DnC"
-													},
-													"visible": false,
-													"font": "Arial;13;0",
-													"parentStyle": false,
-													"left": 337,
-													"top": 1134,
-													"height": 13,
-													"alpha": -0.7853981633974483,
-													"distance": 40,
-													"hostEdge": {
-														"$ref": "AAAAAAGiWNoo/pyJLzQ="
-													}
-												},
-												{
-													"_type": "EdgeLabelView",
-													"_id": "AAAAAAGiWNoo/pySWFA=",
-													"_parent": {
-														"$ref": "AAAAAAGiWNoo/pyJLzQ="
-													},
-													"model": {
-														"$ref": "BRVgHwRwQzSX6DnC"
-													},
-													"font": "Arial;13;0",
-													"parentStyle": false,
-													"left": 375,
-													"top": 1127,
-													"width": 7.22998046875,
-													"height": 13,
-													"alpha": 0.5235987755982988,
-													"distance": 25,
-													"hostEdge": {
-														"$ref": "AAAAAAGiWNoo/pyJLzQ="
-													},
-													"text": "1"
-												},
-												{
-													"_type": "UMLQualifierCompartmentView",
-													"_id": "AAAAAAGiWNoo/pyTWIY=",
-													"_parent": {
-														"$ref": "AAAAAAGiWNoo/pyJLzQ="
-													},
-													"model": {
-														"$ref": "BlJ0gXbRTgal1clp"
-													},
-													"visible": false,
-													"font": "Arial;13;0",
-													"parentStyle": true,
-													"width": 10,
-													"height": 10
-												},
-												{
-													"_type": "UMLQualifierCompartmentView",
-													"_id": "AAAAAAGiWNoo/pyUlJc=",
-													"_parent": {
-														"$ref": "AAAAAAGiWNoo/pyJLzQ="
-													},
-													"model": {
-														"$ref": "BRVgHwRwQzSX6DnC"
-													},
-													"visible": false,
-													"font": "Arial;13;0",
-													"parentStyle": true,
-													"width": 10,
-													"height": 10
-												}
-											],
-											"font": "Arial;13;0",
-											"parentStyle": false,
-											"head": {
-												"$ref": "AAAAAAGiWNoo/pxzGdA="
-											},
-											"tail": {
-												"$ref": "AAAAAAGiWNoo7ZoulxU="
-											},
-											"points": "712:1202;366:1202;366:1112",
-											"showVisibility": true,
-											"nameLabel": {
-												"$ref": "AAAAAAGiWNoo/pyKdJI="
-											},
-											"stereotypeLabel": {
-												"$ref": "AAAAAAGiWNoo/pyLdHY="
-											},
-											"propertyLabel": {
-												"$ref": "AAAAAAGiWNoo/pyMHf8="
-											},
-											"showEndOrder": "hide",
-											"tailRoleNameLabel": {
-												"$ref": "AAAAAAGiWNoo/pyNf0k="
-											},
-											"tailPropertyLabel": {
-												"$ref": "AAAAAAGiWNoo/pyODew="
-											},
-											"tailMultiplicityLabel": {
-												"$ref": "AAAAAAGiWNoo/pyP0mE="
-											},
-											"headRoleNameLabel": {
-												"$ref": "AAAAAAGiWNoo/pyQbBs="
-											},
-											"headPropertyLabel": {
-												"$ref": "AAAAAAGiWNoo/pyRiVU="
-											},
-											"headMultiplicityLabel": {
-												"$ref": "AAAAAAGiWNoo/pySWFA="
-											},
-											"tailQualifiersCompartment": {
-												"$ref": "AAAAAAGiWNoo/pyTWIY="
-											},
-											"headQualifiersCompartment": {
-												"$ref": "AAAAAAGiWNoo/pyUlJc="
 											}
 										}
 									]
@@ -168283,116 +165530,8 @@
 												"$ref": "GA+UA4PfRQeminme"
 											},
 											"name": "JsonMinimo",
-											"documentation": "Lo poco de JSON que necesita el Broker, para objetos planos como los que usan los nodos:\nleer un campo de texto y agregar uno al principio. Así el Broker no depende del código del juego.\n\nagregar pone el campo al principio y extraer lee la primera vez que aparece.\nPor eso se lee el \"remitente\" que puso el Broker aunque el que publicó haya puesto otro.",
+											"documentation": "Lo poco de JSON que necesita el Broker: leer un campo y agregar otro (usa Gson).",
 											"operations": [
-												{
-													"_type": "UMLOperation",
-													"_id": "3tgP6YGGTvqUFRjl",
-													"_parent": {
-														"$ref": "t1zYG4G8RyOEwqHl"
-													},
-													"name": "escapar",
-													"visibility": "private",
-													"isStatic": true,
-													"parameters": [
-														{
-															"_type": "UMLParameter",
-															"_id": "19c19h0bSpuQHm79",
-															"_parent": {
-																"$ref": "3tgP6YGGTvqUFRjl"
-															},
-															"name": "texto",
-															"type": "String"
-														},
-														{
-															"_type": "UMLParameter",
-															"_id": "GIec3QEfSZaB7oEk",
-															"_parent": {
-																"$ref": "3tgP6YGGTvqUFRjl"
-															},
-															"type": "String",
-															"direction": "return"
-														}
-													]
-												},
-												{
-													"_type": "UMLOperation",
-													"_id": "GrVYCRplRx65JQ2V",
-													"_parent": {
-														"$ref": "t1zYG4G8RyOEwqHl"
-													},
-													"name": "leerTexto",
-													"visibility": "private",
-													"isStatic": true,
-													"parameters": [
-														{
-															"_type": "UMLParameter",
-															"_id": "xGaEwPytTsyDtg/W",
-															"_parent": {
-																"$ref": "GrVYCRplRx65JQ2V"
-															},
-															"name": "json",
-															"type": "String"
-														},
-														{
-															"_type": "UMLParameter",
-															"_id": "4nTRNAE8T860XL19",
-															"_parent": {
-																"$ref": "GrVYCRplRx65JQ2V"
-															},
-															"name": "i",
-															"type": "int"
-														},
-														{
-															"_type": "UMLParameter",
-															"_id": "l3joK6wxTpShVw0d",
-															"_parent": {
-																"$ref": "GrVYCRplRx65JQ2V"
-															},
-															"type": "String",
-															"direction": "return"
-														}
-													]
-												},
-												{
-													"_type": "UMLOperation",
-													"_id": "s5Xk8m1cSJqKH6i1",
-													"_parent": {
-														"$ref": "t1zYG4G8RyOEwqHl"
-													},
-													"name": "finValor",
-													"visibility": "private",
-													"isStatic": true,
-													"parameters": [
-														{
-															"_type": "UMLParameter",
-															"_id": "V9CAEAOhTYuUNqBh",
-															"_parent": {
-																"$ref": "s5Xk8m1cSJqKH6i1"
-															},
-															"name": "json",
-															"type": "String"
-														},
-														{
-															"_type": "UMLParameter",
-															"_id": "65BE4eELR52NZnJA",
-															"_parent": {
-																"$ref": "s5Xk8m1cSJqKH6i1"
-															},
-															"name": "i",
-															"type": "int"
-														},
-														{
-															"_type": "UMLParameter",
-															"_id": "NyrrPNVEQZKs3s/z",
-															"_parent": {
-																"$ref": "s5Xk8m1cSJqKH6i1"
-															},
-															"type": "int",
-															"direction": "return"
-														}
-													]
-												},
 												{
 													"_type": "UMLOperation",
 													"_id": "W7HgPzY5R0iniFJX",
@@ -168427,84 +165566,6 @@
 																"$ref": "W7HgPzY5R0iniFJX"
 															},
 															"type": "String",
-															"direction": "return"
-														}
-													]
-												},
-												{
-													"_type": "UMLOperation",
-													"_id": "tq0SVawPQDqThNxa",
-													"_parent": {
-														"$ref": "t1zYG4G8RyOEwqHl"
-													},
-													"name": "saltarEspacios",
-													"visibility": "private",
-													"isStatic": true,
-													"parameters": [
-														{
-															"_type": "UMLParameter",
-															"_id": "Fqo24R1ITamXRwFt",
-															"_parent": {
-																"$ref": "tq0SVawPQDqThNxa"
-															},
-															"name": "json",
-															"type": "String"
-														},
-														{
-															"_type": "UMLParameter",
-															"_id": "67Tia4pMS66U6SFl",
-															"_parent": {
-																"$ref": "tq0SVawPQDqThNxa"
-															},
-															"name": "i",
-															"type": "int"
-														},
-														{
-															"_type": "UMLParameter",
-															"_id": "5+pzwwNtSGOOOKY8",
-															"_parent": {
-																"$ref": "tq0SVawPQDqThNxa"
-															},
-															"type": "int",
-															"direction": "return"
-														}
-													]
-												},
-												{
-													"_type": "UMLOperation",
-													"_id": "ZQlCpz9LTVqT4GzR",
-													"_parent": {
-														"$ref": "t1zYG4G8RyOEwqHl"
-													},
-													"name": "finTexto",
-													"visibility": "private",
-													"isStatic": true,
-													"parameters": [
-														{
-															"_type": "UMLParameter",
-															"_id": "/4VyEEo5SJ28Htoq",
-															"_parent": {
-																"$ref": "ZQlCpz9LTVqT4GzR"
-															},
-															"name": "json",
-															"type": "String"
-														},
-														{
-															"_type": "UMLParameter",
-															"_id": "/ppkbhuoR8WOko1S",
-															"_parent": {
-																"$ref": "ZQlCpz9LTVqT4GzR"
-															},
-															"name": "i",
-															"type": "int"
-														},
-														{
-															"_type": "UMLParameter",
-															"_id": "j+XBBC2hQsekY/aM",
-															"_parent": {
-																"$ref": "ZQlCpz9LTVqT4GzR"
-															},
-															"type": "int",
 															"direction": "return"
 														}
 													]
@@ -168565,7 +165626,7 @@
 												"$ref": "GA+UA4PfRQeminme"
 											},
 											"name": "OperacionBroker",
-											"documentation": "Lo que un nodo le puede pedir al Broker. No hay operación para crear tópicos: los crea el\nEnsambladorBroker al arrancar y ningún otro nodo puede hacerlo.",
+											"documentation": "Lo que un nodo le puede pedir al Broker.",
 											"literals": [
 												{
 													"_type": "UMLEnumerationLiteral",
@@ -168989,63 +166050,6 @@
 															"subViews": [
 																{
 																	"_type": "UMLOperationView",
-																	"_id": "AAAAAAGiWNomS4KdZpU=",
-																	"_parent": {
-																		"$ref": "AAAAAAGiWNomSoJ+W7E="
-																	},
-																	"model": {
-																		"$ref": "3tgP6YGGTvqUFRjl"
-																	},
-																	"font": "Arial;13;0",
-																	"parentStyle": true,
-																	"left": 453,
-																	"top": 144,
-																	"width": 332.2841796875,
-																	"height": 13,
-																	"underline": true,
-																	"text": "-escapar(texto: String): String",
-																	"horizontalAlignment": 0
-																},
-																{
-																	"_type": "UMLOperationView",
-																	"_id": "AAAAAAGiWNomS4KgkXg=",
-																	"_parent": {
-																		"$ref": "AAAAAAGiWNomSoJ+W7E="
-																	},
-																	"model": {
-																		"$ref": "GrVYCRplRx65JQ2V"
-																	},
-																	"font": "Arial;13;0",
-																	"parentStyle": true,
-																	"left": 453,
-																	"top": 159,
-																	"width": 332.2841796875,
-																	"height": 13,
-																	"underline": true,
-																	"text": "-leerTexto(json: String, i: int): String",
-																	"horizontalAlignment": 0
-																},
-																{
-																	"_type": "UMLOperationView",
-																	"_id": "AAAAAAGiWNomS4Kje9E=",
-																	"_parent": {
-																		"$ref": "AAAAAAGiWNomSoJ+W7E="
-																	},
-																	"model": {
-																		"$ref": "s5Xk8m1cSJqKH6i1"
-																	},
-																	"font": "Arial;13;0",
-																	"parentStyle": true,
-																	"left": 453,
-																	"top": 174,
-																	"width": 332.2841796875,
-																	"height": 13,
-																	"underline": true,
-																	"text": "-finValor(json: String, i: int): int",
-																	"horizontalAlignment": 0
-																},
-																{
-																	"_type": "UMLOperationView",
 																	"_id": "AAAAAAGiWNomS4Kmyf4=",
 																	"_parent": {
 																		"$ref": "AAAAAAGiWNomSoJ+W7E="
@@ -169061,44 +166065,6 @@
 																	"height": 13,
 																	"underline": true,
 																	"text": "+extraer(json: String, campo: String): String",
-																	"horizontalAlignment": 0
-																},
-																{
-																	"_type": "UMLOperationView",
-																	"_id": "AAAAAAGiWNomS4KpiBo=",
-																	"_parent": {
-																		"$ref": "AAAAAAGiWNomSoJ+W7E="
-																	},
-																	"model": {
-																		"$ref": "tq0SVawPQDqThNxa"
-																	},
-																	"font": "Arial;13;0",
-																	"parentStyle": true,
-																	"left": 453,
-																	"top": 204,
-																	"width": 332.2841796875,
-																	"height": 13,
-																	"underline": true,
-																	"text": "-saltarEspacios(json: String, i: int): int",
-																	"horizontalAlignment": 0
-																},
-																{
-																	"_type": "UMLOperationView",
-																	"_id": "AAAAAAGiWNomS4KsXpo=",
-																	"_parent": {
-																		"$ref": "AAAAAAGiWNomSoJ+W7E="
-																	},
-																	"model": {
-																		"$ref": "ZQlCpz9LTVqT4GzR"
-																	},
-																	"font": "Arial;13;0",
-																	"parentStyle": true,
-																	"left": 453,
-																	"top": 219,
-																	"width": 332.2841796875,
-																	"height": 13,
-																	"underline": true,
-																	"text": "-finTexto(json: String, i: int): int",
 																	"horizontalAlignment": 0
 																},
 																{
@@ -169561,7 +166527,7 @@
 													}
 												}
 											],
-											"documentation": "Reenvía mensajes según su tópico. No tiene tópicos escritos en el código (los crea el\nEnsambladorBroker con crearTopico) y no le importa el contenido del juego.\n\nQué hace con lo que llega por Mensajería:\n- SUSCRIBIR / DESUSCRIBIR: actualiza la tabla con el buzón que lo mandó.\n- PUBLICAR: agrega el \"remitente\" (el buzón que lo mandó, porque al reenviar el sobre dice\n  BROKER) y lo reenvía. Si trae \"destinatario\" solo va a ese buzón; si no, a todos los\n  suscritos del tópico.\nSi el tópico no existe o la operación es desconocida, el mensaje se descarta y se anota en el log.\n\nCuando el Directorio da de baja un buzón, se quita de todas las suscripciones.",
+											"documentation": "Reenvía mensajes según su tópico.",
 											"attributes": [
 												{
 													"_type": "UMLAttribute",
@@ -169584,7 +166550,6 @@
 														"$ref": "MjBx6JW2QIWihwcY"
 													},
 													"name": "Broker",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -169755,7 +166720,7 @@
 												"$ref": "QvgsnC96SuGZUCbl"
 											},
 											"name": "TablaSuscripciones",
-											"documentation": "Guarda qué buzones están suscritos a cada tópico. Los tópicos los crea el Broker cuando se lo\npide su ensamblador (crearTopico). Se puede usar desde varios hilos.",
+											"documentation": "Guarda qué buzones están suscritos a cada tópico. Solo la usa el Broker, que ya está sincronizado.",
 											"attributes": [
 												{
 													"_type": "UMLAttribute",
@@ -169771,15 +166736,6 @@
 												}
 											],
 											"operations": [
-												{
-													"_type": "UMLOperation",
-													"_id": "lpR7lKy+TMK99+eN",
-													"_parent": {
-														"$ref": "SSu6ftRpTj+QJJ2X"
-													},
-													"name": "TablaSuscripciones",
-													"stereotype": "create"
-												},
 												{
 													"_type": "UMLOperation",
 													"_id": "uwYiypZNTUWRd/1f",
@@ -169805,15 +166761,6 @@
 															},
 															"name": "buzon",
 															"type": "String"
-														},
-														{
-															"_type": "UMLParameter",
-															"_id": "4KqtE9GYR+2Qm1Ow",
-															"_parent": {
-																"$ref": "uwYiypZNTUWRd/1f"
-															},
-															"type": "boolean",
-															"direction": "return"
 														}
 													]
 												},
@@ -170470,24 +167417,6 @@
 																"$ref": "SSu6ftRpTj+QJJ2X"
 															},
 															"subViews": [
-																{
-																	"_type": "UMLOperationView",
-																	"_id": "AAAAAAGiWNomm4N0VdQ=",
-																	"_parent": {
-																		"$ref": "AAAAAAGiWNommYMv53M="
-																	},
-																	"model": {
-																		"$ref": "lpR7lKy+TMK99+eN"
-																	},
-																	"font": "Arial;13;0",
-																	"parentStyle": true,
-																	"left": 45,
-																	"top": 110.5,
-																	"width": 301.97412109375,
-																	"height": 13,
-																	"text": "«create»+TablaSuscripciones()",
-																	"horizontalAlignment": 0
-																},
 																{
 																	"_type": "UMLOperationView",
 																	"_id": "AAAAAAGiWNomm4N3628=",
@@ -172230,8 +169159,7 @@
 										"$ref": "RHcvu9FbSOOXvoM0"
 									},
 									"name": "ConfiguracionBroker",
-									"documentation": "Dónde escucha el Broker y dónde está el Directorio Central. Se lee de broker.config, igual que\nlos demás nodos: nodo.ip, nodo.puerto, directorio.ip, directorio.puerto.",
-									"stereotype": "record",
+									"documentation": "Lee broker.config: dónde escucha el Broker y dónde está el Directorio Central.",
 									"attributes": [
 										{
 											"_type": "UMLAttribute",
@@ -172241,7 +169169,8 @@
 											},
 											"name": "ipLocal",
 											"type": "String",
-											"isReadOnly": true
+											"isReadOnly": true,
+											"visibility": "private"
 										},
 										{
 											"_type": "UMLAttribute",
@@ -172251,7 +169180,8 @@
 											},
 											"name": "puertoLocal",
 											"type": "int",
-											"isReadOnly": true
+											"isReadOnly": true,
+											"visibility": "private"
 										},
 										{
 											"_type": "UMLAttribute",
@@ -172261,7 +169191,8 @@
 											},
 											"name": "ipDirectorio",
 											"type": "String",
-											"isReadOnly": true
+											"isReadOnly": true,
+											"visibility": "private"
 										},
 										{
 											"_type": "UMLAttribute",
@@ -172271,7 +169202,8 @@
 											},
 											"name": "puertoDirectorio",
 											"type": "int",
-											"isReadOnly": true
+											"isReadOnly": true,
+											"visibility": "private"
 										},
 										{
 											"_type": "UMLAttribute",
@@ -172293,122 +169225,15 @@
 												"$ref": "W4ZepMqUS9+0FIyP"
 											},
 											"name": "ConfiguracionBroker",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
-													"_id": "kvnZI67QRsyb8g6R",
+													"_id": "8BgAzsRjDw9XZ9Jg",
 													"_parent": {
 														"$ref": "u8lbAgUiTa2XOmH9"
-													},
-													"name": "ipLocal",
-													"type": "String"
-												},
-												{
-													"_type": "UMLParameter",
-													"_id": "aBCj+PFxSSewMTVS",
-													"_parent": {
-														"$ref": "u8lbAgUiTa2XOmH9"
-													},
-													"name": "puertoLocal",
-													"type": "int"
-												},
-												{
-													"_type": "UMLParameter",
-													"_id": "25IUXLJQSF+Tvm/U",
-													"_parent": {
-														"$ref": "u8lbAgUiTa2XOmH9"
-													},
-													"name": "ipDirectorio",
-													"type": "String"
-												},
-												{
-													"_type": "UMLParameter",
-													"_id": "kYOW/ZaxQPin1Os5",
-													"_parent": {
-														"$ref": "u8lbAgUiTa2XOmH9"
-													},
-													"name": "puertoDirectorio",
-													"type": "int"
-												}
-											]
-										},
-										{
-											"_type": "UMLOperation",
-											"_id": "jb0NXH+ZQieBy8Ft",
-											"_parent": {
-												"$ref": "W4ZepMqUS9+0FIyP"
-											},
-											"name": "texto",
-											"visibility": "private",
-											"isStatic": true,
-											"parameters": [
-												{
-													"_type": "UMLParameter",
-													"_id": "LyPerr7iTg+W1a3e",
-													"_parent": {
-														"$ref": "jb0NXH+ZQieBy8Ft"
-													},
-													"name": "p",
-													"type": "Properties"
-												},
-												{
-													"_type": "UMLParameter",
-													"_id": "O/Ak7YtFTDacsH3u",
-													"_parent": {
-														"$ref": "jb0NXH+ZQieBy8Ft"
 													},
 													"name": "ruta",
 													"type": "String"
-												},
-												{
-													"_type": "UMLParameter",
-													"_id": "CjXXJDXzRkuhZqmA",
-													"_parent": {
-														"$ref": "jb0NXH+ZQieBy8Ft"
-													},
-													"name": "clave",
-													"type": "String"
-												},
-												{
-													"_type": "UMLParameter",
-													"_id": "R+ToGzaJS36Joh41",
-													"_parent": {
-														"$ref": "jb0NXH+ZQieBy8Ft"
-													},
-													"type": "String",
-													"direction": "return"
-												}
-											]
-										},
-										{
-											"_type": "UMLOperation",
-											"_id": "alPvEgO/T/uSaodc",
-											"_parent": {
-												"$ref": "W4ZepMqUS9+0FIyP"
-											},
-											"name": "leer",
-											"isStatic": true,
-											"parameters": [
-												{
-													"_type": "UMLParameter",
-													"_id": "ffAjGlviQDOqDKCg",
-													"_parent": {
-														"$ref": "alPvEgO/T/uSaodc"
-													},
-													"name": "ruta",
-													"type": "String"
-												},
-												{
-													"_type": "UMLParameter",
-													"_id": "zIKmalbXRduHFOB5",
-													"_parent": {
-														"$ref": "alPvEgO/T/uSaodc"
-													},
-													"type": {
-														"$ref": "W4ZepMqUS9+0FIyP"
-													},
-													"direction": "return"
 												}
 											]
 										},
@@ -172444,46 +169269,36 @@
 										},
 										{
 											"_type": "UMLOperation",
-											"_id": "V6/fsIRASH65kEJi",
+											"_id": "gJSA9IV4ZGEOazOw",
 											"_parent": {
 												"$ref": "W4ZepMqUS9+0FIyP"
 											},
-											"name": "entero",
-											"visibility": "private",
-											"isStatic": true,
+											"name": "getIpLocal",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
-													"_id": "NPyMIKueQFKP49hJ",
+													"_id": "NPKPQNJ2/EYu6qsk",
 													"_parent": {
-														"$ref": "V6/fsIRASH65kEJi"
+														"$ref": "gJSA9IV4ZGEOazOw"
 													},
-													"name": "p",
-													"type": "Properties"
-												},
+													"type": "String",
+													"direction": "return"
+												}
+											]
+										},
+										{
+											"_type": "UMLOperation",
+											"_id": "ACeBn/0iJlzY6z5i",
+											"_parent": {
+												"$ref": "W4ZepMqUS9+0FIyP"
+											},
+											"name": "getPuertoLocal",
+											"parameters": [
 												{
 													"_type": "UMLParameter",
-													"_id": "0KwxeZ1JTBSDh/m8",
+													"_id": "1zzBF/7ZN+po3LEU",
 													"_parent": {
-														"$ref": "V6/fsIRASH65kEJi"
-													},
-													"name": "ruta",
-													"type": "String"
-												},
-												{
-													"_type": "UMLParameter",
-													"_id": "I/VOApBETryE4GmN",
-													"_parent": {
-														"$ref": "V6/fsIRASH65kEJi"
-													},
-													"name": "clave",
-													"type": "String"
-												},
-												{
-													"_type": "UMLParameter",
-													"_id": "gXqp4tdFSOK5+vzj",
-													"_parent": {
-														"$ref": "V6/fsIRASH65kEJi"
+														"$ref": "ACeBn/0iJlzY6z5i"
 													},
 													"type": "int",
 													"direction": "return"
@@ -172563,7 +169378,7 @@
 											}
 										}
 									],
-									"documentation": "Arma el nodo del Broker. Es el único lugar donde se definen los tópicos: se crean antes de\nactivar el buzón, así ya existen cuando los demás nodos se suscriben.",
+									"documentation": "Arma el nodo del Broker.",
 									"attributes": [
 										{
 											"_type": "UMLAttribute",
@@ -172597,7 +169412,6 @@
 												"$ref": "2mTkk1HsQbiWL+Ve"
 											},
 											"name": "EnsambladorBroker",
-											"stereotype": "create",
 											"parameters": [
 												{
 													"_type": "UMLParameter",
@@ -172650,7 +169464,7 @@
 										"$ref": "RHcvu9FbSOOXvoM0"
 									},
 									"name": "MainBroker",
-									"documentation": "Inicia el nodo del Broker. Antes hay que iniciar el Directorio Central.\n\nUso: MainBroker [archivo.config]\nSi no se indica, se usa config/broker.config.",
+									"documentation": "Inicia el nodo del Broker. Antes hay que iniciar el Directorio Central.",
 									"operations": [
 										{
 											"_type": "UMLOperation",
@@ -172658,8 +169472,7 @@
 											"_parent": {
 												"$ref": "nb1sxDTzTjWKqEbc"
 											},
-											"name": "MainBroker",
-											"stereotype": "create"
+											"name": "MainBroker"
 										},
 										{
 											"_type": "UMLOperation",
@@ -172936,44 +169749,6 @@
 														},
 														{
 															"_type": "UMLOperationView",
-															"_id": "AAAAAAGiWNomHICtjvQ=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNomG4B8vc0="
-															},
-															"model": {
-																"$ref": "jb0NXH+ZQieBy8Ft"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 45,
-															"top": 184.5,
-															"width": 599.65380859375,
-															"height": 13,
-															"underline": true,
-															"text": "-texto(p: Properties, ruta: String, clave: String): String",
-															"horizontalAlignment": 0
-														},
-														{
-															"_type": "UMLOperationView",
-															"_id": "AAAAAAGiWNomHICwpr4=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNomG4B8vc0="
-															},
-															"model": {
-																"$ref": "alPvEgO/T/uSaodc"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 45,
-															"top": 199.5,
-															"width": 599.65380859375,
-															"height": 13,
-															"underline": true,
-															"text": "+leer(ruta: String): ConfiguracionBroker",
-															"horizontalAlignment": 0
-														},
-														{
-															"_type": "UMLOperationView",
 															"_id": "AAAAAAGiWNomHICzjhk=",
 															"_parent": {
 																"$ref": "AAAAAAGiWNomG4B8vc0="
@@ -172988,25 +169763,6 @@
 															"width": 599.65380859375,
 															"height": 13,
 															"text": "+paraMensajeria(nombreBuzon: String): ConfiguracionMensajeria",
-															"horizontalAlignment": 0
-														},
-														{
-															"_type": "UMLOperationView",
-															"_id": "AAAAAAGiWNomHIC2Uq8=",
-															"_parent": {
-																"$ref": "AAAAAAGiWNomG4B8vc0="
-															},
-															"model": {
-																"$ref": "V6/fsIRASH65kEJi"
-															},
-															"font": "Arial;13;0",
-															"parentStyle": true,
-															"left": 45,
-															"top": 229.5,
-															"width": 599.65380859375,
-															"height": 13,
-															"underline": true,
-															"text": "-entero(p: Properties, ruta: String, clave: String): int",
 															"horizontalAlignment": 0
 														}
 													],
@@ -174783,8 +171539,7 @@
 													"_parent": {
 														"$ref": "41YvLtMwRku5Hnge"
 													},
-													"name": "ColaMensajes",
-													"stereotype": "create"
+													"name": "ColaMensajes"
 												},
 												{
 													"_type": "UMLOperation",
@@ -178294,8 +175049,7 @@
 													"_parent": {
 														"$ref": "Ol2qgziMRCyKAtLk"
 													},
-													"name": "DirectorioLocal",
-													"stereotype": "create"
+													"name": "DirectorioLocal"
 												},
 												{
 													"_type": "UMLOperation",
@@ -180739,7 +177493,6 @@
 														"$ref": "8G5SeEplSFCFQh3U"
 													},
 													"name": "Administrador",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -180936,8 +177689,7 @@
 													"_parent": {
 														"$ref": "wDpZ/kPqRf2AJy87"
 													},
-													"name": "BuzonCliente",
-													"stereotype": "create"
+													"name": "BuzonCliente"
 												},
 												{
 													"_type": "UMLOperation",
@@ -181153,7 +177905,6 @@
 														"$ref": "LbsTGFaTR9icE7lu"
 													},
 													"name": "Handler",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -181302,7 +178053,6 @@
 														"$ref": "QABjIdVpSZ2SwqKF"
 													},
 													"name": "ReceptorMensajes",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -189030,7 +185780,6 @@
 														"$ref": "LM3aeq5wR96oMuHG"
 													},
 													"name": "DireccionFisica",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -189220,7 +185969,6 @@
 														"$ref": "z4PNDe88S6+FpvxR"
 													},
 													"name": "EntradaDirectorio",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -189926,7 +186674,6 @@
 														"$ref": "NtgDgMtcQeS4CW6H"
 													},
 													"name": "Mensaje",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -190026,7 +186773,6 @@
 														"$ref": "NtgDgMtcQeS4CW6H"
 													},
 													"name": "Mensaje",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -194863,7 +191609,6 @@
 														"$ref": "RAdetdn/SDW06IuZ"
 													},
 													"name": "Buzon",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -195081,7 +191826,6 @@
 														"$ref": "nXOcdbqVSLScaflL"
 													},
 													"name": "Dispatcher",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -195269,7 +192013,6 @@
 														"$ref": "D0VMFlNVQQ2F69V8"
 													},
 													"name": "DispatcherConTimeout",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -195469,7 +192212,6 @@
 														"$ref": "WOYLGbtTRT6Ic/VI"
 													},
 													"name": "PingAlive",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -195692,7 +192434,6 @@
 														"$ref": "mUpj8+uCSz6ezoUC"
 													},
 													"name": "Sender",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -202698,7 +199439,6 @@
 														"$ref": "tAHeL5uLSACCo/ke"
 													},
 													"name": "ConfiguracionMensajeria",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -202749,7 +199489,6 @@
 														"$ref": "tAHeL5uLSACCo/ke"
 													},
 													"name": "ConfiguracionMensajeria",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -203206,7 +199945,6 @@
 														"$ref": "cJAEm3FhR9WyDdQQ"
 													},
 													"name": "Mensajeria",
-													"stereotype": "create",
 													"visibility": "package",
 													"parameters": [
 														{
@@ -246414,7 +243152,6 @@
 														"$ref": "zjCkzME/Q86EzJAo"
 													},
 													"name": "DispatcherConTimeout",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -246582,7 +243319,6 @@
 														"$ref": "xabw1cfoQMuiW1jz"
 													},
 													"name": "ManejadorAdministracion",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -246881,7 +243617,6 @@
 														"$ref": "8R7vCOxzRn6n9eSz"
 													},
 													"name": "NotificadorMensajeria",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -247142,7 +243877,6 @@
 														"$ref": "owUoDTH/S3yoxyGt"
 													},
 													"name": "ReceptorDirectorio",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -253087,7 +249821,6 @@
 														"$ref": "6yyf0kdcSmaf2xjP"
 													},
 													"name": "DireccionFisica",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -253277,7 +250010,6 @@
 														"$ref": "OXiqkUFSTDKry095"
 													},
 													"name": "EntradaDirectorio",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -253983,7 +250715,6 @@
 														"$ref": "K/ynM7c4TSu3KUbY"
 													},
 													"name": "Mensaje",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -254083,7 +250814,6 @@
 														"$ref": "K/ynM7c4TSu3KUbY"
 													},
 													"name": "Mensaje",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -258933,7 +255663,6 @@
 														"$ref": "7iHzgVI8SMGcxXJG"
 													},
 													"name": "MonitorAlive",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -260961,7 +257690,6 @@
 														"$ref": "oiao3OA5ROOzmc/V"
 													},
 													"name": "RegistroBuzon",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -261118,8 +257846,7 @@
 													"_parent": {
 														"$ref": "EMIHQfAFQbqDTTiB"
 													},
-													"name": "RegistroBuzones",
-													"stereotype": "create"
+													"name": "RegistroBuzones"
 												},
 												{
 													"_type": "UMLOperation",
@@ -263256,7 +259983,6 @@
 														"$ref": "Sniz3Q3fQAicFLox"
 													},
 													"name": "ConfiguracionDirectorioCentral",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -263305,7 +260031,6 @@
 														"$ref": "Sniz3Q3fQAicFLox"
 													},
 													"name": "ConfiguracionDirectorioCentral",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -263798,7 +260523,6 @@
 														"$ref": "nOHdcBBTR+uRHXgR"
 													},
 													"name": "DirectorioCentral",
-													"stereotype": "create",
 													"visibility": "package",
 													"parameters": [
 														{
@@ -268917,8 +265641,7 @@
 											"_parent": {
 												"$ref": "dUQ237enRmimM8vk"
 											},
-											"name": "DirectorioCentralMain",
-											"stereotype": "create"
+											"name": "DirectorioCentralMain"
 										},
 										{
 											"_type": "UMLOperation",
@@ -269428,7 +266151,6 @@
 														"$ref": "Q4mJZdfVTQyMIFtY"
 													},
 													"name": "ContextoConexion",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -270929,7 +267651,6 @@
 														"$ref": "Hm9y+XgJSz2zFiCu"
 													},
 													"name": "Receptor",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -271145,7 +267866,6 @@
 														"$ref": "aEHn0V+kSPeuwXHl"
 													},
 													"name": "ServidorTCP",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
@@ -274296,8 +271016,7 @@
 													"_parent": {
 														"$ref": "mki2AyO2Sb2qnUKH"
 													},
-													"name": "ClienteTCP",
-													"stereotype": "create"
+													"name": "ClienteTCP"
 												},
 												{
 													"_type": "UMLOperation",
@@ -274480,8 +271199,7 @@
 													"_parent": {
 														"$ref": "9ggib1tqRhmW4Ui3"
 													},
-													"name": "Dispatcher",
-													"stereotype": "create"
+													"name": "Dispatcher"
 												},
 												{
 													"_type": "UMLOperation",
@@ -274587,8 +271305,7 @@
 													"_parent": {
 														"$ref": "/G4JK4YQQDOSX181"
 													},
-													"name": "DispatcherFactory",
-													"stereotype": "create"
+													"name": "DispatcherFactory"
 												},
 												{
 													"_type": "UMLOperation",
@@ -279746,8 +276463,7 @@
 													"_parent": {
 														"$ref": "kEmYaM/5T8+rnEsW"
 													},
-													"name": "CodeDescFactory",
-													"stereotype": "create"
+													"name": "CodeDescFactory"
 												},
 												{
 													"_type": "UMLOperation",
@@ -279845,7 +276561,6 @@
 														"$ref": "/24J3GFZTyWfcLxo"
 													},
 													"name": "Deserializador",
-													"stereotype": "create",
 													"visibility": "package",
 													"parameters": [
 														{
@@ -279921,7 +276636,6 @@
 														"$ref": "QjrnekyoQZ6Jc8X2"
 													},
 													"name": "Serializador",
-													"stereotype": "create",
 													"visibility": "package"
 												},
 												{
@@ -283758,7 +280472,6 @@
 														"$ref": "sWO5ibplRYqkGVTo"
 													},
 													"name": "ComponentesEnsamblados",
-													"stereotype": "create",
 													"parameters": [
 														{
 															"_type": "UMLParameter",
