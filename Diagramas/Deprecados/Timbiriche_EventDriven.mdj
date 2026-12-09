@@ -59844,7 +59844,7 @@
 													"top": 2552,
 													"width": 116.3271484375,
 													"height": 13,
-													"text": "(from NodoJugador)"
+													"text": "(from ModeloJuego)"
 												},
 												{
 													"_type": "LabelView",
@@ -60970,7 +60970,7 @@
 													"top": 493,
 													"width": 356.1767578125,
 													"height": 13,
-													"text": "+actualizar(evento: Event)",
+													"text": "+actualizar(evento: EventoDTO)",
 													"horizontalAlignment": 0
 												},
 												{
@@ -61959,7 +61959,7 @@
 													"top": 291,
 													"width": 159.615234375,
 													"height": 13,
-													"text": "+actualizar(evento: Event)",
+													"text": "+actualizar(evento: EventoDTO)",
 													"horizontalAlignment": 0
 												}
 											],
@@ -61967,7 +61967,7 @@
 											"parentStyle": true,
 											"left": 1632,
 											"top": 286,
-											"width": 169.615234375,
+											"width": 181.3232421875,
 											"height": 23
 										},
 										{
@@ -62467,7 +62467,7 @@
 													"parentStyle": true,
 													"left": -16,
 													"top": -408,
-													"width": 116.3271484375,
+													"width": 144.041015625,
 													"height": 13,
 													"text": "(from ModeloPresentacion)"
 												},
@@ -65349,7 +65349,7 @@
 													"top": -480,
 													"width": 116.3271484375,
 													"height": 13,
-													"text": "(from NodoJugador)"
+													"text": "(from eda)"
 												},
 												{
 													"_type": "LabelView",
@@ -66218,7 +66218,7 @@
 											"parentStyle": true,
 											"left": 1536,
 											"top": 1193,
-											"width": 189.10888671875,
+											"width": 197.37646484375,
 											"height": 23
 										},
 										{
@@ -67657,7 +67657,7 @@
 													"parentStyle": true,
 													"left": 1896,
 													"top": -352,
-													"width": 91.80000000000001,
+													"width": 107.9482421875,
 													"height": 13,
 													"text": "(from ModeloJuego)"
 												},
@@ -69782,7 +69782,7 @@
 													"parentStyle": true,
 													"left": 3701.3999999999996,
 													"top": 260,
-													"width": 91.80000000000001,
+													"width": 107.9482421875,
 													"height": 13,
 													"text": "(from ModeloJuego)"
 												},
@@ -70737,7 +70737,7 @@
 													"parentStyle": true,
 													"left": -208,
 													"top": 560,
-													"width": 116.3271484375,
+													"width": 144.041015625,
 													"height": 13,
 													"text": "(from ModeloPresentacion)"
 												},
@@ -71021,7 +71021,7 @@
 													"parentStyle": true,
 													"left": -120,
 													"top": 208,
-													"width": 116.3271484375,
+													"width": 144.041015625,
 													"height": 13,
 													"text": "(from ModeloPresentacion)"
 												},
@@ -75278,7 +75278,7 @@
 													"parentStyle": true,
 													"left": 4568,
 													"top": 1643,
-													"width": 111.97900390625,
+													"width": 144.041015625,
 													"height": 13,
 													"text": "(from ModeloPresentacion)"
 												},
@@ -77207,7 +77207,6 @@
 										"$ref": "IrUGRurXWTxM78U+"
 									},
 									"name": "dto",
-									"documentation": "DTOs y enums que el Modelo de Presentación entrega a la Vista y recibe del Control.",
 									"ownedElements": [
 										{
 											"_type": "UMLEnumeration",
@@ -77244,6 +77243,40 @@
 											},
 											"name": "EventoDTO",
 											"documentation": "Lo que los modelos de presentación les avisan a las vistas. Tiene los mismos valores que ModeloJuego.Event; existe para que la Vista no dependa del dominio. DTOMapper hace la conversión.",
+											"attributes": [
+												{
+													"_type": "UMLAttribute",
+													"_id": "3TvT6JKIj71JxW3p",
+													"_parent": {
+														"$ref": "GB8uSrX+kGJBKOZD"
+													},
+													"name": "rechazo",
+													"visibility": "private",
+													"type": "boolean",
+													"isReadOnly": true
+												}
+											],
+											"operations": [
+												{
+													"_type": "UMLOperation",
+													"_id": "VaC5mQ0kwcJPSkNW",
+													"_parent": {
+														"$ref": "GB8uSrX+kGJBKOZD"
+													},
+													"name": "esRechazo",
+													"parameters": [
+														{
+															"_type": "UMLParameter",
+															"_id": "e+dfMCcAL2Sdij5K",
+															"_parent": {
+																"$ref": "VaC5mQ0kwcJPSkNW"
+															},
+															"type": "boolean",
+															"direction": "return"
+														}
+													]
+												}
+											],
 											"literals": [
 												{
 													"_type": "UMLEnumerationLiteral",
@@ -77469,43 +77502,10 @@
 													},
 													"name": "SOLO_EN_SALA_DE_ESPERA"
 												}
-											],
-											"attributes": [
-												{
-													"_type": "UMLAttribute",
-													"_id": "3TvT6JKIj71JxW3p",
-													"_parent": {
-														"$ref": "GB8uSrX+kGJBKOZD"
-													},
-													"name": "rechazo",
-													"visibility": "private",
-													"type": "boolean",
-													"isReadOnly": true
-												}
-											],
-											"operations": [
-												{
-													"_type": "UMLOperation",
-													"_id": "VaC5mQ0kwcJPSkNW",
-													"_parent": {
-														"$ref": "GB8uSrX+kGJBKOZD"
-													},
-													"name": "esRechazo",
-													"parameters": [
-														{
-															"_type": "UMLParameter",
-															"_id": "e+dfMCcAL2Sdij5K",
-															"_parent": {
-																"$ref": "VaC5mQ0kwcJPSkNW"
-															},
-															"type": "boolean",
-															"direction": "return"
-														}
-													]
-												}
 											]
 										}
-									]
+									],
+									"documentation": "DTOs y enums que el Modelo de Presentación entrega a la Vista y recibe del Control."
 								},
 								{
 									"_type": "UMLEnumeration",
@@ -87754,7 +87754,7 @@
 													"top": -277,
 													"width": 121.4,
 													"height": 13,
-													"text": "(from NodoPartida)"
+													"text": "(from eda)"
 												},
 												{
 													"_type": "LabelView",
@@ -87869,7 +87869,7 @@
 													"top": 1639,
 													"width": 121.4,
 													"height": 13,
-													"text": "(from NodoJugador)"
+													"text": "(from ModeloJuego)"
 												},
 												{
 													"_type": "LabelView",
@@ -90431,7 +90431,7 @@
 													"parentStyle": true,
 													"left": 1859.1999999999998,
 													"top": -154,
-													"width": 91.80000000000001,
+													"width": 116.3271484375,
 													"height": 13,
 													"text": "(from ModeloJuego)"
 												},
@@ -90696,7 +90696,7 @@
 													"parentStyle": true,
 													"left": 2926.2,
 													"top": -532,
-													"width": 91.80000000000001,
+													"width": 116.3271484375,
 													"height": 13,
 													"text": "(from ModeloJuego)"
 												},
