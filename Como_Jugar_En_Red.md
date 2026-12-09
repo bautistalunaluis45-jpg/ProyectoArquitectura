@@ -21,7 +21,8 @@ Ningún nodo sabe dónde está el Broker: todos lo buscan **por nombre** (`BROKE
 
 - **JDK 26** para el juego (su `pom.xml` usa `maven.compiler.release` 26). Red, Mensajería y el Directorio piden 21 o más.
 - **Maven**, o el IDE (IntelliJ o NetBeans), que trae el suyo.
-- Para jugar en varias computadoras: estar en la **misma red** (mismo Wi-Fi o LAN).
+- Para jugar en varias computadoras: estar en la **misma red** (mismo Wi-Fi, hotspot, LAN o Tailscale).
+- **Internet la primera vez que se compila**, para que Maven descargue las dependencias (por ejemplo **Gson**, que usan el juego y el Broker).
 
 ---
 
@@ -66,7 +67,7 @@ mvn -f Componentes/Timbiriche_Arquisofts_final_final/pom.xml exec:java \
     -Dexec.mainClass=com.mycompany.timbiriche_arquisofts.MainJugador \
     -Dexec.args="Componentes/Timbiriche_Arquisofts_final_final/config/jugador.config"
 ```
-Los archivos `.config` que vienen en `Componentes/directorio-central/config/`, `Componentes/broker/config/` y `Componentes/Timbiriche_Arquisofts_final_final/config/` ya usan `127.0.0.1`, y el del jugador trae `nodo.puerto=0` (cada jugador busca un puerto libre). Con `mvn -f` hay que pasar la ruta del `.config`, porque Java la busca desde la carpeta donde se lanzó el comando.
+Los archivos `.config` que vienen en el repo (`Componentes/directorio-central/config/`, `Componentes/broker/config/` y `Componentes/Timbiriche_Arquisofts_final_final/config/`) usan la IP genérica `127.0.0.1`, que sirve para jugar en una sola computadora. Para jugar en red, cada quien la cambia **solo en su computadora** (sección 4) y no la sube al repo. El del jugador trae `nodo.puerto=0` (cada jugador busca un puerto libre). Con `mvn -f` hay que pasar la ruta del `.config`, porque Java la busca desde la carpeta donde se lanzó el comando.
 
 ### Desde el IDE
 Crea una configuración de ejecución (*Run Configuration*) por programa, con la clase principal de la tabla de arriba y **sin argumentos**: si la carpeta de trabajo (*Working directory*) es la del proyecto (`Componentes/directorio-central`, `Componentes/broker` o `Componentes/Timbiriche_Arquisofts_final_final`), se leen solos `config/directorio.config`, `config/broker.config`, `config/partida.config` y `config/jugador.config`. Ejecuta el Directorio, luego el Broker, luego la Partida y luego el Jugador varias veces (en IntelliJ activa *Allow multiple instances* en la configuración del Jugador).
@@ -84,7 +85,18 @@ Ejemplo con tres computadoras:
 | B | `192.168.1.11` | Un Jugador |
 | C | `192.168.1.12` | Un Jugador |
 
-Averigua la IP de cada una: `ip addr` (Linux), `ipconfig` (Windows) o `ifconfig` (macOS). Usa la de la red local (suele empezar con `192.168.` o `10.`), **no** `127.0.0.1`.
+Averigua la IP de cada una: `ip addr` o `hostname -I` (Linux), `ipconfig` (Windows) o `ipconfig getifaddr en0` (macOS). **La IP depende de la herramienta con la que se conecten**, así que revísenla antes de cada prueba:
+
+| Herramienta | Las IP suelen empezar con | Dónde verla |
+|---|---|---|
+| Wi-Fi o cable de casa/escuela | `192.168.` o `10.` | La interfaz Wi-Fi o Ethernet (en Linux, `wlo1`/`wlan0` o `eno1`/`eth0`) |
+| Hotspot de iPhone | `172.20.10.` (el iPhone es `.1`) | La interfaz Wi-Fi. El iPhone **no** muestra las IP de los conectados: cada quien ve la suya |
+| Hotspot de Android | `192.168.` o `10.` (cambia según el teléfono) | La interfaz Wi-Fi |
+| Tailscale | `100.` | La interfaz `tailscale0`, o `tailscale ip -4`. No cambia aunque cambies de red |
+
+- **No** uses `127.0.0.1` en red: es la propia computadora y las demás no la alcanzan.
+- **No** uses la dirección de **broadcast**: la que en `ip addr` aparece después de `brd` (por ejemplo `172.20.10.15` en el hotspot del iPhone o `x.x.x.255` en muchas redes). No es de ninguna computadora y nadie se podrá conectar.
+- Si alguien se desconecta y se vuelve a conectar al hotspot o al Wi-Fi, su IP puede cambiar.
 
 ### 4.2 Archivos `.config`
 El Directorio lee `directorio.config` con **su** IP y puerto (`directorio.ip`, `directorio.puerto`). Cada nodo (Broker, Partida y Jugador) lee un archivo `.config` con **solo dos datos**: su propia IP y puerto (con los que se registra en el Directorio) y la IP y puerto del Directorio. No sabe nada más de la red, **ni siquiera dónde está el Broker**: a los demás nodos los encuentra **por nombre** a través del Directorio.
@@ -182,7 +194,9 @@ Los errores (no es tu turno, nombre repetido, ya votaste…) aparecen en un mens
 | Los jugadores no reciben nada / la Partida no recibe comandos | El Broker no está corriendo, o se arrancó con otro Directorio | Arranca el Broker (paso 2) con el mismo `directorio.ip`/`directorio.puerto` |
 | Te registras y no pasa nada | El registro se mandó en ese primer segundo y se perdió | Vuelve a intentarlo |
 | `Address already in use` / el puerto está ocupado | Ya hay algo en ese puerto (otra instancia) | Cierra la instancia anterior o usa otro puerto |
-| Un jugador de otra computadora nunca se conecta | IP equivocada (`127.0.0.1`), firewall cerrado o distinta red | Revisa `ipLocal`, `ipDirectorio`, el firewall (4.3) y que estén en la misma red |
+| Un jugador de otra computadora nunca se conecta | IP equivocada (`127.0.0.1`), firewall cerrado o distinta red | Revisa `nodo.ip` y `directorio.ip` en su `.config`, el firewall (4.3) y que estén en la misma red |
+| Los programas arrancan, pero nadie se registra (en consola: `Network is unreachable`) | En el `.config` quedó la dirección de broadcast (la de `brd` en `ip addr`, por ejemplo `172.20.10.15`) | Pon la IP real de la computadora (sección 4.1) |
+| Ayer funcionaba y hoy no conecta | Cambió la IP (otro hotspot, otro Wi-Fi o se reconectó) | Vuelve a revisar la IP de cada uno y los `.config` |
 | Mucho texto en la consola (`[ServidorTCP]`, `[Dispatcher]`…) | Lo imprime el componente de Red | Normal |
 | Un jugador cerró a la fuerza (o perdió la red) y la partida se quedó esperando su turno | Todavía no se detectan desconexiones abruptas | Reiniciar la Partida. Cerrar la ventana normalmente sí funciona |
 | Al terminar no se puede empezar otra partida | El nodo Partida maneja una sola partida | Reinicia la Partida |

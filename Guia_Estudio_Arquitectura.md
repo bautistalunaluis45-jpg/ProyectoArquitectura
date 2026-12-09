@@ -145,7 +145,7 @@ Los eventos normales solo dicen **qué pasó** (`LINEA_TRAZADA`, `CAMBIO_TURNO`�
 ### Reglas que conviene saber
 
 - **Registro:** solo en `PREPARANDO`, máximo 4 jugadores, nombre de 1 a 15 caracteres, sin repetir nombre ni avatar.
-- **Inicio:** la partida empieza cuando **todos** los registrados (mínimo 2) votan a favor en el lobby. En el lobby no se puede votar en contra.
+- **Inicio:** la partida empieza cuando **todos** los registrados (mínimo 2) votan a favor en el lobby, o en cuanto se registra el **cuarto** jugador. En el lobby no se puede votar en contra.
 - **Orden de turnos:** se sortea con `Collections.shuffle(jugadores, new Random(semilla))`. Con la misma semilla y los mismos jugadores, sale el mismo orden en el servidor y en cada réplica.
 - **Fin anticipado:** alguien propone terminar y se necesita unanimidad; un voto en contra la tumba.
 
