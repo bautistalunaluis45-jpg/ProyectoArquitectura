@@ -10,7 +10,7 @@ import ModeloPresentacion.ModeloFinal;
 import ModeloPresentacion.ModeloPresentacionJuego;
 import ModeloPresentacion.ModeloLobby;
 import ModeloPresentacion.ModeloRegistro;
-import ModeloPresentacion.ObserverDominio;
+import ModeloJuego.ObserverJuego;
 import ModeloPresentacion.Session;
 import View.VistaFinal;
 import View.VistaJuego;
@@ -95,7 +95,7 @@ public class EnsambladorJugador {
         // Dominio -> Modelos. El ORDEN importa: ModeloRegistro primero (confirma o limpia la
         // Session con el mismo evento que después procesan el lobby y el juego). Los rechazos
         // llegan a los mismos Modelos, en el mismo orden.
-        for (ObserverDominio modelo : List.<ObserverDominio>of(modeloRegistro, modeloLobby, modeloJuego)) {
+        for (ObserverJuego modelo : List.<ObserverJuego>of(modeloRegistro, modeloLobby, modeloJuego)) {
             replica.suscribir(modelo);
             rechazos.suscribir(modelo);
         }

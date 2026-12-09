@@ -1,6 +1,6 @@
 package eda.jugador;
 
-import ModeloPresentacion.ObserverDominio;
+import ModeloJuego.ObserverJuego;
 import eda.Campos;
 import eda.IConsumer;
 import eda.Json;
@@ -16,7 +16,7 @@ import java.util.logging.Logger;
 /**
  * Consumidor de ERRORES del nodo jugador. El NodoPartida rechazó un comando de ESTE jugador: se
  * convierte en el Event de rechazo del dominio (p. ej. NO_ES_TU_TURNO) y se les avisa a los
- * Modelos por su ObserverDominio, igual que si lo hubiera emitido la Partida local.
+ * Modelos por su ObserverJuego, igual que si lo hubiera emitido la Partida local.
  *
  * La réplica no se toca: un rechazo no cambia nada del juego.
  *
@@ -31,13 +31,13 @@ public class ReceptorRechazos implements IConsumer {
     private static final Logger LOG = Logger.getLogger(ReceptorRechazos.class.getName());
 
     private final Executor hiloUI;
-    private final List<ObserverDominio> observadores = new CopyOnWriteArrayList<>();
+    private final List<ObserverJuego> observadores = new CopyOnWriteArrayList<>();
 
     public ReceptorRechazos(Executor hiloUI) {
         this.hiloUI = Objects.requireNonNull(hiloUI);
     }
 
-    public void suscribir(ObserverDominio observador) {
+    public void suscribir(ObserverJuego observador) {
         if (observador != null && !observadores.contains(observador)) {
             observadores.add(observador);
         }
@@ -60,7 +60,7 @@ public class ReceptorRechazos implements IConsumer {
             return;
         }
         hiloUI.execute(() -> {
-            for (ObserverDominio observador : observadores) {
+            for (ObserverJuego observador : observadores) {
                 observador.actualizar(rechazo);
             }
         });

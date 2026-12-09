@@ -1,5 +1,6 @@
 package ModeloPresentacion;
 
+import ModeloJuego.ObserverJuego;
 import ModeloJuego.Avatar;
 import ModeloPresentacion.dto.AvatarDTO;
 import ModeloJuego.IRegistroAcciones;
@@ -23,7 +24,7 @@ import javax.swing.SwingUtilities;
  *
  * @author luisb
  */
-public class ModeloRegistro implements IConsultaRegistro, ObserverDominio {
+public class ModeloRegistro implements IConsultaRegistro, ObserverJuego {
 
     private final IRegistroConsulta consulta;
     private final IRegistroAcciones acciones;

@@ -1,5 +1,6 @@
 package ModeloPresentacion;
 
+import ModeloJuego.ObserverJuego;
 import ModeloJuego.ILobbyAcciones;
 import ModeloJuego.ILobbyConsulta;
 import ModeloJuego.Voto;
@@ -19,7 +20,7 @@ import javax.swing.SwingUtilities;
  *
  * @author luisb
  */
-public class ModeloLobby implements IConsultaLobby, ObserverDominio {
+public class ModeloLobby implements IConsultaLobby, ObserverJuego {
 
     private final ILobbyConsulta consulta;
     private final ILobbyAcciones acciones;

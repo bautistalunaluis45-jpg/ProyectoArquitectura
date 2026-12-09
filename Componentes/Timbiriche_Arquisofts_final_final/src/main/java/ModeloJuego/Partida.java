@@ -4,7 +4,6 @@
  */
 package ModeloJuego;
 
-import ModeloPresentacion.ObserverDominio;
 import eventos.Event;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -23,7 +22,7 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
     
     //sout
     
-    private List<ObserverDominio> observadores;
+    private List<ObserverJuego> observadores;
     private Tablero tablero;
     private List<Jugador> jugadores;
     private Jugador turnoActual;
@@ -156,7 +155,7 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
 
     /** Avisa a cada observador suscrito del hecho ocurrido; ellos consultan el detalle. */
     private void notificar(Event evento) {
-        for (ObserverDominio obs : observadores) {
+        for (ObserverJuego obs : observadores) {
             obs.actualizar(evento);
         }
     }
@@ -180,12 +179,12 @@ public class Partida implements IRegistroConsulta, IRegistroAcciones,
         }
     }
 
-    public void suscribir(ObserverDominio observador) {
+    public void suscribir(ObserverJuego observador) {
         observadores.add(observador);
     }
     
     
-    public void desuscribir(ObserverDominio observador) {
+    public void desuscribir(ObserverJuego observador) {
             observadores.remove(observador);
         }    
     

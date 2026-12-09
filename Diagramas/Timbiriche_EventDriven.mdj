@@ -60572,7 +60572,7 @@
 													"top": 118,
 													"width": 807,
 													"height": 13,
-													"text": "Modelo"
+													"text": "ModeloPresentacion"
 												},
 												{
 													"_type": "LabelView",
@@ -62544,7 +62544,7 @@
 													"top": 191,
 													"width": 298.3623046875,
 													"height": 13,
-													"text": "PresentacionJuego"
+													"text": "ModeloPresentacionJuego"
 												},
 												{
 													"_type": "LabelView",
@@ -62559,7 +62559,7 @@
 													"top": -408,
 													"width": 116.3271484375,
 													"height": 13,
-													"text": "(from Modelo)"
+													"text": "(from ModeloPresentacion)"
 												},
 												{
 													"_type": "LabelView",
@@ -63016,7 +63016,7 @@
 													"top": 537,
 													"width": 298.3623046875,
 													"height": 13,
-													"text": "+votarFin(voto: Voto)",
+													"text": "+votarFin(voto: VotoDTO)",
 													"horizontalAlignment": 0
 												},
 												{
@@ -63490,7 +63490,7 @@
 													"top": 22,
 													"width": 1911,
 													"height": 13,
-													"text": "Dominio"
+													"text": "ModeloJuego"
 												},
 												{
 													"_type": "LabelView",
@@ -63631,7 +63631,7 @@
 													"top": 208,
 													"width": 116.3271484375,
 													"height": 13,
-													"text": "(from Dominio)"
+													"text": "(from ModeloJuego)"
 												},
 												{
 													"_type": "LabelView",
@@ -64544,7 +64544,7 @@
 													"top": 124,
 													"width": 159.615234375,
 													"height": 13,
-													"text": "ObserverDominio"
+													"text": "ObserverJuego"
 												},
 												{
 													"_type": "LabelView",
@@ -64559,7 +64559,7 @@
 													"top": -136,
 													"width": 116.3271484375,
 													"height": 13,
-													"text": "(from Dominio)"
+													"text": "(from ModeloJuego)"
 												},
 												{
 													"_type": "LabelView",
@@ -66300,7 +66300,7 @@
 													"top": 1198,
 													"width": 179.10888671875,
 													"height": 13,
-													"text": "-modelo: PresentacionJuego",
+													"text": "-modelo: ModeloPresentacionJuego",
 													"horizontalAlignment": 0
 												}
 											],
@@ -66372,7 +66372,7 @@
 													"top": 1251,
 													"width": 179.10888671875,
 													"height": 13,
-													"text": "+votarFin(voto: Voto)",
+													"text": "+votarFin(voto: VotoDTO)",
 													"horizontalAlignment": 0
 												},
 												{
@@ -66906,7 +66906,7 @@
 													"top": 836,
 													"width": 159.615234375,
 													"height": 13,
-													"text": "ObserverDominio"
+													"text": "ObserverJuego"
 												},
 												{
 													"_type": "LabelView",
@@ -66921,7 +66921,7 @@
 													"top": 1015,
 													"width": 116.3271484375,
 													"height": 13,
-													"text": "(from Dominio)"
+													"text": "(from ModeloJuego)"
 												},
 												{
 													"_type": "LabelView",
@@ -67415,7 +67415,7 @@
 													"top": -24,
 													"width": 116.3271484375,
 													"height": 13,
-													"text": "(from Dominio)"
+													"text": "(from ModeloJuego)"
 												},
 												{
 													"_type": "LabelView",
@@ -67749,7 +67749,7 @@
 													"top": -352,
 													"width": 91.80000000000001,
 													"height": 13,
-													"text": "(from Dominio)"
+													"text": "(from ModeloJuego)"
 												},
 												{
 													"_type": "LabelView",
@@ -68266,7 +68266,7 @@
 													"top": -720,
 													"width": 116.3271484375,
 													"height": 13,
-													"text": "(from Dominio)"
+													"text": "(from ModeloJuego)"
 												},
 												{
 													"_type": "LabelView",
@@ -68327,7 +68327,7 @@
 													"top": 86,
 													"width": 285.0830078125,
 													"height": 13,
-													"text": "-observadores: List<ObserverDominio>",
+													"text": "-observadores: List<ObserverJuego>",
 													"horizontalAlignment": 0
 												},
 												{
@@ -68724,7 +68724,7 @@
 													"top": 409,
 													"width": 285.0830078125,
 													"height": 13,
-													"text": "+suscribir(observador: ObserverDominio)",
+													"text": "+suscribir(observador: ObserverJuego)",
 													"horizontalAlignment": 0
 												},
 												{
@@ -68742,7 +68742,7 @@
 													"top": 424,
 													"width": 285.0830078125,
 													"height": 13,
-													"text": "+desuscribir(observador: ObserverDominio)",
+													"text": "+desuscribir(observador: ObserverJuego)",
 													"horizontalAlignment": 0
 												},
 												{
@@ -69874,7 +69874,7 @@
 													"top": 260,
 													"width": 91.80000000000001,
 													"height": 13,
-													"text": "(from Dominio)"
+													"text": "(from ModeloJuego)"
 												},
 												{
 													"_type": "LabelView",
@@ -70829,7 +70829,7 @@
 													"top": 560,
 													"width": 116.3271484375,
 													"height": 13,
-													"text": "(from Modelo)"
+													"text": "(from ModeloPresentacion)"
 												},
 												{
 													"_type": "LabelView",
@@ -71113,7 +71113,7 @@
 													"top": 208,
 													"width": 116.3271484375,
 													"height": 13,
-													"text": "(from Modelo)"
+													"text": "(from ModeloPresentacion)"
 												},
 												{
 													"_type": "LabelView",
@@ -72889,7 +72889,7 @@
 													"top": 1149,
 													"width": 239.0498046875,
 													"height": 13,
-													"text": "-observadores: List<ObserverDominio>",
+													"text": "-observadores: List<ObserverJuego>",
 													"horizontalAlignment": 0
 												}
 											],
@@ -72925,7 +72925,7 @@
 													"top": 1172,
 													"width": 239.0498046875,
 													"height": 13,
-													"text": "+suscribir(observador: ObserverDominio)",
+													"text": "+suscribir(observador: ObserverJuego)",
 													"horizontalAlignment": 0
 												},
 												{
@@ -76163,7 +76163,7 @@
 							"_parent": {
 								"$ref": "0umEV+v2UDrHzj+8"
 							},
-							"name": "Modelo",
+							"name": "ModeloPresentacion",
 							"ownedElements": [
 								{
 									"_type": "UMLClass",
@@ -76171,7 +76171,7 @@
 									"_parent": {
 										"$ref": "IrUGRurXWTxM78U+"
 									},
-									"name": "PresentacionJuego",
+									"name": "ModeloPresentacionJuego",
 									"ownedElements": [
 										{
 											"_type": "UMLInterfaceRealization",
@@ -76609,7 +76609,7 @@
 														"$ref": "GegJmOVZ9X87NAKl"
 													},
 													"name": "voto",
-													"type": "Voto"
+													"type": "VotoDTO"
 												}
 											]
 										},
@@ -77289,6 +77289,44 @@
 											]
 										}
 									]
+								},
+								{
+									"_type": "UMLPackage",
+									"_id": "jAMtUhMK+BQx+ift",
+									"_parent": {
+										"$ref": "IrUGRurXWTxM78U+"
+									},
+									"name": "dto",
+									"documentation": "DTOs y enums que el Modelo de Presentación entrega a la Vista y recibe del Control.",
+									"ownedElements": [
+										{
+											"_type": "UMLEnumeration",
+											"_id": "nDcgUOUHEgbt7Jqn",
+											"_parent": {
+												"$ref": "jAMtUhMK+BQx+ift"
+											},
+											"name": "VotoDTO",
+											"documentation": "Copia de presentación de ModeloJuego.Voto: la Vista y el Control la usan para no depender del dominio. DTOMapper traduce entre ambos.",
+											"literals": [
+												{
+													"_type": "UMLEnumerationLiteral",
+													"_id": "O/H2/Dn2OKP00hrU",
+													"_parent": {
+														"$ref": "nDcgUOUHEgbt7Jqn"
+													},
+													"name": "FAVOR"
+												},
+												{
+													"_type": "UMLEnumerationLiteral",
+													"_id": "XQWieV+byoR/yLUW",
+													"_parent": {
+														"$ref": "nDcgUOUHEgbt7Jqn"
+													},
+													"name": "EN_CONTRA"
+												}
+											]
+										}
+									]
 								}
 							]
 						},
@@ -77403,7 +77441,7 @@
 														"$ref": "7hb43vwMCshBuYLz"
 													},
 													"name": "voto",
-													"type": "Voto"
+													"type": "VotoDTO"
 												}
 											]
 										},
@@ -77464,7 +77502,7 @@
 							"_parent": {
 								"$ref": "0umEV+v2UDrHzj+8"
 							},
-							"name": "Dominio",
+							"name": "ModeloJuego",
 							"ownedElements": [
 								{
 									"_type": "UMLInterface",
@@ -77699,7 +77737,7 @@
 									"_parent": {
 										"$ref": "lTW8oN9nHt8iwi1p"
 									},
-									"name": "ObserverDominio",
+									"name": "ObserverJuego",
 									"operations": [
 										{
 											"_type": "UMLOperation",
@@ -78331,7 +78369,7 @@
 											},
 											"name": "observadores",
 											"visibility": "private",
-											"type": "List<ObserverDominio>"
+											"type": "List<ObserverJuego>"
 										},
 										{
 											"_type": "UMLAttribute",
@@ -81839,7 +81877,7 @@
 											},
 											"name": "observadores",
 											"visibility": "private",
-											"type": "List<ObserverDominio>"
+											"type": "List<ObserverJuego>"
 										}
 									],
 									"operations": [
@@ -87316,7 +87354,7 @@
 													"top": 22,
 													"width": 1199,
 													"height": 13,
-													"text": "Dominio"
+													"text": "ModeloJuego"
 												},
 												{
 													"_type": "LabelView",
@@ -90134,7 +90172,7 @@
 													"top": -154,
 													"width": 91.80000000000001,
 													"height": 13,
-													"text": "(from Dominio)"
+													"text": "(from ModeloJuego)"
 												},
 												{
 													"_type": "LabelView",
@@ -90399,7 +90437,7 @@
 													"top": -532,
 													"width": 91.80000000000001,
 													"height": 13,
-													"text": "(from Dominio)"
+													"text": "(from ModeloJuego)"
 												},
 												{
 													"_type": "LabelView",
@@ -90460,7 +90498,7 @@
 													"top": 78,
 													"width": 285.0830078125,
 													"height": 13,
-													"text": "-observadores: List<ObserverDominio>",
+													"text": "-observadores: List<ObserverJuego>",
 													"horizontalAlignment": 0
 												},
 												{
@@ -90857,7 +90895,7 @@
 													"top": 401,
 													"width": 285.0830078125,
 													"height": 13,
-													"text": "+suscribir(observador: ObserverDominio)",
+													"text": "+suscribir(observador: ObserverJuego)",
 													"horizontalAlignment": 0
 												},
 												{
@@ -90875,7 +90913,7 @@
 													"top": 416,
 													"width": 285.0830078125,
 													"height": 13,
-													"text": "+desuscribir(observador: ObserverDominio)",
+													"text": "+desuscribir(observador: ObserverJuego)",
 													"horizontalAlignment": 0
 												},
 												{
@@ -92383,7 +92421,7 @@
 													"top": 76,
 													"width": 159.615234375,
 													"height": 13,
-													"text": "ObserverDominio"
+													"text": "ObserverJuego"
 												},
 												{
 													"_type": "LabelView",
@@ -92398,7 +92436,7 @@
 													"top": -1050,
 													"width": 116.3271484375,
 													"height": 13,
-													"text": "(from Dominio)"
+													"text": "(from ModeloJuego)"
 												},
 												{
 													"_type": "LabelView",
@@ -92993,7 +93031,7 @@
 													"top": -28,
 													"width": 116.3271484375,
 													"height": 13,
-													"text": "(from Dominio)"
+													"text": "(from ModeloJuego)"
 												},
 												{
 													"_type": "LabelView",
@@ -94473,7 +94511,7 @@
 													"top": 318,
 													"width": 285.0830078125,
 													"height": 13,
-													"text": "(from Dominio)"
+													"text": "(from ModeloJuego)"
 												},
 												{
 													"_type": "LabelView",

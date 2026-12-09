@@ -1,5 +1,6 @@
 package ModeloPresentacion;
 
+import ModeloJuego.ObserverJuego;
 import ModeloJuego.IJuegoAcciones;
 import ModeloJuego.IJuegoConsulta;
 import ModeloJuego.Jugador;
@@ -25,7 +26,7 @@ import javax.swing.SwingUtilities;
  *
  * @author luisb
  */
-public class ModeloPresentacionJuego implements ObserverDominio, IConsultaJuego {
+public class ModeloPresentacionJuego implements ObserverJuego, IConsultaJuego {
 
     private final Session session;
     private final IJuegoConsulta consulta;
