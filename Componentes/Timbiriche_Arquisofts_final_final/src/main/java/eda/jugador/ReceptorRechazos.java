@@ -1,6 +1,6 @@
 package eda.jugador;
 
-import Model.ObserverDominio;
+import ModeloPresentacion.ObserverDominio;
 import eda.Campos;
 import eda.IConsumer;
 import eda.Json;

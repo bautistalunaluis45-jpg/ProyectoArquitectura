@@ -10,11 +10,11 @@ package View;
  * @author luisb
  */
 import Control.ControlLobby;
-import Dominio.Voto;
-import Model.IConsultaLobby;
-import Model.ObserverModelo;
+import ModeloPresentacion.dto.VotoDTO;
+import ModeloPresentacion.IConsultaLobby;
+import ModeloPresentacion.ObserverModelo;
 import eventos.Event;
-import dto.JugadorLobbyDTO;
+import ModeloPresentacion.dto.JugadorLobbyDTO;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -214,8 +214,8 @@ public class VistaLobby extends JFrame implements ObserverModelo {
             BorderFactory.createEmptyBorder(20, 10, 20, 10)
         ));
 
-        // Círculo / Avatar superior con el color del jugador
-        // Avatar: imagen del enum dentro de un círculo con el color del jugador
+        // Círculo / AvatarDTO superior con el color del jugador
+        // AvatarDTO: imagen del enum dentro de un círculo con el color del jugador
         final int TAM_AVATAR = 72;
         final int TAM_ICONO = 48;
         final Color colorJugador = dto.getColor() != null ? dto.getColor() : new Color(37, 99, 235);
@@ -312,7 +312,7 @@ public class VistaLobby extends JFrame implements ObserverModelo {
                 } else {
                     if (control != null) {
                         try {
-                            control.votar(Voto.FAVOR);
+                            control.votar(VotoDTO.FAVOR);
                         } catch (Exception ex) {
                             JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
                         }

@@ -1,8 +1,8 @@
 package View;
 
 import Control.ControlEjercerTurno;
-import Model.IConsultaJuego;
-import Model.ObserverModelo;
+import ModeloPresentacion.IConsultaJuego;
+import ModeloPresentacion.ObserverModelo;
 import eventos.Event;
 
 import javax.swing.*;
@@ -140,7 +140,7 @@ public class VistaJuego extends JFrame implements ObserverModelo {
     // ------------------------------------------------ ObserverModelo
 
     /**
-     * Reacciona a los eventos que reenvía ModeloJuego. La ventana aparece cuando la partida inicia
+     * Reacciona a los eventos que reenvía ModeloPresentacionJuego. La ventana aparece cuando la partida inicia
      * y se oculta cuando este jugador la abandona o pasa a los resultados.
      */
     @Override

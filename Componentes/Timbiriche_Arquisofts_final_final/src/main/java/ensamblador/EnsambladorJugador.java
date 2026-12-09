@@ -4,14 +4,14 @@ import Control.ControlEjercerTurno;
 import Control.ControlFinal;
 import Control.ControlLobby;
 import Control.ControlRegistro;
-import Dominio.FachadaPartida;
-import Dominio.Partida;
-import Model.ModeloFinal;
-import Model.ModeloJuego;
-import Model.ModeloLobby;
-import Model.ModeloRegistro;
-import Model.ObserverDominio;
-import Model.Session;
+import ModeloJuego.FachadaPartida;
+import ModeloJuego.Partida;
+import ModeloPresentacion.ModeloFinal;
+import ModeloPresentacion.ModeloPresentacionJuego;
+import ModeloPresentacion.ModeloLobby;
+import ModeloPresentacion.ModeloRegistro;
+import ModeloPresentacion.ObserverDominio;
+import ModeloPresentacion.Session;
 import View.VistaFinal;
 import View.VistaJuego;
 import View.VistaLobby;
@@ -77,7 +77,7 @@ public class EnsambladorJugador {
         Session session = new Session(null, null);
         ModeloRegistro modeloRegistro = new ModeloRegistro(dominio, emisor, session);
         ModeloLobby modeloLobby = new ModeloLobby(dominio, emisor, session);
-        ModeloJuego modeloJuego = new ModeloJuego(dominio, emisor, session);
+        ModeloPresentacionJuego modeloJuego = new ModeloPresentacionJuego(dominio, emisor, session);
         ModeloFinal modeloFinal = new ModeloFinal(dominio, session);
 
         // Controles
@@ -100,7 +100,7 @@ public class EnsambladorJugador {
             rechazos.suscribir(modelo);
         }
 
-        // Modelos -> Vistas (y ModeloJuego -> ModeloFinal)
+        // Modelos -> Vistas (y ModeloPresentacionJuego -> ModeloFinal)
         modeloRegistro.suscribir(vistaRegistro);
         modeloLobby.suscribir(vistaLobby);
         modeloJuego.suscribir(vistaJuego);

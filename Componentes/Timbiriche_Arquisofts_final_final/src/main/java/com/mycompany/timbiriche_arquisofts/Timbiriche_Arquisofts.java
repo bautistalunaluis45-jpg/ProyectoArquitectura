@@ -1,6 +1,6 @@
 package com.mycompany.timbiriche_arquisofts;
 
-import Dominio.Partida;
+import ModeloJuego.Partida;
 import ensamblador.Ensamblador;
 import javax.swing.SwingUtilities;
 

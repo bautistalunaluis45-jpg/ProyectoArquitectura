@@ -1,8 +1,8 @@
 package View;
 
 import Control.ControlEjercerTurno;
-import Model.IConsultaTablero;
-import dto.*;
+import ModeloPresentacion.IConsultaTablero;
+import ModeloPresentacion.dto.*;
 
 import javax.swing.*;
 import java.awt.*;

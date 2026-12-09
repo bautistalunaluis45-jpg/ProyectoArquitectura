@@ -5,10 +5,10 @@
 package View;
 
 import Control.ControlEjercerTurno;
-import Dominio.ResultadoVotacion;
-import Dominio.Voto;
-import Model.IConsultaVotacion;
-import dto.VotacionDTO;
+import ModeloPresentacion.dto.ResultadoVotacionDTO;
+import ModeloPresentacion.dto.VotoDTO;
+import ModeloPresentacion.IConsultaVotacion;
+import ModeloPresentacion.dto.VotacionDTO;
 
 import javax.swing.*;
 import java.awt.*;
@@ -28,7 +28,7 @@ public class PanelVotacion extends PanelMensaje {
     private final Runnable alVolver;
 
     private Timer temporizador;
-    private ResultadoVotacion resultadoMostrado;
+    private ResultadoVotacionDTO resultadoMostrado;
     private int segundosRestantes;
     private JLabel lblCuentaRegresiva;
 
@@ -46,14 +46,14 @@ public class PanelVotacion extends PanelMensaje {
     public boolean actualizarDatos() {
         try {
             VotacionDTO votacion = consultaVotacion.getVotacion();
-            ResultadoVotacion resultado = votacion.getResultado();
+            ResultadoVotacionDTO resultado = votacion.getResultado();
 
-            if (resultado == ResultadoVotacion.EN_PROCESO) {
+            if (resultado == ResultadoVotacionDTO.EN_PROCESO) {
                 detenerTemporizador();
                 mostrarVotacion(votacion);
-            } else if (resultado == ResultadoVotacion.GANO_A_FAVOR) {
+            } else if (resultado == ResultadoVotacionDTO.GANO_A_FAVOR) {
                 mostrarResultado(votacion, true);
-            } else if (resultado == ResultadoVotacion.GANO_EN_CONTRA) {
+            } else if (resultado == ResultadoVotacionDTO.GANO_EN_CONTRA) {
                 // Si el aviso ya se descartó, la partida sigue y no se vuelve a mostrar
                 if (resultadoMostrado == resultado && temporizador == null) {
                     return false;
@@ -75,14 +75,14 @@ public class PanelVotacion extends PanelMensaje {
     }
 
     private void mostrarVotacion(VotacionDTO votacion) {
-        resultadoMostrado = ResultadoVotacion.EN_PROCESO;
+        resultadoMostrado = ResultadoVotacionDTO.EN_PROCESO;
         pnlContenido.removeAll();
 
         JButton btnTerminar = crearBotonPrimario("Sí, terminar", AZUL);
-        btnTerminar.addActionListener(e -> votar(Voto.FAVOR));
+        btnTerminar.addActionListener(e -> votar(VotoDTO.FAVOR));
 
         JButton btnContinuar = crearBotonSecundario("No, continuar");
-        btnContinuar.addActionListener(e -> votar(Voto.EN_CONTRA));
+        btnContinuar.addActionListener(e -> votar(VotoDTO.EN_CONTRA));
 
         // Quien ya votó (incluido quien propuso terminar) espera a los demás
         btnTerminar.setEnabled(!votacion.isYaVoto());
@@ -102,7 +102,7 @@ public class PanelVotacion extends PanelMensaje {
     }
 
     private void mostrarResultado(VotacionDTO votacion, boolean terminada) {
-        ResultadoVotacion resultado = terminada ? ResultadoVotacion.GANO_A_FAVOR : ResultadoVotacion.GANO_EN_CONTRA;
+        ResultadoVotacionDTO resultado = terminada ? ResultadoVotacionDTO.GANO_A_FAVOR : ResultadoVotacionDTO.GANO_EN_CONTRA;
 
         // Si ya se está mostrando este resultado no se reinicia la cuenta regresiva
         if (resultadoMostrado == resultado) {
@@ -173,7 +173,7 @@ public class PanelVotacion extends PanelMensaje {
         }
     }
 
-    private void votar(Voto voto) {
+    private void votar(VotoDTO voto) {
         try {
             control.votarFin(voto);
         } catch (Exception ex) {

@@ -1,8 +1,8 @@
 package eda.jugador;
 
-import Dominio.Avatar;
-import Dominio.Partida;
-import Dominio.Voto;
+import ModeloJuego.Avatar;
+import ModeloJuego.Partida;
+import ModeloJuego.Voto;
 import eda.Campos;
 import eda.IConsumer;
 import eda.IPublisher;

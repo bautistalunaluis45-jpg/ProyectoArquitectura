@@ -4,7 +4,7 @@
  */
 package View;
 
-import Dominio.Avatar;
+import ModeloPresentacion.dto.AvatarDTO;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -29,7 +29,7 @@ public class AvatarCirculo extends JPanel {
     private final int tamanoIcono;
     private final boolean ganador;
 
-    public AvatarCirculo(Avatar avatar, Color color, int tamano, boolean ganador) {
+    public AvatarCirculo(AvatarDTO avatar, Color color, int tamano, boolean ganador) {
         this.color = color != null ? color : new Color(37, 99, 235);
         this.tamanoIcono = (int) (tamano * 0.65);
         this.icono = RecursosAvatar.icono(avatar, tamanoIcono);
@@ -42,7 +42,7 @@ public class AvatarCirculo extends JPanel {
         setOpaque(false);
     }
 
-    public AvatarCirculo(Avatar avatar, Color color, int tamano) {
+    public AvatarCirculo(AvatarDTO avatar, Color color, int tamano) {
         this(avatar, color, tamano, false);
     }
 

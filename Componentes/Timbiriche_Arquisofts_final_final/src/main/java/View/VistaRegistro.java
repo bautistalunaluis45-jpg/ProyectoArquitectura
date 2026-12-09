@@ -10,11 +10,10 @@ package View;
  * @author luisb
  */
 import Control.ControlRegistro;
-import Dominio.Avatar;
-import Dominio.ColorJugador;
-import Model.EsquemaColores;
-import Model.IConsultaRegistro;
-import Model.ObserverModelo;
+import ModeloPresentacion.dto.AvatarDTO;
+import ModeloPresentacion.EsquemaColores;
+import ModeloPresentacion.IConsultaRegistro;
+import ModeloPresentacion.ObserverModelo;
 import eventos.Event;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -40,7 +39,7 @@ public class VistaRegistro extends JFrame implements ObserverModelo {
     private JPanel pnlContenedorEsquemas;
 
     // Estado de selección
-    private Avatar avatarSeleccionado;
+    private AvatarDTO avatarSeleccionado;
     private EsquemaColores esquemaSeleccionado;
 
     public VistaRegistro(ControlRegistro control, IConsultaRegistro modelo) {
@@ -128,7 +127,7 @@ public class VistaRegistro extends JFrame implements ObserverModelo {
         pnlNombreWrap.add(pnlCampoCentro);
 
         // --- SECCIÓN: AVATAR ---
-        JPanel pnlAvatarWrap = crearSeccionContenedor("Avatar");
+        JPanel pnlAvatarWrap = crearSeccionContenedor("AvatarDTO");
         pnlContenedorAvatares = new JPanel(new FlowLayout(FlowLayout.CENTER, 12, 10));
         pnlContenedorAvatares.setBackground(Color.WHITE);
         pnlContenedorAvatares.setAlignmentX(CENTER_ALIGNMENT);
@@ -192,11 +191,11 @@ public class VistaRegistro extends JFrame implements ObserverModelo {
     // ------------------------------------------------- carga de avatares
 
     private void cargarAvataresDisponibles() {
-        Avatar seleccionPrevia = avatarSeleccionado;
+        AvatarDTO seleccionPrevia = avatarSeleccionado;
         avatarSeleccionado = null;
         pnlContenedorAvatares.removeAll();
 
-        List<Avatar> disponibles = modelo.getAvataresDisponibles();
+        List<AvatarDTO> disponibles = modelo.getAvataresDisponibles();
 
         if (disponibles.isEmpty()) {
             JLabel lblVacio = new JLabel("No hay avatares disponibles.");
@@ -204,7 +203,7 @@ public class VistaRegistro extends JFrame implements ObserverModelo {
             pnlContenedorAvatares.add(lblVacio);
         }
 
-        for (Avatar avatar : disponibles) {
+        for (AvatarDTO avatar : disponibles) {
             JPanel pnlItem = crearPanelSeleccionableAvatar(avatar);
             if (avatar == seleccionPrevia) {
                 avatarSeleccionado = avatar;
@@ -261,7 +260,7 @@ public class VistaRegistro extends JFrame implements ObserverModelo {
 
     // -------------------------------------- componentes visuales propios
 
-    private JPanel crearPanelSeleccionableAvatar(Avatar avatar) {
+    private JPanel crearPanelSeleccionableAvatar(AvatarDTO avatar) {
         JPanel panel = new JPanel(new BorderLayout());
         panel.setPreferredSize(new Dimension(115, 75));
         panel.setBackground(FONDO_NORMAL);
@@ -322,8 +321,7 @@ public class VistaRegistro extends JFrame implements ObserverModelo {
 
         JPanel pnlColores = new JPanel(new FlowLayout(FlowLayout.CENTER, 6, 4));
         pnlColores.setOpaque(false);
-        for (ColorJugador cJugador : ColorJugador.values()) {
-            Color c = esquema.resolver(cJugador);
+        for (Color c : esquema.getColores()) {
             pnlColores.add(new CirculoColorPanel(c));
         }
         panel.add(pnlColores, BorderLayout.CENTER);

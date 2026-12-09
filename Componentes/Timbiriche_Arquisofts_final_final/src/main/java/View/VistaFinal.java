@@ -5,10 +5,10 @@
 package View;
 
 import Control.ControlFinal;
-import Model.IConsultaFinal;
-import Model.ObserverModelo;
+import ModeloPresentacion.IConsultaFinal;
+import ModeloPresentacion.ObserverModelo;
 import eventos.Event;
-import dto.JugadorFinalDTO;
+import ModeloPresentacion.dto.JugadorFinalDTO;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;

@@ -42,7 +42,7 @@ public enum Event {
     // ------------------------------------------------------------------
 
     /**
-     * Este jugador pasa a la pantalla de resultados. Lo emite ModeloJuego (solo para
+     * Este jugador pasa a la pantalla de resultados. Lo emite ModeloPresentacionJuego (solo para
      * los jugadores que siguen en la partida) y lo escuchan VistaJuego y ModeloFinal.
      */
     RESULTADOS_SOLICITADOS,

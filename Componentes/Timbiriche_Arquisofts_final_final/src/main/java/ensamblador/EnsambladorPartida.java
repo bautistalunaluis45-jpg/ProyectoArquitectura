@@ -1,6 +1,6 @@
 package ensamblador;
 
-import Dominio.Partida;
+import ModeloJuego.Partida;
 import eda.central.ConectorPartida;
 import eda.central.Ejecutor;
 import java.util.Objects;

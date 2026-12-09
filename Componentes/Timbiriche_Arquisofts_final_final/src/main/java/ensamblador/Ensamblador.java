@@ -4,12 +4,12 @@ import Control.ControlFinal;
 import Control.ControlRegistro;
 import Control.ControlEjercerTurno;
 import Control.ControlLobby;
-import Dominio.Partida;
-import Model.ModeloFinal;
-import Model.ModeloJuego;
-import Model.ModeloLobby;
-import Model.ModeloRegistro;
-import Model.Session;
+import ModeloJuego.Partida;
+import ModeloPresentacion.ModeloFinal;
+import ModeloPresentacion.ModeloPresentacionJuego;
+import ModeloPresentacion.ModeloLobby;
+import ModeloPresentacion.ModeloRegistro;
+import ModeloPresentacion.Session;
 import View.VistaFinal;
 import View.VistaJuego;
 import View.VistaLobby;
@@ -40,7 +40,7 @@ public class Ensamblador {
         // Modelos
         ModeloRegistro modeloRegistro = new ModeloRegistro(partida, partida, session);
         ModeloLobby modeloLobby = new ModeloLobby(partida, partida, session);
-        ModeloJuego modeloJuego = new ModeloJuego(partida, partida, session);
+        ModeloPresentacionJuego modeloJuego = new ModeloPresentacionJuego(partida, partida, session);
         ModeloFinal modeloFinal = new ModeloFinal(partida, session);
 
         // Controles
@@ -61,7 +61,7 @@ public class Ensamblador {
         partida.suscribir(modeloLobby);
         partida.suscribir(modeloJuego);
 
-        // Modelos -> Vistas (y ModeloJuego -> ModeloFinal)
+        // Modelos -> Vistas (y ModeloPresentacionJuego -> ModeloFinal)
         modeloRegistro.suscribir(vistaRegistro);
         modeloLobby.suscribir(vistaLobby);
         modeloJuego.suscribir(vistaJuego);

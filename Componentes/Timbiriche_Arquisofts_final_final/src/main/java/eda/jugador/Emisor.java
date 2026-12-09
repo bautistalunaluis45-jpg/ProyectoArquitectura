@@ -1,10 +1,10 @@
 package eda.jugador;
 
-import Dominio.Avatar;
-import Dominio.IJuegoAcciones;
-import Dominio.ILobbyAcciones;
-import Dominio.IRegistroAcciones;
-import Dominio.Voto;
+import ModeloJuego.Avatar;
+import ModeloJuego.IJuegoAcciones;
+import ModeloJuego.ILobbyAcciones;
+import ModeloJuego.IRegistroAcciones;
+import ModeloJuego.Voto;
 import eda.Campos;
 import eda.IPublisher;
 import eda.Json;

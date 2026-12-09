@@ -4,8 +4,8 @@
  */
 package Control;
 
-import Dominio.Voto;
-import Model.ModeloLobby;
+import ModeloPresentacion.dto.VotoDTO;
+import ModeloPresentacion.ModeloLobby;
 
 /**
  *
@@ -23,7 +23,7 @@ public class ControlLobby {
         modelo.abandonar();
     }
     
-    public void votar(Voto voto) throws Exception {
+    public void votar(VotoDTO voto) throws Exception {
         modelo.votar(voto);
     }
     
